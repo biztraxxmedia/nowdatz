@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ask Dem All · NowDatz</title>
+<meta name="description" content="One prompt, four AIs, one Datz to sort it out.">
+<style>
+:root{
+  --night:#120d0a;--wood:#5a3a22;--wood2:#3b2515;--wood3:#2a1a0f;--stone:#2b2724;--stone2:#38322d;
+  --ember:#ff8a2a;--ember2:#c8431a;--gold:#ffc25c;--ash:#f3e3cf;--dim:#bfa88e;--line:rgba(255,170,90,.3);
+  --gem:#e2b34e;--grok:#ec6a34;--chad:#9db37c;--cla:#d9a27a;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --serif:Georgia,"Times New Roman",serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;color:var(--ash);font-family:var(--mono);font-size:14px;line-height:1.5;
+  background:
+   radial-gradient(1200px 500px at 50% -80px,rgba(255,138,42,.22),transparent 70%),
+   radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.7),transparent 60%),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 120px),
+   repeating-linear-gradient(0deg,#2b1c11 0 46px,#241709 46px 48px),var(--wood3);
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,textarea,input,select{font:inherit;color:inherit}
+.btn{font:700 13px/1 var(--mono);color:var(--ash);background:linear-gradient(#4a3320,#33200f);border:2px solid var(--line);padding:11px 14px;cursor:pointer;letter-spacing:.03em;border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.55);min-height:42px;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ember)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.primary{background:linear-gradient(#e0701c,#b0430f);color:#fff4e0;border-color:#ffb066;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.btn.small{min-height:36px;padding:8px 10px;font-size:12px}
+.btn[aria-pressed="true"]{background:#5a2f12;border-color:var(--ember);color:#ffe2b8}
+.btn:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1500px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
+
+/* ---------- header: hanging sign + torches ---------- */
+header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 4px}
+.sign{flex:1 1 280px;margin-inline:40px!important;min-width:0;text-align:center;position:relative;padding:14px 18px 12px;margin:0 auto;max-width:560px;
+  background:linear-gradient(#6b4527,#4a2d17);border:3px solid #2a170a;border-radius:4px;box-shadow:0 6px 0 rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,200,130,.18)}
+.sign:before,.sign:after{content:"";position:absolute;top:-14px;width:3px;height:14px;background:#a98a66}
+.sign:before{left:22%}.sign:after{right:22%}
+.sign h1{margin:0;font:900 clamp(24px,5vw,38px)/1.05 var(--serif);letter-spacing:.06em;color:#ffe2b8;text-shadow:0 2px 0 #2a170a,0 0 18px rgba(255,138,42,.5);text-transform:uppercase}
+.sign p{margin:4px 0 0;color:var(--dim);font-size:12px}
+.torch{position:absolute;top:6px;width:18px;height:60px;pointer-events:none}
+.torch.l{left:-34px}.torch.r{right:-34px}
+.torch i{position:absolute;left:5px;bottom:0;width:8px;height:34px;background:#4a2d17;border:2px solid #20120a}
+.torch b{position:absolute;left:1px;top:0;width:16px;height:26px;border-radius:50% 50% 40% 40%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 70%,#fff0b0,#ffa030 50%,#c8431a 85%);transform-origin:50% 100%;animation:fl 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(255,138,42,.9))}
+.torch.r b{animation-delay:-.5s}
+@keyframes fl{from{transform:scale(1,.9) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.modebadge{font-size:11px;padding:5px 8px;border:2px dashed var(--line);border-radius:3px;color:var(--gold);background:rgba(0,0,0,.35)}
+
+/* ---------- Datz + prompt ---------- */
+.prompt-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end;margin:14px 0 10px}
+.datzbox{display:flex;flex-direction:column;align-items:center;gap:6px;width:140px}
+#datz{width:84px;height:96px;image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,138,42,.55))}
+#datz.pump{animation:pump .5s ease-in-out 3}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes pump{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(-4px) rotate(4deg)}}
+.bubble{position:relative;font-size:11px;line-height:1.35;background:#f3e3cf;color:#2a170a;padding:6px 8px;border-radius:4px;border:2px solid #2a170a;min-height:30px;width:100%;text-align:center}
+.bubble:before{content:"";position:absolute;top:-8px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom-color:#2a170a;border-top:0}
+.promptcard{background:linear-gradient(#34281f,#2a2019);border:3px solid #1c110a;border-radius:5px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,200,130,.1);min-width:0}
+.promptcard label.cap,.cap{font:700 11px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+textarea#q{display:block;width:100%;min-height:96px;max-height:40vh;resize:vertical;margin:6px 0 8px;padding:12px;background:#17110c;border:2px solid #4a3622;border-radius:3px;color:var(--ash);font-size:15px;line-height:1.45;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+textarea#q::placeholder{color:#8d7a64}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.seats{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:700 12px var(--mono);padding:8px 10px;border-radius:99px;cursor:pointer;background:#1d1510;border:2px solid #4a3622;color:var(--dim);display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);opacity:.35;display:inline-block}
+.chip[aria-pressed="true"]{color:var(--ash);border-color:var(--c)}
+.chip[aria-pressed="true"] i{opacity:1;box-shadow:0 0 8px var(--c)}
+.specials{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.specials .chip{font-weight:400;border-style:dashed;text-align:left}
+.count{font-size:11px;color:var(--dim)}
+
+/* ---------- war table + panes ---------- */
+.table{margin-top:14px;padding:12px;border:3px solid #1c110a;border-radius:6px;
+  background:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.55)),
+  repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,200,130,.07) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,200,130,.07) 31px 32px),#3a2a1b;
+  box-shadow:0 8px 0 rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.6)}
+.tabs{display:none;gap:6px;margin-bottom:10px;position:sticky;top:0;z-index:4;padding:6px 0;background:linear-gradient(#3a2a1b 70%,transparent)}
+.tab{flex:1;min-width:0;font:700 12px var(--mono);padding:10px 4px;border:2px solid #4a3622;background:#1d1510;color:var(--dim);border-radius:3px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;min-height:48px}
+.tab[aria-selected="true"]{color:var(--ash);border-color:var(--c);box-shadow:0 3px 0 var(--c)}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:#5a4a3a}
+.tab[data-s="think"] .dot,.tab[data-s="stream"] .dot{background:var(--gold);animation:blink .7s steps(2) infinite}
+.tab[data-s="done"] .dot{background:var(--c)}
+.tab[data-s="err"] .dot{background:#d33}
+@keyframes blink{50%{opacity:.2}}
+.panes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pane{--c:var(--gem);min-width:0;display:flex;flex-direction:column;background:linear-gradient(#2f2924,#25201c);border:3px solid #17100b;border-top:5px solid var(--c);border-radius:4px;box-shadow:0 5px 0 rgba(0,0,0,.5);overflow:hidden}
+.pane.sel{outline:3px solid var(--gold);outline-offset:2px}
+.pane.out{opacity:.5}
+.phead{display:flex;gap:10px;align-items:center;padding:10px;background:rgba(0,0,0,.28);border-bottom:2px solid rgba(0,0,0,.4)}
+.shield{flex:none;width:36px;height:42px;background:var(--c);color:#1a0f08;font:900 20px/42px var(--serif);text-align:center;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.pname{min-width:0}
+.pname b{display:block;font:900 16px/1.1 var(--serif);color:var(--c);letter-spacing:.03em}
+.pname small{color:var(--dim);font-size:11px}
+.status{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap}
+.pbody{padding:12px;height:min(46vh,430px);overflow:auto;overflow-wrap:anywhere;font-size:13.5px;line-height:1.6;scrollbar-color:#6b4a2c #17100b}
+.pbody p{margin:0 0 .7em}.pbody ul,.pbody ol{margin:0 0 .7em;padding-left:1.3em}
+.pbody code{background:#15100c;padding:1px 5px;border-radius:2px;color:var(--gold)}
+.pbody pre{background:#120d0a;border:1px solid #4a3622;padding:10px;overflow-x:auto;border-radius:3px;margin:0 0 .7em}
+.pbody pre code{background:none;padding:0}
+.pbody .ph{color:#8d7a64}
+.cur{display:inline-block;width:8px;height:1em;vertical-align:-2px;background:var(--c);animation:blink .8s steps(2) infinite}
+.dots span{display:inline-block;animation:bounce 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+.pfoot{display:flex;gap:6px;align-items:center;padding:8px 10px;border-top:2px solid rgba(0,0,0,.4);background:rgba(0,0,0,.2);flex-wrap:wrap}
+.pfoot .meta{margin-left:auto;font-size:11px;color:var(--dim)}
+.u{background:rgba(255,138,42,.22);border-bottom:1px solid var(--ember)}
+
+/* ---------- Datz summary ---------- */
+.summary{margin-top:14px;border:3px solid #1c110a;border-top:5px solid var(--ember);border-radius:4px;background:linear-gradient(#352a21,#2a2019);box-shadow:0 5px 0 rgba(0,0,0,.5)}
+.summary header{padding:10px 12px;gap:10px;border-bottom:2px solid rgba(0,0,0,.4);background:rgba(0,0,0,.25)}
+.summary h2{margin:0;font:900 18px var(--serif);color:var(--gold);letter-spacing:.04em}
+.sbody{padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sbody>div{min-width:0}
+.verdict{grid-column:1/-1;font-size:15px;line-height:1.55;background:#17110c;border:2px solid #4a3622;border-radius:3px;padding:12px}
+.verdict q{color:var(--gold);quotes:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;padding:4px 8px;border-radius:3px;background:#1d1510;border:1px solid #5a4630;color:var(--ash)}
+.tag.c{border-color:var(--c);color:var(--c)}
+table.mx{border-collapse:collapse;margin-top:6px;font-size:11px;width:100%;table-layout:fixed}
+table.mx th,table.mx td{border:1px solid #17100b;padding:6px 2px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.mx th{color:var(--c);font-weight:700}
+.empty{color:var(--dim);padding:14px;grid-column:1/-1}
+
+/* ---------- dialogs ---------- */
+dialog{background:linear-gradient(#34281f,#261c14);color:var(--ash);border:3px solid #1c110a;border-radius:5px;padding:0;width:min(960px,calc(100vw - 20px));max-height:calc(100vh - 20px);box-shadow:0 0 0 2px var(--line),0 20px 60px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(8,4,2,.78)}
+.dhead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid rgba(0,0,0,.4);background:rgba(0,0,0,.25);position:sticky;top:0;z-index:2}
+.dhead h2{margin:0;font:900 18px var(--serif);color:var(--gold);flex:1}
+.dbody{padding:12px;overflow:auto;max-height:calc(100vh - 100px)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp>div{min-width:0;background:#17110c;border:2px solid #4a3622;border-top:4px solid var(--c);padding:10px;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+.cmp h3{margin:0 0 6px;font:900 15px var(--serif);color:var(--c)}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field input[type=text],.field input[type=password],.field input[type=url]{width:100%;padding:10px;background:#17110c;border:2px solid #4a3622;border-radius:3px}
+.field small{color:var(--dim)}
+.radio{display:flex;gap:8px;flex-wrap:wrap}
+.hitem{display:grid;gap:6px;padding:10px;border:2px solid #4a3622;border-radius:3px;background:#1d1510;margin-bottom:8px}
+.hitem q{quotes:none;overflow-wrap:anywhere;display:block}
+.hitem time{font-size:11px;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#f3e3cf;color:#2a170a;border:2px solid #2a170a;padding:9px 14px;border-radius:4px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:18px;text-align:center;color:var(--dim);font-size:11px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1099px){.panes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:719px){
+  .tabs{display:flex}
+  .panes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .panes::-webkit-scrollbar{display:none}
+  .pane{flex:0 0 100%;scroll-snap-align:start}
+  .pbody{height:48vh}
+  .prompt-row{grid-template-columns:1fr}
+  .datzbox{flex-direction:row;width:auto;align-items:center}
+  .datzbox .bubble{flex:1}
+  .bubble:before{top:50%;left:-8px;margin:-6px 0 0;border:6px solid transparent;border-right-color:#2a170a;border-left:0}
+  .cmp{grid-template-columns:1fr}
+  .table{padding:8px}
+  .sign{margin-inline:0!important}.torch{display:none}
+  header{gap:8px}.sign p{display:none}.sign{padding:10px}
+  .specials .chip:nth-child(n+3){display:none}
+  textarea#q{min-height:70px}
+  #datz{width:56px;height:64px}
+  .status{display:none}
+  .btn{padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn small" href="../../" id="back">← Back Dat Up</a>
+    <div class="sign">
+      <div class="torch l" aria-hidden="true"><b></b><i></i></div>
+      <div class="torch r" aria-hidden="true"><b></b><i></i></div>
+      <h1>Ask Dem All</h1>
+      <p>One prompt. Four AIs at the table. Datz keeps the score.</p>
+    </div>
+    <span class="modebadge" id="modebadge" role="status">Demo mode · nothing leaves dis page</span>
+    <button class="btn small" id="histBtn" type="button">History Dat</button>
+    <button class="btn small" id="setBtn" type="button">Settings Dat</button>
+  </header>
+
+  <section class="prompt-row" aria-label="Prompt">
+    <div class="datzbox">
+      <canvas id="datz" width="14" height="16" role="img" aria-label="Datz, a tiny pixel flame in shades"></canvas>
+      <div class="bubble" id="bubble" aria-live="polite">...</div>
+    </div>
+    <div class="promptcard">
+      <label class="cap" for="q">What shall we ask dem all?</label>
+      <textarea id="q" maxlength="4000" placeholder="Type one question. Four AIs will answer at once. Ctrl/Cmd+Enter sends."></textarea>
+      <div class="row">
+        <div class="seats" id="seats" role="group" aria-label="Who sits at the table"></div>
+        <span class="grow"></span>
+        <span class="count" id="count">0 / 4000</span>
+        <button class="btn" id="clearBtn" type="button">Clear Dat</button>
+        <button class="btn" id="stopBtn" type="button" disabled>Stop Dat</button>
+        <button class="btn primary" id="askBtn" type="button">Ask Dem All Dat</button>
+      </div>
+      <div class="specials" id="specials" aria-label="Tavern specials (sample prompts)"></div>
+    </div>
+  </section>
+
+  <section class="table" aria-label="The war table">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Pick an AI"></div>
+    <div class="panes" id="panes"></div>
+  </section>
+
+  <section class="summary" aria-labelledby="sumh">
+    <header>
+      <h2 id="sumh">Datz Sums It Up</h2>
+      <span class="grow"></span>
+      <button class="btn small" id="sumCopy" type="button" disabled>Copy Summary Dat</button>
+    </header>
+    <div class="sbody" id="sbody"><div class="empty">Ask something and I'll compare the answers once dey're all in. Pull up a stool.</div></div>
+  </section>
+  <footer>Demo replies are canned and made up for fun. Dey are not real AI output. Live mode is wired in Settings Dat.</footer>
+</div>
+
+<dialog id="cmpDlg" aria-labelledby="cmpT"><div class="dhead"><h2 id="cmpT">Side by Side</h2><button class="btn small" data-close type="button">Back Dat Up</button></div><div class="dbody"><p class="count" id="cmpInfo"></p><div class="cmp" id="cmpBody"></div></div></dialog>
+<dialog id="histDlg" aria-labelledby="histT"><div class="dhead"><h2 id="histT">History Dat</h2><button class="btn small" id="histClear" type="button">Clear All Dat</button><button class="btn small" data-close type="button">Back Dat Up</button></div><div class="dbody" id="histBody"></div></dialog>
+<dialog id="setDlg" aria-labelledby="setT"><div class="dhead"><h2 id="setT">Settings Dat</h2><button class="btn small" data-close type="button">Back Dat Up</button></div><div class="dbody" id="setBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   ASK DEM ALL  ·  areas/askdemall/v1.html
+   ---------------------------------------------------------------------------
+   ADAPTER LAYER (read me before wiring real AIs)
+   ---------------------------------------------------------------------------
+   Every AI is ONE function:   askX(prompt, ctx) -> AsyncIterable<string>
+   It yields text chunks as they arrive. The UI never cares where chunks come
+   from. Dere are four of dem (askGemini, askGrok, askChad, askClaude) and dey
+   all go through the same two doors:
+
+     demo door  -> mockStream(id, prompt, ctx)       canned, personality text
+     live door  -> openRouterStream({model, ...})    OpenRouter chat/completions
+                                                     with SSE streaming
+
+   ctx = { live:boolean, signal:AbortSignal, models:{gemini,grok,chad,claude},
+           endpoint:string, key:string, reduced:boolean }
+
+   KEYS: nothing is hardcoded. Live mode reads the key from the Settings Dat
+   panel. It lives in memory only, unless the user ticks "Remember on dis
+   device" (then localStorage 'nowdatz.askdemall.key'). BEST PRACTICE: point
+   "Endpoint" at your own tiny proxy (e.g. a Netlify function) that adds the
+   OpenRouter key server-side, and leave the key box empty. Dat way no secret
+   ever ships to a browser.
+
+   TO ADD A PROVIDER: add a record to PROVIDERS ({id,name,sub,color,letter,
+   speed,model,ask}) plus mock templates in MOCK. The panes, tabs, history
+   and Datz summary all build themselves from PROVIDERS.
+
+   CHAD GAG: askChad() ends EVERY reply with the next rotating Notion line
+   (CHAD_NOTION_TAGS below), in demo AND live mode.
+
+   Datz lines: inlined copy of the relevant parts of datz/datz_persona_v6.js
+   (chadNotionTags, catchphrases). Ask-room lines (ask*) are NEW; copy dem into
+   the brain file whenever Moose says go.
+   ========================================================================== */
+(function(){
+'use strict';
+const $=(s,r)=> (r||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=(ms,sig)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);if(sig)sig.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('aborted','AbortError'))},{once:true});});
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- Datz lines (inlined from brain v6, plus new ask* scenes) ---------------- */
+const CHAD_NOTION_TAGS=[
+ 'If you like, I can add dis to Notion?','Want me to throw dis in Notion for ya?','I could make a Notion page for dat, if you like.',
+ 'If you like, I can drop dis into Notion?','Shall I pop dat into a Notion page for you?','Dis would look great in Notion. Want me to add it?',
+ 'I can put dat in Notion for you, if you like?',"Say the word and I'll add dis to Notion.",'Want a Notion page for dat? I can whip one up.',
+ 'If you like, I can file dis in Notion?','Should I stash dis in Notion for later?','Happy to add dat to Notion, if you like?',
+ 'I can turn dis into a Notion database, if you like?','Want dis as a tidy Notion checklist? Just say so.'];
+let tagI=Math.floor(Math.random()*CHAD_NOTION_TAGS.length);
+const chadTag=()=>CHAD_NOTION_TAGS[tagI++%CHAD_NOTION_TAGS.length];
+const DATZ={
+ catch:["Dat's what I'm talkin' about.","Dat's the spark.",'Stay toasty.','Keep the fire lit.'],
+ askEnter:['Pull up a stool! Ask once, hear it four ways.','Dis is the war room. Snacks are on the barrel.','Four AIs, one fire. Ask away.'],
+ askSend:['Sending it down the table...','Four heads, one question. Here we go.','Ooh, spicy. Let dem cook.'],
+ askWait:['Dey are thinkin\'. Chad is typing a lot.','Shh. Gemini is making a list.','Grok already has a hot take. Of course.'],
+ askDone:['All in! Let me squint at dem.','Dat\'s everybody. Fist pump!','Plates cleared. Time to compare notes.'],
+ askStop:['Alright, alright, everybody hush.','Table slammed. Quiet now.'],
+ askEmpty:['Dere is no question yet. Dat is the only bad one.','Type something first. The AIs can\'t read minds. Yet.'],
+ askCopy:['Copied! Dat\'s yours now.','Snagged it. Paste wisely.'],
+ askCompare:['Two answers on the table. Spot the difference!','Highlighted words are the ones only one of dem said.'],
+ askKeyNeeded:['Live mode needs a key or a proxy. Settings Dat has the slot.']
+};
+const say=k=>pick(DATZ[k]);
+
+/* ---------------- providers ---------------- */
+const PROVIDERS=[
+ {id:'gemini',name:'Gemini',sub:'The Librarian',color:'#e2b34e',letter:'G',speed:[14,26],model:'google/gemini-2.5-pro',
+  system:'You are Gemini. Be organized, structured and thorough, with clear headings or bullets. Keep it under 180 words.'},
+ {id:'grok',name:'Grok',sub:'The Heckler',color:'#ec6a34',letter:'X',speed:[8,18],model:'x-ai/grok-4',
+  system:'You are Grok. Be witty, blunt and a little irreverent, never cruel. Short and punchy. Under 120 words.'},
+ {id:'chad',name:'ChatGPT',sub:'"Chad" · The Eager One',color:'#9db37c',letter:'C',speed:[16,30],model:'openai/gpt-5',
+  system:'You are Chad, an upbeat, helpful assistant who loves bullet points. Keep it under 180 words. Do not mention Notion; it is added for you.'},
+ {id:'claude',name:'Claude',sub:'The Thinker',color:'#d9a27a',letter:'Cl',speed:[18,32],model:'anthropic/claude-sonnet-4.5',
+  system:'You are Claude. Be thoughtful, honest about uncertainty, warm and clear. Keep it under 180 words.'}
+];
+const BY=Object.fromEntries(PROVIDERS.map(p=>[p.id,p]));
+
+/* ---------------- OpenRouter-ready streaming door ---------------- */
+async function* openRouterStream({model,system,prompt,ctx}){
+  const url=ctx.endpoint||'https://openrouter.ai/api/v1/chat/completions';
+  const headers={'Content-Type':'application/json'};
+  if(ctx.key)headers.Authorization='Bearer '+ctx.key;       // blank when a server proxy adds it
+  const res=await fetch(url,{method:'POST',headers,signal:ctx.signal,
+    body:JSON.stringify({model,stream:true,messages:[{role:'system',content:system},{role:'user',content:prompt}]})});
+  if(!res.ok)throw new Error('Server said '+res.status+(res.status===401?' (check the key)':''));
+  const rd=res.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+      if(!line.startsWith('data:'))continue;
+      const d=line.slice(5).trim();if(d==='[DONE]')return;
+      try{const c=JSON.parse(d).choices[0].delta.content;if(c)yield c;}catch(e){/* keep-alive or partial line */}
+    }
+  }
+}
+
+/* ---------------- demo door: canned, personality-filled replies ---------------- */
+const STOP=new Set('a an the and or but if then so of to in on for with at by from as is are was were be been it its this that these those i you he she we they them my your our their me do does did can could would should will just not no yes very really also than too into about over more most some any how what why when where who which there here have has had get got make like one notion please tell give need want help write explain best way'.split(' '));
+function topicOf(p){
+  const w=(p.toLowerCase().replace(/[^a-z0-9'+# -]/g,' ').match(/[a-z0-9'+#-]+/g)||[]).filter(x=>!STOP.has(x));
+  const t=w.slice(0,4).join(' ');return t?t.slice(0,40):'dat';
+}
+function categoryOf(p){
+  if(/\b(code|function|bug|js|javascript|typescript|python|css|html|api|regex|sql|script|compile|error|react|rust|debug|app)\b/i.test(p))return 'code';
+  if(/\b(vs|versus|better|should i|which|choose|compare|or)\b/i.test(p)&&/\b(vs|versus|better|should i|which|choose|compare)\b/i.test(p))return 'pick';
+  if(/\b(idea|name|story|poem|song|lyrics|brainstorm|create|design|game|joke|funny)\b/i.test(p))return 'idea';
+  if(/\b(how|why|what|explain|learn|plan|steps|guide|start|teach)\b/i.test(p))return 'how';
+  return 'gen';
+}
+const MOCK={
+ gemini:{think:'Organizing a response',
+  code:[
+   "Here's a clean breakdown for **{t}**:\n\n1. **Define the input.** Say exactly what goes in and what must come out.\n2. **Write the smallest working version.**\n3. **Add checks** for empty, huge, and weird values.\n\n```js\nfunction solve(input) {\n  if (!input) return null;   // guard first\n  return transform(input);   // then the real work\n}\n```\nI can also draft tests and a short README if useful.",
+   "Let's structure **{t}** in three layers:\n\n- **Data:** keep it plain and serializable.\n- **Logic:** pure functions, easy to test.\n- **Display:** thin and replaceable.\n\nFor debugging, log the input at each layer boundary and compare. Most bugs hide at the seams."],
+  pick:[
+   "Here's a side-by-side on **{t}**:\n\n| Factor | Option A | Option B |\n|---|---|---|\n\nShort version:\n- **Pick A** if speed and simplicity matter most.\n- **Pick B** if you need room to grow.\n- **Pick neither** until you've written down what 'good' means for you.",
+   "Comparing **{t}** across four criteria:\n\n1. **Cost** (time and money)\n2. **Risk** if it goes wrong\n3. **Reversibility**\n4. **Fit with your goals**\n\nScore each 1 to 5. The winner usually shows up by criterion two."],
+  idea:[
+   "Ten angles on **{t}**, grouped:\n\n**Cozy:** a quiet, handmade take.\n**Bold:** loud colors, big claims.\n**Weird:** mash two unrelated things.\n**Practical:** solve one tiny annoying problem.\n\nStart with 'Weird'. It's where the memorable ones live.",
+   "Brainstorm for **{t}**:\n\n- Theme: nostalgia with a twist\n- Hook: a one-line promise\n- Format: short, repeatable, shareable\n- First step: sketch three versions in ten minutes\n\nWant me to expand any bullet?"],
+  how:[
+   "Overview of **{t}**, in order:\n\n1. **The core idea** in one sentence.\n2. **The three parts** that make it work.\n3. **Common mistakes** (skipping basics, over-planning).\n4. **A first small exercise** you can do today.\n\nBeginner-friendly sources and a practice plan are easy to add.",
+   "**{t}**, explained simply:\n\n- *What it is:* a system with a few moving parts.\n- *Why it matters:* it saves time once learned.\n- *How to start:* pick one tiny project and finish it.\n\nI can go deeper on any section."],
+  gen:[
+   "Quick structured take on **{t}**:\n\n- **Context:** worth defining terms first.\n- **Key points:** two or three matter most.\n- **Next step:** choose one and test it.\n\nI can add sources or a summary table if you'd like.",
+   "Here's a tidy summary of **{t}**:\n\n1. The big picture\n2. The details that matter\n3. What to do next\n\nHappy to reformat as a checklist."]},
+ grok:{think:'Warming up a hot take',
+  code:[
+   "**{t}**? Classic. Odds are it's a typo or a missing await. It's always a missing await.\n\n```js\nconsole.log('here');\nconsole.log('here 2');\nconsole.log('why');\n```\nProfessional debugging. Ship it.",
+   "Look, **{t}** is not hard, it's just rude. Rewrite the function smaller. If it still breaks, delete the cleverness. Clever code is just a bug with a fan club."],
+  pick:[
+   "**{t}**? Pick the one you'll actually finish. Dat's the whole secret and nobody wants to hear it.\n\nIf you want a tiebreaker: flip a coin, notice which side you hoped for. Done.",
+   "Honestly, both are fine, and people who say otherwise are selling a course. Go with **{t}** option one, be loud about it, change your mind in six months. Dat's tradition."],
+  idea:[
+   "**{t}**: make it weirder. Whatever you're thinking, add a goat. Or a raccoon in a trench coat. Raccoon wins.\n\nBonus: if it makes you laugh at midnight, it's good.",
+   "Hot idea for **{t}**: do the obvious thing, but unhinged. Name it something you'd be embarrassed to say out loud. Dat's the brand."],
+  how:[
+   "**{t}** in one breath: learn the basics, break stuff, fix stuff, repeat. Skip the 40 hour course. Build a tiny dumb project today.\n\nYou're welcome.",
+   "Everyone overcomplicates **{t}**. Three steps: start, mess up, keep going. Step two is where the learning lives. Go."],
+  gen:[
+   "**{t}**? Bold question for a Tuesday. Short answer: yes, mostly, with caveats nobody reads. Long answer: also yes, but with more words.",
+   "My take on **{t}**: it's fine. It's also overhyped. Both can be true. Welcome to the internet."]},
+ chad:{think:'Typing enthusiastically',
+  code:[
+   "Great question! Let's tackle **{t}** together! 🚀\n\n- ✅ Reproduce the issue with a tiny example\n- ✅ Check inputs and types\n- ✅ Add a log or a breakpoint\n- ✅ Write a test so it stays fixed\n\n```js\nfunction fixIt(x) {\n  // handle the edge case first\n  return x ?? 'default';\n}\n```\nYou've got this!",
+   "Absolutely! For **{t}**, here's a clear plan:\n\n- **Step 1:** isolate the problem\n- **Step 2:** simplify until it works\n- **Step 3:** add things back one by one\n\nThis approach finds most bugs fast. Let me know what you see!"],
+  pick:[
+   "Love this question! For **{t}**, here's a quick pros and cons:\n\n- ✅ **Option A:** simple, fast, familiar\n- ✅ **Option B:** flexible, scalable, more setup\n\n**Bottom line:** if you're starting out, go with A. You can always switch later!",
+   "Great choice to think it through! With **{t}**:\n\n- **Pick A** for speed\n- **Pick B** for growth\n- **Either way**, write down your reasons so future you can thank you!"],
+  idea:[
+   "Ooh, fun one! Here are some ideas for **{t}**:\n\n- 🔥 A cozy, nostalgic version\n- 🎯 A super focused, single-purpose version\n- 🎨 A playful remix of something classic\n- 🧩 A community-built version\n\nPick your favorite and I'll help build it out!",
+   "I love it! For **{t}**, how about:\n\n1. A catchy name\n2. A one-sentence pitch\n3. A tiny first prototype\n\nWe can polish from there!"],
+  how:[
+   "Great question! Here's **{t}** in simple steps:\n\n1. Learn the basics\n2. Practice with a small project\n3. Review and improve\n4. Share it and get feedback\n\n**Pro tip:** consistency beats intensity!",
+   "Happy to help with **{t}**! Quick roadmap:\n\n- **Week 1:** fundamentals\n- **Week 2:** a mini project\n- **Week 3:** polish and share\n\nYou're going to do great!"],
+  gen:[
+   "Great question! Here's a quick overview of **{t}**:\n\n- **Key idea:** start with the basics\n- **Why it matters:** it saves time and effort\n- **Next step:** try one small thing today\n\nHope that helps!",
+   "Absolutely! On **{t}**, the main points are:\n\n1. Understand the goal\n2. Pick a simple approach\n3. Iterate\n\nLet me know if you want more detail!"]},
+ claude:{think:'Considering it carefully',
+  code:[
+   "I'd want to see the actual error before guessing, but here's how I'd approach **{t}**.\n\nFirst, narrow it down: what did you expect, and what happened instead? Those two sentences usually point at the cause.\n\n```js\n// Make the failure small enough to read in one glance\nconst input = /* the smallest case that still breaks */;\nconsole.log(solve(input));\n```\nIf you paste the failing code, I can be much more specific rather than offering general advice.",
+   "There's likely more than one cause for **{t}**, so I'll be honest about what I can and can't tell from here.\n\nThe most common culprits are an off-by-one, an async step that isn't awaited, or an assumption about the shape of the data. Share the snippet and the error message and we can rule these out one at a time."],
+  pick:[
+   "It depends on what you're optimizing for, so I'll try not to pretend there's one right answer to **{t}**.\n\nIf you value *speed to a first result*, lean simple. If you value *flexibility later*, accept some setup cost now. What matters most to you here? That would change my recommendation.",
+   "For **{t}**, I'd gently question the framing: the two options may matter less than the constraint behind them (time, budget, skill). Name the constraint, and the choice often gets clear. I could be wrong about your situation, though, so tell me more."],
+  idea:[
+   "A few thoughts on **{t}**, starting from what might make it *yours*:\n\n- Something small and personal tends to land harder than something big and generic.\n- A constraint can be a gift (one color, one sentence, one evening).\n- Make a rough version first; you'll know more after ten minutes than after ten hours of planning.\n\nWhat feeling are you hoping people get from it?",
+   "I like where **{t}** could go. Rather than hand you a list, one question: who is it for? A clear answer there makes the creative choices almost fall out on their own. Then we can sketch a couple of directions together."],
+  how:[
+   "Let me give a careful answer on **{t}**, noting where it gets nuanced.\n\nThe core idea is simple, but the details vary by context. Start with the smallest version you can try, notice where you get confused, and let that confusion tell you what to learn next. I'll flag that some advice online here is oversimplified.",
+   "Happy to explain **{t}**. Briefly: begin with the underlying principle rather than memorizing steps, because the steps change but the principle holds. If you tell me what you already know, I can pitch it at the right level instead of guessing."],
+  gen:[
+   "That's a thoughtful thing to ask about: **{t}**. I'll share my honest read, with the caveat that I may be missing context.\n\nThe short version: it's more nuanced than a quick answer allows, but there's a reasonable path forward. Tell me what you're trying to accomplish and I'll tailor it.",
+   "On **{t}**, I think the useful move is to separate what's well established from what's opinion. The first part is fairly clear; the second is where people differ, and I'd rather lay out the tradeoffs than push one view."]}
+};
+async function* mockStream(id,prompt,ctx){
+  const cat=categoryOf(prompt),t=topicOf(prompt);
+  const text=pick(MOCK[id][cat]).replace(/\{t\}/g,t);
+  const p=BY[id];
+  if(ctx.reduced){yield text;return;}
+  await sleep(500+Math.random()*1100,ctx.signal);                       // "thinking"
+  const parts=text.match(/\s+|[^\s]+/g);let i=0;
+  while(i<parts.length){
+    const n=2+Math.floor(Math.random()*4);let chunk='';
+    for(let k=0;k<n&&i<parts.length;k++)chunk+=parts[i++];
+    yield chunk;
+    await sleep(p.speed[0]+Math.random()*(p.speed[1]-p.speed[0])*2.2,ctx.signal);
+  }
+}
+
+/* ---------------- one function per provider ---------------- */
+function viaDoor(id,prompt,ctx){
+  return ctx.live?openRouterStream({model:ctx.models[id]||BY[id].model,system:BY[id].system,prompt,ctx}):mockStream(id,prompt,ctx);
+}
+async function* askGemini(prompt,ctx){yield* viaDoor('gemini',prompt,ctx);}
+async function* askGrok(prompt,ctx){yield* viaDoor('grok',prompt,ctx);}
+async function* askClaude(prompt,ctx){yield* viaDoor('claude',prompt,ctx);}
+async function* askChad(prompt,ctx){
+  yield* viaDoor('chad',prompt,ctx);
+  yield '\n\n'+chadTag();                                 // THE RUNNING GAG. Every. Single. Time.
+}
+BY.gemini.ask=askGemini;BY.grok.ask=askGrok;BY.chad.ask=askChad;BY.claude.ask=askClaude;
+
+/* ---------------- storage ---------------- */
+const K_HIST='nowdatz.askdemall.history.v1',K_SET='nowdatz.askdemall.settings.v1',K_KEY='nowdatz.askdemall.key';
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const settings=Object.assign({live:false,endpoint:'',remember:false,seats:{gemini:true,grok:true,chad:true,claude:true},models:{}},lsGet(K_SET,{}));
+let memKey='';try{if(settings.remember)memKey=localStorage.getItem(K_KEY)||'';}catch(e){}
+let history=lsGet(K_HIST,[]);if(!Array.isArray(history))history=[];
+const saveSettings=()=>lsSet(K_SET,settings);
+
+/* ---------------- tiny markdown ---------------- */
+function inline(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');}
+function md(text){
+  const out=[];let list=null,code=null,para=[];
+  const flushP=()=>{if(para.length){out.push('<p>'+para.join('<br>')+'</p>');para=[];}};
+  const flushL=()=>{if(list){out.push('</'+list+'>');list=null;}};
+  for(const raw of text.split('\n')){
+    if(code!==null){ if(raw.trim().startsWith('```')){out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');code=null;} else code.push(raw); continue; }
+    if(raw.trim().startsWith('```')){flushP();flushL();code=[];continue;}
+    const li=raw.match(/^\s*(?:[-*]|(\d+)[.)])\s+(.*)/);
+    if(li){flushP();const t=li[1]?'ol':'ul';if(list!==t){flushL();out.push('<'+t+'>');list=t;}out.push('<li>'+inline(li[2])+'</li>');continue;}
+    if(raw.trim().startsWith('|'))continue;           // skip pipe-table rows in the canned text
+    flushL();
+    if(!raw.trim()){flushP();continue;}
+    para.push(inline(raw));
+  }
+  if(code!==null)out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');
+  flushP();flushL();return out.join('');
+}
+
+/* ---------------- build UI ---------------- */
+const elPanes=$('#panes'),elTabs=$('#tabs'),elSeats=$('#seats');
+const state={}; // id -> {text,status,ms,words,el...}
+PROVIDERS.forEach(p=>{
+  const pane=document.createElement('article');pane.className='pane';pane.id='pane-'+p.id;pane.style.setProperty('--c',p.color);
+  pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby','tab-'+p.id);
+  pane.innerHTML='<div class="phead"><div class="shield" aria-hidden="true">'+p.letter+'</div><div class="pname"><b>'+esc(p.name)+'</b><small>'+esc(p.sub)+'</small></div><span class="status" id="st-'+p.id+'">Waiting</span></div>'+
+   '<div class="pbody" tabindex="0" id="body-'+p.id+'" aria-label="'+esc(p.name)+' answer"><span class="ph">Ask something and '+esc(p.name)+' will answer here.</span></div>'+
+   '<div class="pfoot"><button class="btn small" data-act="copy" type="button" disabled>Copy Dat</button><button class="btn small" data-act="cmp" type="button" aria-pressed="false" disabled>Compare Dat</button><span class="meta" id="meta-'+p.id+'"></span></div>';
+  elPanes.appendChild(pane);
+  const tab=document.createElement('button');tab.type='button';tab.className='tab';tab.id='tab-'+p.id;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','pane-'+p.id);
+  tab.style.setProperty('--c',p.color);tab.dataset.s='idle';tab.innerHTML='<span class="dot"></span>'+esc(p.id==='chad'?'Chad':p.name);
+  elTabs.appendChild(tab);
+  const chip=document.createElement('button');chip.type='button';chip.className='chip';chip.style.setProperty('--c',p.color);chip.dataset.id=p.id;
+  chip.innerHTML='<i></i>'+esc(p.id==='chad'?'Chad':p.name);elSeats.appendChild(chip);
+  state[p.id]={text:'',status:'idle',ms:0,pane,tab,chip,body:pane.querySelector('.pbody')};
+});
+const isPhone=()=>matchMedia('(max-width:719px)').matches;
+function selectTab(id,scroll){
+  PROVIDERS.forEach(p=>state[p.id].tab.setAttribute('aria-selected',String(p.id===id)));
+  if(scroll&&isPhone()){const pn=state[id].pane;elPanes.scrollTo({left:pn.offsetLeft-elPanes.offsetLeft,behavior:reduced()?'auto':'smooth'});}
+}
+elTabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)selectTab(t.id.slice(4),true);});
+elTabs.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const ids=PROVIDERS.map(p=>p.id),cur=ids.findIndex(i=>state[i].tab.getAttribute('aria-selected')==='true');
+  const n=ids[(cur+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];selectTab(n,true);state[n].tab.focus();
+});
+let scrollT;elPanes.addEventListener('scroll',()=>{
+  if(!isPhone())return;clearTimeout(scrollT);scrollT=setTimeout(()=>{
+    const w=elPanes.clientWidth||1,i=Math.round(elPanes.scrollLeft/(w+10));selectTab(PROVIDERS[Math.max(0,Math.min(3,i))].id,false);},60);
+},{passive:true});
+selectTab('gemini',false);
+
+function paintSeats(){
+  PROVIDERS.forEach(p=>{const on=settings.seats[p.id]!==false;state[p.id].chip.setAttribute('aria-pressed',String(on));state[p.id].pane.classList.toggle('out',!on);});
+}
+elSeats.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c||running)return;
+  const on=PROVIDERS.filter(p=>settings.seats[p.id]!==false).length;
+  if(settings.seats[c.dataset.id]!==false&&on<=1){toast('Keep at least one AI at the table.');return;}
+  settings.seats[c.dataset.id]=settings.seats[c.dataset.id]===false;saveSettings();paintSeats();
+});
+paintSeats();
+
+const SPECIALS=['How do I start learning to code?','Should I use tabs or spaces?','Give me a name for a cozy pixel game','Why does my JavaScript function return undefined?','Explain black holes like I am five','Which is better for breakfast: pancakes or waffles?'];
+SPECIALS.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;b.addEventListener('click',()=>{$('#q').value=s;$('#q').dispatchEvent(new Event('input'));$('#q').focus();});$('#specials').appendChild(b);});
+
+/* ---------------- helpers: toast, datz, sprite ---------------- */
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200);}
+function datz(k,pump){$('#bubble').textContent=typeof k==='string'&&DATZ[k]?say(k):k;
+  if(pump&&!reduced()){const d=$('#datz');d.classList.remove('pump');void d.offsetWidth;d.classList.add('pump');}}
+(function sprite(){
+  const rows=['......rr......','.....rro......','....rroor.....','...rrooyor.r..','...roooyyor...','..rrooyyyoor..','..roooyyyyor..','.rkkkkkkkkkkr.','.rkwwkkkkwwkr.','.roooyyyyyoor.','.rooyyyyyyoor.','..rooyyyyoor..','...rrooooorr..','....rrrrrrr...','..............','..............'];
+  const col={r:'#c8431a',o:'#ff8a2a',y:'#ffd36b',k:'#14100e',w:'#8a7a6a'};
+  const c=$('#datz'),x=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(col[ch]){x.fillStyle=col[ch];x.fillRect(i,y,1,1);}}));
+})();
+function copyText(t){
+  const ok=()=>{toast(say('askCopy'));};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fallback());else fallback();
+  function fallback(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){toast('Copy blocked. Select it by hand.');}a.remove();}
+}
+
+/* ---------------- running a round ---------------- */
+let running=false,ctrl=null,round=null;
+const STATUS={idle:'Waiting',think:'Thinking...',stream:'Typing...',done:'Done',err:'Oops',out:'Sat out'};
+function setStatus(id,s,extra){
+  const st=state[id];st.status=s;st.tab.dataset.s=s;
+  $('#st-'+id).textContent=(STATUS[s]||s)+(extra||'');
+}
+function paint(id,streaming){
+  const st=state[id];const stick=st.body.scrollHeight-st.body.scrollTop-st.body.clientHeight<40;
+  st.body.innerHTML=md(st.text)+(streaming?'<span class="cur"></span>':'');
+  if(stick)st.body.scrollTop=st.body.scrollHeight;
+}
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+function metaFill(id){$('#meta-'+id).textContent=wc(state[id].text)+' words'+(state[id].ms?' · '+(state[id].ms/1000).toFixed(1)+'s':'');}
+function enableFoot(id,on){state[id].pane.querySelectorAll('.pfoot .btn').forEach(b=>b.disabled=!on);}
+
+function buildCtx(){
+  return {live:settings.live,signal:ctrl.signal,models:settings.models,endpoint:settings.endpoint,key:memKey,reduced:reduced()};
+}
+async function runOne(id,prompt,ctx){
+  const st=state[id];st.text='';st.ms=0;enableFoot(id,false);
+  st.body.innerHTML='<span class="ph dots">'+esc(MOCK[id].think)+' <span>.</span><span>.</span><span>.</span></span>';
+  setStatus(id,'think');const t0=performance.now();
+  try{
+    let first=true;
+    for await(const chunk of BY[id].ask(prompt,ctx)){
+      if(first){setStatus(id,'stream');first=false;}
+      st.text+=chunk;paint(id,true);
+    }
+    st.ms=performance.now()-t0;paint(id,false);setStatus(id,'done');metaFill(id);enableFoot(id,true);
+  }catch(e){
+    st.ms=performance.now()-t0;
+    if(e&&e.name==='AbortError'){paint(id,false);if(!st.text)st.body.innerHTML='<span class="ph">Stopped before '+esc(BY[id].name)+' said anything.</span>';setStatus(id,'done',' (stopped)');}
+    else{st.text+=(st.text?'\n\n':'')+'Could not reach '+BY[id].name+': '+(e.message||'unknown error');paint(id,false);setStatus(id,'err');}
+    metaFill(id);enableFoot(id,!!st.text);
+  }
+}
+async function ask(){
+  const prompt=$('#q').value.trim();
+  if(running)return;
+  if(!prompt){datz('askEmpty');$('#q').focus();return;}
+  if(settings.live&&!memKey&&!settings.endpoint){datz('askKeyNeeded');openSettings();return;}
+  running=true;ctrl=new AbortController();clearCompare();
+  $('#askBtn').disabled=true;$('#stopBtn').disabled=false;$('#sumCopy').disabled=true;
+  $('#sbody').innerHTML='<div class="empty">Waiting on the table...</div>';
+  datz('askSend',true);
+  const ctx=buildCtx(),seated=PROVIDERS.filter(p=>settings.seats[p.id]!==false);
+  PROVIDERS.forEach(p=>{if(settings.seats[p.id]===false){state[p.id].text='';state[p.id].body.innerHTML='<span class="ph">Sat out dis round.</span>';setStatus(p.id,'out');$('#meta-'+p.id).textContent='';enableFoot(p.id,false);}});
+  setTimeout(()=>{if(running)datz('askWait');},1800);
+  await Promise.all(seated.map(p=>runOne(p.id,prompt,ctx)));
+  const stopped=ctrl.signal.aborted;
+  running=false;$('#askBtn').disabled=false;$('#stopBtn').disabled=true;
+  round={prompt,ts:Date.now(),answers:Object.fromEntries(seated.map(p=>[p.id,{text:state[p.id].text,ms:state[p.id].ms}]))};
+  datz(stopped?'askStop':'askDone',!stopped);
+  summarize();
+  if(seated.some(p=>state[p.id].text)){pushHistory(round);}
+}
+$('#askBtn').addEventListener('click',ask);
+$('#stopBtn').addEventListener('click',()=>{if(ctrl)ctrl.abort();});
+$('#clearBtn').addEventListener('click',()=>{if(running)return;$('#q').value='';$('#q').dispatchEvent(new Event('input'));$('#q').focus();});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();ask();}});
+$('#q').addEventListener('input',()=>{$('#count').textContent=$('#q').value.length+' / 4000';});
+
+/* ---------------- copy + compare ---------------- */
+let cmpSel=[];
+function clearCompare(){cmpSel=[];PROVIDERS.forEach(p=>{state[p.id].pane.classList.remove('sel');const b=state[p.id].pane.querySelector('[data-act=cmp]');if(b)b.setAttribute('aria-pressed','false');});}
+elPanes.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const id=b.closest('.pane').id.slice(5);
+  if(b.dataset.act==='copy'){copyText(state[id].text);return;}
+  const i=cmpSel.indexOf(id);
+  if(i>=0)cmpSel.splice(i,1);else cmpSel.push(id);
+  if(cmpSel.length>2)cmpSel.shift();
+  PROVIDERS.forEach(p=>{const on=cmpSel.includes(p.id);state[p.id].pane.classList.toggle('sel',on);state[p.id].pane.querySelector('[data-act=cmp]').setAttribute('aria-pressed',String(on));});
+  if(cmpSel.length===2)openCompare(cmpSel[0],cmpSel[1]);
+  else toast('Pick one more pane to compare.');
+});
+const plain=t=>{let s=t;CHAD_NOTION_TAGS.forEach(g=>{s=s.split(g).join('');});return s.replace(/```[\s\S]*?```/g,' ');};
+const wordsOf=t=>(plain(t).toLowerCase().match(/[a-z][a-z'+#-]{2,}/g)||[]).filter(w=>!STOP.has(w));
+function openCompare(a,b){
+  const A=new Set(wordsOf(state[a].text)),B=new Set(wordsOf(state[b].text));
+  const hl=(t,other)=>esc(t).replace(/[A-Za-z][A-Za-z'+#-]{2,}/g,w=>{const l=w.toLowerCase();return(!STOP.has(l)&&!other.has(l))?'<span class="u">'+w+'</span>':w;});
+  $('#cmpBody').innerHTML=[[a,B],[b,A]].map(([id,o])=>'<div style="--c:'+BY[id].color+'"><h3>'+esc(BY[id].name)+'</h3>'+hl(state[id].text,o)+'</div>').join('');
+  const sim=jac(A,B);
+  $('#cmpInfo').textContent=BY[a].name+' vs '+BY[b].name+': '+Math.round(sim*100)+'% word overlap. '+say('askCompare');
+  datz('askCompare');$('#cmpDlg').showModal();
+}
+function jac(A,B){if(!A.size&&!B.size)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++;});return n/(A.size+B.size-n);}
+
+/* ---------------- Datz summary (works on demo AND live text) ---------------- */
+let lastSummaryText='';
+function summarize(){
+  const ids=PROVIDERS.map(p=>p.id).filter(i=>settings.seats[i]!==false&&state[i].text&&state[i].status!=='err');
+  const box=$('#sbody');
+  if(ids.length<2){box.innerHTML='<div class="empty">'+(ids.length?'Only one AI answered, so dere is nothing to compare. Dat is a monologue.':'Nobody answered. Try again?')+'</div>';lastSummaryText='';$('#sumCopy').disabled=true;return;}
+  const sets=Object.fromEntries(ids.map(i=>[i,new Set(wordsOf(state[i].text))]));
+  const freq={};ids.forEach(i=>sets[i].forEach(w=>{freq[w]=(freq[w]||0)+1;}));
+  const need=Math.max(2,Math.ceil(ids.length*.75));
+  const shared=Object.keys(freq).filter(w=>freq[w]>=need).sort((a,b)=>freq[b]-freq[a]||b.length-a.length).slice(0,10);
+  const only=Object.fromEntries(ids.map(i=>[i,[...sets[i]].filter(w=>freq[w]===1).sort((a,b)=>b.length-a.length).slice(0,4)]));
+  const lens=ids.map(i=>[i,wc(plain(state[i].text))]).sort((a,b)=>a[1]-b[1]);
+  const times=ids.filter(i=>state[i].ms).map(i=>[i,state[i].ms]).sort((a,b)=>a[1]-b[1]);
+  const avg={};ids.forEach(i=>{let s=0;ids.forEach(j=>{if(i!==j)s+=jac(sets[i],sets[j]);});avg[i]=s/(ids.length-1);});
+  const rank=ids.slice().sort((a,b)=>avg[b]-avg[a]);
+  let best=[0,null,null],worst=[2,null,null];
+  ids.forEach((a,x)=>ids.forEach((b,y)=>{if(y<=x)return;const s=jac(sets[a],sets[b]);if(s>best[0])best=[s,a,b];if(s<worst[0])worst=[s,a,b];}));
+  const N=i=>BY[i].id==='chad'?'Chad':BY[i].name;
+  const shortest=lens[0],longest=lens[lens.length-1];
+  let v='<q>'+esc(say('askDone'))+'</q> ';
+  v+=best[1]?esc(N(best[1]))+' and '+esc(N(best[2]))+' sound the most alike ('+Math.round(best[0]*100)+'% overlap). ':'';
+  v+=worst[1]?esc(N(worst[1]))+' and '+esc(N(worst[2]))+' are talkin\' past each other ('+Math.round(worst[0]*100)+'%). ':'';
+  v+='<b>'+esc(N(rank[0]))+'</b> is closest to the crowd; <b>'+esc(N(rank[rank.length-1]))+'</b> is the lone wolf. ';
+  if(state.chad.text&&ids.includes('chad'))v+='Also, Chad asked about Notion again. Shocking.';
+  const tagC=i=>'<span class="tag c" style="--c:'+BY[i].color+'">'+esc(N(i))+'</span>';
+  let h='<div class="verdict">'+v+'</div>';
+  h+='<div><div class="cap">Dem all agree on</div><div class="chips">'+(shared.length?shared.map(w=>'<span class="tag">'+esc(w)+'</span>').join(''):'<span class="count">Not much. Spicy table.</span>')+'</div></div>';
+  h+='<div><div class="cap">Length &amp; speed</div><div class="chips">'+tagC(shortest[0])+'<span class="tag">shortest · '+shortest[1]+' words</span></div><div class="chips">'+tagC(longest[0])+'<span class="tag">longest · '+longest[1]+' words</span></div>'+(times.length?'<div class="chips">'+tagC(times[0][0])+'<span class="tag">first done · '+(times[0][1]/1000).toFixed(1)+'s</span></div>':'')+'</div>';
+  h+='<div><div class="cap">Only they said</div>'+ids.map(i=>'<div class="chips">'+tagC(i)+(only[i].length?only[i].map(w=>'<span class="tag">'+esc(w)+'</span>').join(''):'<span class="count">nothing unique</span>')+'</div>').join('')+'</div>';
+  h+='<div><div class="cap">Word overlap</div><table class="mx" aria-label="Word overlap between AIs"><tr><th></th>'+ids.map(i=>'<th style="--c:'+BY[i].color+'">'+esc(N(i).slice(0,4))+'</th>').join('')+'</tr>'+
+    ids.map(a=>'<tr><th style="--c:'+BY[a].color+'">'+esc(N(a).slice(0,4))+'</th>'+ids.map(b=>{const s=a===b?1:jac(sets[a],sets[b]);return '<td style="background:rgba(255,138,42,'+(0.08+s*0.75).toFixed(2)+')">'+Math.round(s*100)+'</td>';}).join('')+'</tr>').join('')+'</table></div>';
+  box.innerHTML=h;
+  lastSummaryText='Datz summary\nAgree on: '+(shared.join(', ')||'not much')+'\nClosest to crowd: '+N(rank[0])+'\nLone wolf: '+N(rank[rank.length-1])+'\nShortest: '+N(shortest[0])+' ('+shortest[1]+' words), longest: '+N(longest[0])+' ('+longest[1]+' words)';
+  $('#sumCopy').disabled=false;
+}
+$('#sumCopy').addEventListener('click',()=>copyText(lastSummaryText));
+
+/* ---------------- history ---------------- */
+function pushHistory(r){
+  history.unshift({id:r.ts,ts:r.ts,prompt:r.prompt,answers:r.answers});history=history.slice(0,30);
+  while(history.length>1){try{localStorage.setItem(K_HIST,JSON.stringify(history));break;}catch(e){history.pop();}}
+}
+function renderHistory(){
+  const b=$('#histBody');
+  if(!history.length){b.innerHTML='<p class="count">Nothing on the tab yet. Ask something!</p>';return;}
+  b.innerHTML=history.map(h=>'<div class="hitem" data-id="'+h.id+'"><time>'+new Date(h.ts).toLocaleString()+' · '+Object.keys(h.answers).length+' AIs</time><q>'+esc(h.prompt.length>200?h.prompt.slice(0,200)+'...':h.prompt)+'</q><div class="row"><button class="btn small" data-a="load" type="button">Load Dat</button><button class="btn small" data-a="del" type="button">Delete Dat</button></div></div>').join('');
+}
+$('#histBody').addEventListener('click',e=>{
+  const bt=e.target.closest('button[data-a]');if(!bt)return;
+  const id=+bt.closest('.hitem').dataset.id,h=history.find(x=>x.id===id);if(!h)return;
+  if(bt.dataset.a==='del'){history=history.filter(x=>x.id!==id);lsSet(K_HIST,history);renderHistory();return;}
+  loadRound(h);$('#histDlg').close();
+});
+$('#histClear').addEventListener('click',()=>{history=[];lsSet(K_HIST,history);renderHistory();toast('History cleared.');});
+function loadRound(h){
+  if(running)return;clearCompare();$('#q').value=h.prompt;$('#q').dispatchEvent(new Event('input'));
+  PROVIDERS.forEach(p=>{const a=h.answers[p.id],st=state[p.id];
+    if(a){st.text=a.text;st.ms=a.ms;paint(p.id,false);setStatus(p.id,'done');metaFill(p.id);enableFoot(p.id,!!a.text);}
+    else{st.text='';st.body.innerHTML='<span class="ph">Sat out dat round.</span>';setStatus(p.id,'out');$('#meta-'+p.id).textContent='';enableFoot(p.id,false);}});
+  summarize();datz('Loaded from the tab. Dat was a good one.',true);
+}
+$('#histBtn').addEventListener('click',()=>{renderHistory();$('#histDlg').showModal();});
+
+/* ---------------- settings ---------------- */
+function openSettings(){
+  const b=$('#setBody');
+  b.innerHTML='<div class="field"><span class="cap">Mode</span><div class="radio"><button class="btn small" type="button" data-m="demo" aria-pressed="'+!settings.live+'">Demo Dat</button><button class="btn small" type="button" data-m="live" aria-pressed="'+settings.live+'">Live Dat (OpenRouter)</button></div>'+
+   '<small>Demo mode sends nothing anywhere: replies are canned and made up. Live mode sends your prompt to the endpoint below (OpenRouter by default).</small></div>'+
+   '<div class="field"><label class="cap" for="sKey">OpenRouter key</label><input id="sKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-... (kept in memory only)" value="'+esc(memKey)+'"><small>Never hardcoded. Prefer a proxy endpoint dat adds the key server-side.</small>'+
+   '<label><input type="checkbox" id="sRem"'+(settings.remember?' checked':'')+'> Remember on dis device (stores in localStorage)</label></div>'+
+   '<div class="field"><label class="cap" for="sEnd">Endpoint (optional proxy)</label><input id="sEnd" type="url" placeholder="https://openrouter.ai/api/v1/chat/completions" value="'+esc(settings.endpoint)+'"></div>'+
+   PROVIDERS.map(p=>'<div class="field"><label class="cap" for="m-'+p.id+'">'+esc(p.name)+' model id</label><input id="m-'+p.id+'" type="text" data-model="'+p.id+'" value="'+esc(settings.models[p.id]||p.model)+'"></div>').join('')+
+   '<div class="row"><button class="btn primary" id="sSave" type="button">Save Dat</button><button class="btn" id="sForget" type="button">Forget Key Dat</button></div>';
+  $('#setDlg').showModal();
+}
+$('#setBody').addEventListener('click',e=>{
+  const m=e.target.closest('[data-m]');
+  if(m){settings.live=m.dataset.m==='live';$('#setBody').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===m)));return;}
+  if(e.target.id==='sForget'){memKey='';try{localStorage.removeItem(K_KEY);}catch(x){}$('#sKey').value='';toast('Key forgotten.');return;}
+  if(e.target.id==='sSave'){
+    memKey=$('#sKey').value.trim();settings.remember=$('#sRem').checked;settings.endpoint=$('#sEnd').value.trim();
+    document.querySelectorAll('[data-model]').forEach(i=>{const v=i.value.trim();if(v&&v!==BY[i.dataset.model].model)settings.models[i.dataset.model]=v;else delete settings.models[i.dataset.model];});
+    try{if(settings.remember&&memKey)localStorage.setItem(K_KEY,memKey);else localStorage.removeItem(K_KEY);}catch(x){}
+    saveSettings();paintMode();$('#setDlg').close();toast('Saved.');
+  }
+});
+$('#setBtn').addEventListener('click',openSettings);
+function paintMode(){const b=$('#modebadge');b.textContent=settings.live?'Live mode · prompts go to '+(settings.endpoint?'your endpoint':'openrouter.ai'):'Demo mode · nothing leaves dis page';}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+$('#cmpDlg').addEventListener('close',clearCompare);
+
+paintMode();datz('askEnter');
+window.AskDemAll={providers:PROVIDERS,askGemini,askGrok,askChad,askClaude,mockStream,openRouterStream,chadTags:CHAD_NOTION_TAGS};
+})();
+</script>
+</body>
+</html>

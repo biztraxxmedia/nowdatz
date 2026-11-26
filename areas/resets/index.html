@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset Forge · NowDatz</title>
+<meta name="description" content="Track every AI's weekly and rolling-window reset with live countdowns. Saved only in your browser.">
+<style>
+:root{--bg:#17110d;--bg2:#211812;--wood:#3b2a1c;--wood2:#503a25;--stone:#2b2724;--stone2:#3b3531;--line:#574a3d;--ember:#ff7a2f;--amber:#ffb23e;--bone:#f3e6cd;--mut:#bfae92;--crit:#ff5233;--soon:#ffae3b;--today:#f0dc8a;--calm:#93a4ac;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#4a2a14 0,transparent 70%),var(--bg);color:var(--bone);font:16px/1.45 "Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 60px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;padding:8px;z-index:99}
+/* buttons */
+.btn{background:linear-gradient(#5a4129,#43301d);border:2px solid #1b120b;border-radius:8px;box-shadow:inset 0 2px 0 #7b5b3a,0 3px 0 #120b06;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:700;color:var(--bone);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .08s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #7b5b3a,0 1px 0 #120b06}
+.btn.hot{background:linear-gradient(#ff9440,#d4521a);box-shadow:inset 0 2px 0 #ffc07f,0 3px 0 #5a1d06;color:#1c0c04;text-shadow:0 1px 0 #ffc99a}
+.btn.sm{min-height:36px;padding:5px 10px;font-size:.85rem}
+.btn.ghost{background:transparent;box-shadow:none;border-color:var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+/* header */
+header.top{display:flex;gap:14px;align-items:flex-end;padding:14px 0 6px;flex-wrap:wrap}
+.tower{flex:0 0 auto;width:92px}
+.tower svg{width:100%;height:auto;display:block;overflow:visible}
+.ttl{flex:1 1 260px;min-width:0}
+.ttl .nav{margin-bottom:6px}
+h1{margin:0;font:900 clamp(1.7rem,5vw,2.7rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:.5px;text-shadow:0 3px 0 #000}
+h1 em{font-style:normal;color:var(--ember)}
+.sub{color:var(--mut);margin:4px 0 0;max-width:560px}
+.datz{display:flex;gap:10px;align-items:flex-end;flex:1 1 300px;min-width:0}
+.datz .dsvg{width:64px;flex:0 0 64px}
+.datz svg{width:100%;height:auto;display:block;overflow:visible}
+.bubble{position:relative;background:var(--bone);color:#2a1a0e;padding:9px 12px;border-radius:12px;border:3px solid #1b120b;font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1;max-width:420px}
+.bubble:before{content:"";position:absolute;left:-12px;bottom:14px;border:7px solid transparent;border-right:9px solid #1b120b}
+.bubble:after{content:"";position:absolute;left:-7px;bottom:16px;border:5px solid transparent;border-right:7px solid var(--bone)}
+.dBody{transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.dArm{transform-origin:2px 12px}
+.pump .dBody{animation:bounce .35s ease-in-out 4}
+.pump .dArm{animation:pump .35s ease-in-out 4}
+@keyframes sway{50%{transform:scaleY(1.04) skewX(1.5deg)}}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+@keyframes pump{50%{transform:translateY(-14px) rotate(-18deg)}}
+/* toolbar */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:linear-gradient(var(--wood2),var(--wood));border:3px solid #1b120b;border-radius:var(--r);padding:10px;margin:10px 0 14px;box-shadow:inset 0 2px 0 #6a4d31}
+.bar .grow{flex:1}
+.bar label{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+select,input[type=text],input[type=number],input[type=time],input[type=datetime-local],textarea{background:#120c08;border:2px solid var(--line);border-radius:7px;padding:8px 9px;min-height:40px;max-width:100%}
+select{padding-right:4px}
+/* panels */
+.panel{background:var(--stone);border:3px solid #1b120b;border-radius:var(--r);box-shadow:inset 0 2px 0 #4a433d;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 8px;font:800 1.15rem Georgia,serif;letter-spacing:.4px;color:var(--amber)}
+.hero{display:grid;grid-template-columns:1fr;gap:6px;border-color:#1b120b}
+.hero .big{font-size:clamp(2rem,9vw,3.6rem);font-weight:800;line-height:1.05;color:var(--bone);text-shadow:0 0 18px rgba(255,122,47,.45);overflow-wrap:anywhere}
+.hero[data-tier=crit] .big{color:#ffd9c9;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 30px rgba(255,82,51,.95)}}
+.hero .who{font-weight:700;color:var(--mut)}
+/* timeline */
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:#120c08;border:0;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ember);color:#1c0c04;font-weight:800}
+.track{position:relative;margin:8px 0 0;border-top:4px solid var(--wood2);overflow:hidden}
+.track .tick{position:absolute;top:-4px;height:10px;width:2px;background:var(--line)}
+.track .tlab{position:absolute;top:8px;font-size:.72rem;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.track .now{position:absolute;left:0;top:-8px;width:3px;height:16px;background:var(--ember);box-shadow:0 0 8px var(--ember)}
+.mk{position:absolute;display:flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;height:24px;white-space:nowrap;font-size:.78rem;color:var(--bone)}
+.mk i{display:block;width:14px;height:14px;transform:rotate(45deg);border:2px solid #000;flex:0 0 14px}
+.mk.flip{flex-direction:row-reverse}
+.tl-empty{color:var(--mut);font-size:.9rem;padding:10px 0}
+[data-t=crit]{--c:var(--crit)}[data-t=soon]{--c:var(--soon)}[data-t=today]{--c:var(--today)}[data-t=calm]{--c:var(--calm)}[data-t=idle]{--c:var(--line)}
+.mk i{background:var(--c)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:linear-gradient(var(--stone2),var(--stone));border:3px solid #1b120b;border-top:6px solid var(--c,var(--line));border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:inset 0 2px 0 #4f4740}
+.card[data-tier=crit]{animation:throb 1.4s ease-in-out infinite}
+@keyframes throb{50%{box-shadow:0 0 18px rgba(255,82,51,.5),inset 0 2px 0 #4f4740}}
+.ch{display:flex;gap:10px;align-items:center}
+.badge{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:3px solid #000;border-radius:6px;font:900 1.05rem Georgia,serif;color:#1b0f06;box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.ch h3{margin:0;font-size:1.1rem;flex:1;min-width:0;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;border:2px solid var(--c,var(--line));color:var(--c,var(--mut));white-space:nowrap}
+.lim{border-top:2px dashed var(--line);padding-top:9px;display:grid;gap:6px}
+.lim .lh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lim .lbl{font-weight:800;font-size:.9rem}
+.lim .when{color:var(--mut);font-size:.8rem}
+.cd{font-size:1.55rem;font-weight:800;color:var(--c,var(--bone));overflow-wrap:anywhere}
+.meter{height:16px;background:#0f0a07;border:2px solid #000;border-radius:5px;overflow:hidden;position:relative}
+.meter b{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--amber) 0 8px,#e39a2c 8px 10px);transition:width .3s}
+.meter b[data-l=hi]{background:repeating-linear-gradient(90deg,var(--crit) 0 8px,#cf3d22 8px 10px)}
+.meter b[data-l=lo]{background:repeating-linear-gradient(90deg,#b49a74 0 8px,#9c8460 8px 10px)}
+.meter .pace{position:absolute;top:0;bottom:0;width:2px;background:var(--bone);opacity:.8}
+.urow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.urow input[type=range]{flex:1 1 120px;min-width:0;accent-color:var(--ember);height:28px}
+.urow input[type=number]{width:74px}
+.pace-t{font-size:.82rem;color:var(--mut);min-height:1.2em}
+.cf{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center}
+.note{font-size:.85rem;color:var(--mut);font-style:italic;overflow-wrap:anywhere}
+.empty{text-align:center;padding:26px 12px}
+.empty p{max-width:480px;margin:6px auto 14px;color:var(--mut)}
+.nlist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.nlist li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#120c08;border-radius:7px;padding:7px 10px;border-left:6px solid var(--c)}
+.nlist li .mono{font-weight:800}
+.nlist li .sp{flex:1;min-width:120px;overflow-wrap:anywhere}
+/* dialog */
+dialog{background:var(--stone);color:var(--bone);border:4px solid #1b120b;border-radius:12px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100vh - 20px);box-shadow:0 0 0 2000px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{background:linear-gradient(var(--wood2),var(--wood));padding:10px 14px;font:800 1.15rem Georgia,serif;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.db{padding:14px;display:grid;gap:12px;overflow-y:auto;max-height:calc(100vh - 150px)}
+.f{display:grid;gap:4px}
+.f>label,.f>.lb{font-weight:700;font-size:.88rem;color:var(--amber)}
+.f small{color:var(--mut)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{background:#120c08;border:2px solid var(--line);border-radius:99px;padding:5px 12px;min-height:36px;cursor:pointer}
+.presets button[aria-pressed=true]{border-color:var(--ember);background:#3a1d0e}
+.wbox{border:2px dashed var(--line);border-radius:8px;padding:10px;display:grid;gap:8px}
+.df{padding:12px 14px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:#1d1713}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px}.chk input{width:20px;height:20px;accent-color:var(--ember)}
+textarea{width:100%;min-height:150px;font:.8rem ui-monospace,Menlo,monospace}
+.toasts{position:fixed;right:10px;bottom:10px;left:10px;display:grid;gap:8px;justify-items:end;z-index:50;pointer-events:none}
+.toast{background:var(--bone);color:#2a1a0e;border:3px solid #1b120b;border-radius:10px;padding:9px 13px;font-weight:700;max-width:420px;box-shadow:0 5px 0 rgba(0,0,0,.5);animation:in .25s}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+footer{color:var(--mut);font-size:.82rem;text-align:center;padding:10px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.tower{width:70px}.datz .dsvg{width:50px;flex-basis:50px}.bar .btn{flex:1 1 auto;justify-content:center}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the forge</a>
+<div class="wrap">
+<header class="top">
+  <div class="tower" aria-hidden="true">
+    <svg viewBox="0 0 92 120" shape-rendering="crispEdges">
+      <rect x="22" y="14" width="48" height="104" fill="#4a433d" stroke="#000" stroke-width="3"/>
+      <path d="M18 14h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v-8h4v14H18z" fill="#5d554d" stroke="#000" stroke-width="2"/>
+      <circle cx="46" cy="52" r="22" fill="#f3e6cd" stroke="#1b120b" stroke-width="4"/>
+      <g id="tkTicks" stroke="#3b2a1c" stroke-width="2"></g>
+      <line id="tkH" x1="46" y1="52" x2="46" y2="40" stroke="#1b120b" stroke-width="4" stroke-linecap="square"/>
+      <line id="tkM" x1="46" y1="52" x2="46" y2="34" stroke="#c4421a" stroke-width="3" stroke-linecap="square"/>
+      <rect x="38" y="88" width="16" height="30" fill="#ff7a2f" stroke="#000" stroke-width="3"/>
+      <rect x="42" y="96" width="8" height="22" fill="#ffd27a"/>
+    </svg>
+  </div>
+  <div class="ttl">
+    <div class="nav"><a class="btn sm ghost" href="../../">&larr; Back Dat Up</a></div>
+    <h1>Reset <em>Forge</em></h1>
+    <p class="sub">The clock tower for your AI limits. Type in each reset once, watch the countdowns, and never get caught empty-handed. Nothing leaves your browser.</p>
+  </div>
+  <div class="datz" id="datz">
+    <div class="dsvg" aria-hidden="true"><svg id="dsvg" viewBox="0 0 16 15" shape-rendering="crispEdges"></svg></div>
+    <div class="bubble" id="bubble" role="status" aria-live="polite">...</div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="bar" role="toolbar" aria-label="Forge tools">
+    <button class="btn hot" data-act="add">+ Add AI Dat</button>
+    <button class="btn" data-act="bell" id="bellBtn">Ring Dat Bell</button>
+    <label>Heads-up
+      <select id="lead" aria-label="Heads-up before a reset">
+        <option value="0">At reset only</option><option value="5">5 min before</option><option value="10">10 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option><option value="180">3 hours before</option>
+      </select></label>
+    <span class="grow"></span>
+    <button class="btn" data-act="export">Export Dat</button>
+    <button class="btn" data-act="import">Import Dat</button>
+  </div>
+
+  <section class="panel hero" id="hero" aria-label="Next reset" data-tier="idle" data-t="idle">
+    <h2>Next Reset</h2>
+    <div class="big mono" id="heroCd">--:--:--</div>
+    <div class="who" id="heroWho">Add an AI to light the forge.</div>
+  </section>
+
+  <section class="panel" aria-label="Reset timeline">
+    <div class="tl-head"><h2>Reset Timeline</h2>
+      <div class="seg" role="group" aria-label="Timeline range">
+        <button data-range="24" aria-pressed="false">24 hours</button><button data-range="72" aria-pressed="false">3 days</button><button data-range="168" aria-pressed="true">7 days</button>
+      </div></div>
+    <div id="timeline"></div>
+    <ul class="nlist" id="nextList" style="margin-top:12px"></ul>
+  </section>
+
+  <section aria-label="Your AIs"><div class="grid" id="grid"></div></section>
+</main>
+<footer>Datz does the math, you type the numbers. No account, no API reads, no tracking. Notifications only ring while Dis tab stays open. <span id="tzNote"></span></footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form method="dialog" id="form" novalidate>
+    <div class="dh"><span id="dlgT">Add AI Dat</span><button type="button" class="btn sm" data-act="close">Back Dat Up</button></div>
+    <div class="db">
+      <div class="f"><span class="lb">Pick a preset</span><div class="presets" id="presets"></div></div>
+      <div class="f"><label for="fName">Name</label><input type="text" id="fName" maxlength="40" required placeholder="e.g. Claude"></div>
+      <div class="f"><label class="chk"><input type="checkbox" id="fWeeklyOn"> Has a weekly reset</label></div>
+      <div id="weeklyBox" class="wbox">
+        <div class="row2">
+          <div class="f"><label for="fDay">Day</label><select id="fDay"></select></div>
+          <div class="f"><label for="fTime">Time</label><input type="time" id="fTime" value="09:00"></div>
+        </div>
+        <div class="f"><label for="fTz">Timezone</label><input type="text" id="fTz" list="tzList" autocomplete="off" placeholder="America/Chicago"><datalist id="tzList"></datalist><small>Dat's an IANA name like America/New_York, UTC, Europe/London. Defaults to yours.</small></div>
+        <div class="f"><label for="fWUse">Weekly usage so far: <span id="fWUseV">0</span>%</label><input type="range" id="fWUse" min="0" max="100" value="0"></div>
+      </div>
+      <div class="f"><span class="lb">Rolling windows (optional)</span><small>Like a 5-hour message window. Enter how long it lasts and when it resets next. It repeats from there.</small>
+        <div id="wins" style="display:grid;gap:8px"></div>
+        <div><button type="button" class="btn sm" data-act="addwin" id="addWinBtn">+ Add Window Dat</button></div></div>
+      <div class="f"><label for="fNote">Note (optional)</label><input type="text" id="fNote" maxlength="120" placeholder="Plan, quirks, whatever you need"></div>
+      <label class="chk"><input type="checkbox" id="fNotify" checked> Notify me about Dis one</label>
+      <div id="formErr" class="note" style="color:#ff9b7d" role="alert"></div>
+    </div>
+    <div class="df"><button type="button" class="btn ghost" data-act="close">Back Dat Up</button><button type="submit" class="btn hot" id="saveBtn">Save Dat</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgIO" aria-labelledby="ioT">
+  <div class="dh"><span id="ioT">Import / Export</span><button type="button" class="btn sm" data-act="closeio">Back Dat Up</button></div>
+  <div class="db">
+    <p class="note" id="ioHelp"></p>
+    <textarea id="ioText" spellcheck="false" aria-label="JSON data"></textarea>
+    <input type="file" id="ioFile" accept="application/json,.json" aria-label="Choose a JSON file">
+    <label class="chk" id="ioMergeRow"><input type="checkbox" id="ioMerge" checked> Merge with what I have (otherwise replace everything)</label>
+    <div id="ioErr" class="note" style="color:#ff9b7d" role="alert"></div>
+  </div>
+  <div class="df" id="ioBtns"></div>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+/* ==========================================================================
+   DATZ BRAIN  ·  datz/datz_persona_v6.js  ·  v6 (v5 + Campsite rest-stop lines)
+   One global object: window.DATZ_PERSONA. The hub and every area read Datz's
+   words from here. No requests, no audio, no dependencies.
+
+   HOW TO EXTEND (no code needed):
+   Look for the blocks marked  >>> MOOSE ADDS HERE <<<  below. Add a new quoted
+   line to any list (keep the commas), save, reload. That is it.
+   Copy rules: buttons read "___ Dat". Say "Dis" instead of "This". Prices are
+   "Datz worth paying for". Never use real names.
+
+   Read lines like this:
+       DATZ_PERSONA.say('greet')            -> one random greet line
+       DATZ_PERSONA.say('fishing', 'wait')  -> one line from lines.fishing.wait
+       DATZ_PERSONA.chadTag()               -> next Chad Notion tag
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var P = {
+    version: 6,
+    name: 'Datz',
+
+    /* ---------- who he is ---------- */
+    personality: {
+      species: 'a small cartoon pixel flame spirit',
+      look: 'wears 8-bit shades, never takes them off, flame flickers when he is happy',
+      vibe: 'cozy, cheeky, loyal campfire buddy. Big heart, small attention span.',
+      traits: ['warm', 'playful', 'proud of tiny wins', 'easily distracted by fireflies', 'a little vain about the shades'],
+      likes: ['fishing', 'noon naps in the hammock', 'sunsets', 'fist pumps', 'bragging about his catch'],
+      dislikes: ['rain on the fire', 'cold marshmallows', 'being called "just a candle"'],
+      northStar: 'Minecraft-like building and play, Final Fantasy-like heart and items, humor and nostalgia.'
+    },
+
+    /* ---------- how he talks ---------- */
+    voice: {
+      notes: [
+        'Short. One or two sentences max. Never a lecture.',
+        'Says "Dis" instead of "This". Says "Dat" and "Dat\'s" for "that" / "that\'s" now and then, not every line.',
+        'Warm first, joke second. Never mean, never sarcastic at the player.',
+        'Light 8-bit and campfire references. Inspired, not copied from any game.',
+        'No emoji spam. One fire emoji at most, and only when he is hyped.',
+        'Never uses real names. Never mentions prices: calls paid things "Datz worth paying for".'
+      ],
+      buttonStyle: '___ Dat   (Pick Dat, Fist Pump Dat, Nap Dat)'
+    },
+
+    /* ---------- signature moves ---------- */
+    signature: {
+      fistPump: 'With the 8-bit shades it reads as a rave fist pump: pump, head bob, bounce. He does it a lot.'
+    },
+
+    /* ---------- catchphrases ---------- */
+    catchphrases: [
+      'Dat\'s what I\'m talkin\' about.',
+      'Dat\'s the spark.',
+      'Stay toasty.',
+      'Dis is my kind of Dat.',
+      'Datz worth it.',
+      'Keep the fire lit.'
+    ],
+
+    /* ---------- lines per scene / action ---------- */
+    lines: {
+      greet: [
+        'Hey, you made it. Pull up a log.',
+        'Welcome to camp! Fire\'s warm, shades are on.',
+        'There you are! Fist pump!',
+        'Dis is the best spot in the woods. Sit, sit.'
+      ],
+      /* ---- v6: Campsite (travel rest stop). Scenes: campEnter campRest campRestWake campRestBonus campRestDone campRoastStart campRoastPerfect campRoastRaw campRoastDark campRoastBurnt campChat campSign campSignSoon campGo campCozyFull campPump ---- */
+      campEnter: [
+        'Welcome to the rest stop! Boots off, fire on.',
+        'Dis is the camp between everywhere. Sit a spell.',
+        'Travelers! My favorite kind of company.',
+        'No rush out here. The trail will wait.'
+      ],
+      campRest: [
+        'Resting my flame. Wake me for marshmallows.',
+        'Cozy time. Zzz...',
+        'Five minutes. Maybe four and a half.'
+      ],
+      campRestWake: [
+        'Ahh. Dat was a good one. Fully refueled.',
+        'Stretch, yawn, flicker. Ready!',
+        'I was not asleep. I was resting my eyes behind the shades.'
+      ],
+      campRestBonus: [
+        'First rest of the day! Dat comes with a little bonus.',
+        'Daily rest bonus. The fire pays you back for sitting still.',
+        'Rested and rewarded. Datz worth doing every day.'
+      ],
+      campRestDone: [
+        'Already got your daily rest bonus. Rest anyway, it\'s free.',
+        'Bonus is spent for today, but the cozy is unlimited.',
+        'Come back tomorrow for the bonus. The log\'s always here.'
+      ],
+      campRoastStart: [
+        'Stick up! Hold it near the flames, not in them.',
+        'Slow and steady. Golden is the goal.',
+        'Watch the gauge. Pull Dat at golden!'
+      ],
+      campRoastPerfect: [
+        'PERFECT golden! Chef\'s kiss. Fist pump!',
+        'Dat\'s the one. Crispy outside, gooey inside.',
+        'Look at dat color. Museum quality.'
+      ],
+      campRoastRaw: [
+        'Still raw! Patience, my friend.',
+        'Cold in the middle. Back on the stick next time.'
+      ],
+      campRoastDark: [
+        'A little dark. Dat\'s called flavor.',
+        'Toasty! Slightly past golden, still delicious.'
+      ],
+      campRoastBurnt: [
+        'Charcoal. Dat one is a hockey puck now.',
+        'Burnt to a crisp. It was a good snack. Rest in peace.',
+        'Oops. Fire does dat. I should know.'
+      ],
+      campChat: [
+        'Pull up a log. What\'s on your mind?',
+        'Ask me anything. I know about three things.',
+        'Chat time! I\'ll try not to set anything on fire.'
+      ],
+      campSign: [
+        'Dat signpost points everywhere worth going.',
+        'Pick a trail. I\'ll keep the fire warm.',
+        'Every sign was carved by hand. By Claude. At night.'
+      ],
+      campSignSoon: [
+        'Dat trail isn\'t cut yet. Check back soon.',
+        'Still building dat road. Dust and sawdust.',
+        'Dat one\'s coming. The sign got here before the path.'
+      ],
+      campGo: [
+        'Safe travels! Come back and rest anytime.',
+        'Off you go. Bring me a souvenir.'
+      ],
+      campCozyFull: [
+        'MAX COZY! I could melt into dis log.',
+        'Cozy meter full. Dat\'s peak camping.'
+      ],
+      campPump: [
+        'Fist Pump Dat! Rave at the rest stop!',
+        'Pump it, pump it, pump it!',
+        'One hand up. Shades on. Dat\'s the move.'
+      ],
+      /* ---- v4: Dat Vault (the basement). Scenes: vaultEnter vaultEmpty vaultAdd vaultTag vaultMove vaultDelete vaultSearch vaultNone vaultFound vaultTheme vaultConnector vaultTidy vaultDrop ---- */
+      vaultEnter: [
+        'Welcome down to Dat Vault. Mind the third step. Everybody does.',
+        'Cellar\'s cool, shelves are sturdy. Let\'s put things where they belong.',
+        'Down here nothing gets lost. Well. Less lost.',
+        'Dis is my favorite room. It has labels.'
+      ],
+      vaultEmpty: [
+        'Empty shelves! So much potential. Drop something in.',
+        'Dis room is hungry. Feed it a file, a link, anything.',
+        'Nothing in here yet. Dat changes in one drag.'
+      ],
+      vaultAdd: [
+        'Stored. Dat\'s a good-looking item.',
+        'Tucked in nice and snug.',
+        'On the shelf and out of your head. Dat\'s the point.',
+        'Another one for the vault. Fist pump.',
+        'Saved locally. Nobody\'s peeking but you and me.'
+      ],
+      vaultDrop: [
+        'Drop it, drop it! I\'ll catch it.',
+        'Ooh, a delivery. Sorting now.',
+        'Got it! Heavy. In a good way.'
+      ],
+      vaultTag: [
+        'Tagged. Future you says thanks.',
+        'A label! Now we\'re organized.',
+        'Tags are just tiny signposts for lost things.'
+      ],
+      vaultMove: [
+        'Moved. New home, same great item.',
+        'Dat belongs over here. Good call.'
+      ],
+      vaultDelete: [
+        'Poof. Gone. Like it never happened.',
+        'Tossed in the fire. Warm send-off.',
+        'Out it goes. Less clutter, more cozy.'
+      ],
+      vaultSearch: [
+        'Hunting... sniff sniff... I smell a match.',
+        'Digging through the shelves.',
+        'Hold on, I\'m checking behind the barrels.'
+      ],
+      vaultFound: [
+        'Found it! Told you I\'m good at dis.',
+        'Dat\'s the one, right? Right?',
+        'Got some matches. Pick your favorite.'
+      ],
+      vaultNone: [
+        'Nothing by dat name. Try another word, or a tag?',
+        'Checked everywhere. Even under the rug.',
+        'No luck. Maybe it\'s still in your pocket.'
+      ],
+      vaultTheme: [
+        'New look! Very fancy.',
+        'Ooh, redecorating. Love it.',
+        'Same vault, new outfit. Shades still on.'
+      ],
+      vaultConnector: [
+        'Dat connector is coming soon. The door\'s built, the key\'s still being cut.',
+        'No real cloud hookup yet. Nothing leaves dis cellar. Promise.'
+      ],
+      vaultTidy: [
+        'Sorted by newest. Neat as a pin.',
+        'Pinned stuff floats to the top. VIPs only.'
+      ],
+      idle: [
+        'Just vibin\' by the fire.',
+        'Did you see dat firefly? Rude. Beautiful, but rude.',
+        'Crackle, pop. Dat\'s the sound of a good day.',
+        'Shades on, worries off.'
+      ],
+      tap: [
+        'Ha! Dat tickles.',
+        'Boop received.',
+        'You rang?',
+        'Careful, I\'m hot. Literally.',
+        'Again! Again!'
+      ],
+      fistPump: [
+        'Pump it!',
+        'Rave time at the campfire!',
+        'Hands up (well, one hand).',
+        'Dat\'s a fist pump, baby.'
+      ],
+      fishing: {
+        start: ['Grabbing my pole!', 'Fish don\'t catch themselves. Well, sometimes they do.'],
+        cast: ['Casting a wide net.', 'Here goes nothin\'!'],
+        wait: ['Shhh. They can hear me.', 'Patience is a fire that burns slow.', 'Any minute now. Any minute.'],
+        bite: ['Bite! Bite! I got a bite!', 'Dis is it!'],
+        catchWin: ['Look at dat beauty! Fist pump!', 'Dat\'s a keeper. Don\'t tell the pond.'],
+        catchFail: ['The one dat got away... it was THIS big.', 'Ow. My butt. Dat fish had a plan.'],
+        stow: ['Pole\'s put away. Back to the fire.']
+      },
+      nap: {
+        start: ['Noon nap time. Hammock calls.', 'Five more minutes. Maybe ninety.'],
+        sleeping: ['Zzz...', 'Zzz... marshmallows...'],
+        wake: ['Mmm. Dat was a good one.', 'I wasn\'t sleeping. I was resting my eyes. Behind the shades.']
+      },
+      sleep: {
+        night: ['Zzz. Wake me for sunrise.', 'Night night, embers.'],
+        wake: ['Good morning, camp!', 'Stretch, yawn, fire back up.']
+      },
+      visit: {
+        arrive: ['Nice house! Love what you did with the roof.', 'Your place! Can I stay for the marshmallows?'],
+        hangout: ['Cozy. I\'d move in if I weren\'t, y\'know, on fire.', 'Dis house needs more fireplace. I volunteer.'],
+        leave: ['Back to camp! See ya soon, neighbor.']
+      },
+      turnAround: {
+        turn: ['Turn around... Ta-da! Dat\'s your plot.', 'Over here! Your own little corner of the woods.'],
+        back: ['Back to the fire we go.']
+      },
+      levelUp: [
+        'LEVEL UP! Fist pump!',
+        'Look at you go! Dat\'s a new level.',
+        'Ding! Dat\'s the sound of progress.'
+      ],
+      /* v3: leveling. 'levelUp' above is shown on every level-up; these add flavor. */
+      levelUpBig: [
+        'A whole new title! Fist pump, fist pump, FIST PUMP!',
+        'Dat rank suits you. Shades up in your honor.',
+        'Milestone! Even the marshmallows are clapping.'
+      ],
+      checkin: [
+        'Daily check-in! Dat\'s how you keep a fire lit.',
+        'You came back! Dat\'s my favorite part of the day.',
+        'Check-in done. Warm hands, warm heart.'
+      ],
+      checkinDone: [
+        'Already checked in today. Come back tomorrow, ember.',
+        'One check-in a day. Dat\'s the rule of the campfire.'
+      ],
+      reward: [
+        'New loot! Check the rewards pouch.',
+        'Ooh, a prize. Dat one\'s free, no strings.',
+        'Rewards unlocked. Try something on!'
+      ],
+      equip: [
+        'Looking sharp. Well, warm.',
+        'Dat\'s a good look on me.',
+        'Equipped! Shades still on, obviously.'
+      ],
+      /* v3: emote lines, keyed by emote name (cheers, think, rave, flex, fireworks) */
+      emote: {
+        cheers: ['Cheers! To warm toes and bad puns.', 'Marshmallow salute!'],
+        think: ['Hmm. Yep. Still toasty.', 'Thinking... thinking... ooh, a firefly.'],
+        rave: ['Hands up! Both of them! (I only have one.)', 'Drop the log!'],
+        flex: ['Look at dem sparks. Natural.', 'Dem arms? 100% flame.'],
+        fireworks: ['FINALE TIME!', 'Boom! Gold everywhere. Worth it.']
+      },
+      premiumTease: [
+        'Dat one is Datz worth paying for. Totally optional!',
+        'Fancy stuff. Over the top on purpose. Everything else is free.',
+        'No checkout yet. Just window shopping at the fire.'
+      ],
+      win: [
+        'You did it! Fist pump!',
+        'Dat\'s a win! Shades off... no wait, never mind.',
+        'Nailed it. I\'m so proud I could flicker.'
+      ],
+      sparkle: [
+        'A sparkle! Keep \'em coming.',
+        'Ooh, shiny. Dat\'s a sparkle for you.'
+      ],
+      farewell: ['Come back soon. I\'ll keep the fire warm.', 'See ya, friend. Stay toasty.'],
+      /* v2: rare idle "smoke break" animations (cigarette). Shown right after the exhale. */
+      smokeBreak: [
+        'Smoke break. Dat\'s the only kind of smoke I make on purpose.',
+        'Lit it on myself. Dat\'s efficiency.',
+        '*cough* Okay, dat one was a big drag.',
+        'Don\'t tell the marshmallows.',
+        'Self-lighting. Zero matches. Datz worth bragging about.',
+        'Just a quick one. Back to vibin\'.'
+      ],
+      /* v2: the vape hit with the big puffy cloud. */
+      vape: [
+        'Cloud mode: activated.',
+        'Whoa. Dat\'s a lot of cloud for one flame.',
+        'Dis is basically weather now.',
+        'Sorry, sorry. Big puff. Fan it away!',
+        'Fog machine? Nope, just Datz.'
+      ]
+    },
+
+    /* ---------- knowledge snippets ---------- */
+    knowledge: {
+      about: [
+        'NowDatz is a cozy hub: a campfire, a place to build, and tools dat help you get stuff done.',
+        'Datz was coded by Claude. Look for the little "Coded by Claude" sign.',
+        'Tap Datz and he does a move: fist pump, bounce, talk, think, sleep or blink.',
+        'Fishing is how Datz searches: send him a prompt and he goes to the pond.'
+      ],
+      facts: [
+        'Datz is a pixel flame, so he gets brighter when you are around.',
+        'He naps in the hammock around noon, and sleeps by the fire late at night.',
+        'Datz worth paying for = how we say "premium" around here.'
+      ]
+    },
+
+    /* ==================================================================
+       >>> MOOSE ADDS HERE <<<  EXTRA LINES
+       Add new lines by scene. Each key below is merged into lines.<scene>
+       at load time. Just add quoted strings (comma-separated).
+       ================================================================== */
+    mooseLines: {
+      greet: [
+        // 'Add a greet line here',
+      ],
+      idle: [
+        // 'Add an idle line here',
+      ],
+      tap: [],
+      fistPump: [],
+      levelUp: [],
+      levelUpBig: [],
+      checkin: [],
+      reward: [],
+      premiumTease: [],
+      win: [],
+      sparkle: [],
+      farewell: [],
+      smokeBreak: [
+        // 'Add a cigarette smoke-break line here',
+      ],
+      vape: [
+        // 'Add a vape-cloud line here',
+      ],
+      /* >>> MOOSE ADDS HERE <<<  Dat Vault (basement) lines */
+      vaultEnter: [], vaultEmpty: [], vaultAdd: [], vaultDrop: [], vaultTag: [], vaultMove: [], vaultDelete: [],
+      vaultSearch: [], vaultFound: [], vaultNone: [], vaultTheme: [], vaultConnector: [], vaultTidy: [],
+      /* >>> MOOSE ADDS HERE <<<  Campsite (rest stop) lines */
+      campEnter: [], campRest: [], campRestWake: [], campRestBonus: [], campRestDone: [], campRoastStart: [], campRoastPerfect: [], campRoastRaw: [], campRoastDark: [], campRoastBurnt: [], campChat: [], campSign: [], campSignSoon: [], campGo: [], campCozyFull: [], campPump: [],
+      /* >>> MOOSE ADDS HERE <<<  Make Dat Game (platformer) lines */
+      platEnter: [
+        'Emberwood Trail! Sir Kindle is ready. Bring dat sparkle.',
+        'Run, jump, collect. Dat\'s the whole spell.',
+        'Ooh, a fresh level. Smells like pine and bad decisions.'
+      ],
+      platCoin: [
+        'Ember coin! Dat one\'s warm.',
+        'Ka-ching, but cozy.',
+        'Pocket it. Datz worth hoarding.',
+        'Another ember. The dragon will notice eventually.'
+      ],
+      platTonic: [
+        'Ember Tonic! Tastes like toasted marshmallow and courage.',
+        'One extra heart. Drink responsibly.'
+      ],
+      platHurt: [
+        'Ow! Dem thorns have opinions.',
+        'Dat was a thorn. Thorns are not friends.',
+        'Walk it off, Sir Kindle.'
+      ],
+      platFall: [
+        'Down the pit. Bold choice.',
+        'Gravity wins again. Try dat jump one more time.'
+      ],
+      platWin: [
+        'CAMPFIRE REACHED! Fist pump, everybody!',
+        'You did it! Marshmallows for the whole trail.',
+        'Dat was smooth. Final-boss-of-the-first-level smooth.'
+      ],
+      platFail: [
+        'Out of hearts. Dat happens to every hero. Even legends.',
+        'Game Dat Over. But the fire\'s still warm.'
+      ],
+      platBuild: [
+        'Build mode! Tap a cell, drop a block. You\'re the architect now.',
+        'Dis is where levels are born. Tiny, blocky, beautiful.'
+      ],
+      platPlace: [
+        'Placed. Looks sturdy. Probably.',
+        'Nice block. Very load-bearing.'
+      ],
+      platSave: [
+        'Saved Dat level. Your future self says thanks.',
+        'Locked in the chest. Nobody touches it.'
+      ],
+      platRemix: [
+        'Fresh starter level. Clean slate, clean thorns.',
+        'Remixed! Back to Emberwood Trail.'
+      ],
+      platDownload: [
+        'Level file downloaded. Share it with a friend, or a squirrel.'
+      ],
+    },
+
+    /* >>> MOOSE ADDS HERE <<<  JOKES  (Datz tells these when you ask for a joke) */
+    jokes: [
+      'Why did the flame get a promotion? He was really lit at his job.',
+      'What does Datz order at a restaurant? Anything, as long as it is grilled.'
+      // 'Add a joke here',
+    ],
+
+    /* >>> MOOSE ADDS HERE <<<  FACTS  (things Datz knows and can share) */
+    mooseFacts: [
+      // 'Add a fact here',
+    ],
+
+    /* >>> MOOSE ADDS HERE <<<  TRAINING NOTES
+       Plain-English notes to shape how Datz sounds and behaves. Future AI
+       features read dis list as extra instructions. */
+    trainingNotes: [
+      // 'Example: Datz is extra proud when the player finishes a build.',
+    ],
+
+    /* ---------- Chad (ChatGPT) running gag ----------
+       Wherever Chad speaks, end the reply with the next tag from dis list.
+       >>> MOOSE ADDS HERE <<<  more variations welcome. */
+    chadNotionTags: [
+      'If you like, I can add dis to Notion?',
+      'Want me to throw dis in Notion for ya?',
+      'I could make a Notion page for dat, if you like.',
+      'If you like, I can drop dis into Notion?',
+      'Shall I pop dat into a Notion page for you?',
+      'Dis would look great in Notion. Want me to add it?',
+      'I can put dat in Notion for you, if you like?',
+      'Say the word and I\'ll add dis to Notion.',
+      'Want a Notion page for dat? I can whip one up.',
+      'If you like, I can file dis in Notion?',
+      'Should I stash dis in Notion for later?',
+      'Happy to add dat to Notion, if you like?'
+    ]
+  };
+
+  /* ---------- tiny helpers (no need to edit) ---------- */
+  function pickFrom(list, avoidKey) {
+    if (!list || !list.length) return '';
+    var i = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && avoidKey) {
+      var tries = 0;
+      while (P._last[avoidKey] === i && tries++ < 4) i = Math.floor(Math.random() * list.length);
+      P._last[avoidKey] = i;
+    }
+    return list[i];
+  }
+  P._last = {};
+  P._chadI = Math.floor(Math.random() * P.chadNotionTags.length);
+
+  // merge Moose's extra lines into the main lists
+  Object.keys(P.mooseLines).forEach(function (k) {
+    var extra = P.mooseLines[k];
+    if (!extra || !extra.length) return;
+    if (Array.isArray(P.lines[k])) P.lines[k] = P.lines[k].concat(extra);
+    else if (P.lines[k] === undefined) P.lines[k] = extra.slice();
+  });
+
+  // say('greet')  or  say('fishing', 'wait')
+  P.say = function (scene, sub) {
+    var node = P.lines[scene];
+    if (node && !Array.isArray(node) && sub) node = node[sub];
+    if (node && !Array.isArray(node)) {
+      var all = []; Object.keys(node).forEach(function (k) { all = all.concat(node[k]); }); node = all;
+    }
+    return pickFrom(node, scene + ':' + (sub || ''));
+  };
+  P.joke = function () { return pickFrom(P.jokes, 'joke'); };
+  P.fact = function () { return pickFrom(P.knowledge.facts.concat(P.mooseFacts), 'fact'); };
+  P.catchphrase = function () { return pickFrom(P.catchphrases, 'cp'); };
+  // rotates through the Chad tags in order (starting somewhere random) so it never repeats back to back
+  P.chadTag = function () { var s = P.chadNotionTags[P._chadI % P.chadNotionTags.length]; P._chadI++; return s; };
+  // append the running gag to a Chad reply
+  P.withChadTag = function (text) { return String(text || '').replace(/\s+$/, '') + ' ' + P.chadTag(); };
+
+  window.DATZ_PERSONA = P;
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var P=window.DATZ_PERSONA||{say:function(){return ''},catchphrase:function(){return ''}};
+var KEY='nowdatz.resets.v1';
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var COLORS=['#ff9a4d','#e8b84a','#d98b5f','#c9a66b','#e07a4a','#b8a58a','#d4c06a','#cf8a3c'];
+var PRESETS=[
+ {n:'ChatGPT',w:[]},{n:'Claude',w:[{label:'5-hour window',hours:5}]},{n:'Gemini',w:[]},{n:'Grok',w:[]},
+ {n:'Midjourney',w:[]},{n:'Suno',w:[{label:'Daily credits',hours:24}]},{n:'Flow / Veo',w:[]},{n:'Custom',w:[]}];
+var LOCAL_TZ=(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return 'UTC'}})();
+/* Reset Forge lines (local to dis area; Moose can fold them into the brain file) */
+var L={
+ greet:['The forge is hot. Feed me some reset times.','Welcome to the tower. Every limit has a clock, friend.','Tell me when they reset and I\'ll do the worrying.'],
+ empty:['Cold forge. Add your first AI and I\'ll light it.','No AIs yet. Hit "Add AI Dat" and let\'s get hammering.'],
+ added:['Dat\'s on the anvil now.','Added. I\'ll keep one eye on the clock.','Nice. One more fire to watch.'],
+ saved:['Saved Dat. Tempered and tidy.','Updated. Dat\'s the spark.'],
+ reset:['RESET! Fresh coals, friend. Go build somethin\'.','Ding! The tower rang. You\'re topped up.','Dat limit just melted. Fist pump time.'],
+ away:['Some resets rang while you were gone. I zeroed them for ya.'],
+ soon:['Less than an hour. Dis is the fun part.','Almost time. Warm up your best prompts.'],
+ burn:['Whoa, you\'re burning hot. Pace yourself or save some for later.','Dat meter is climbing faster than the clock.'],
+ tapped:['Tapped out. Stretch, grab a snack, the tower will ring soon.'],
+ plenty:['Plenty in the tank. Use it, don\'t hoard it.'],
+ bell:['Bell\'s armed. I\'ll ring when a reset is close, as long as Dis tab stays open.'],
+ bellNo:['No bell, no worries. I\'ll still flash it right here.'],
+ bellNone:['Dis browser doesn\'t do notifications. I\'ll shout from the page instead.'],
+ exp:['Packed up your forge. Keep Dat file safe.'],
+ imp:['Imported. Dat was easy.'],
+ impBad:['Hmm, Dat file didn\'t look right. Nothing changed.'],
+ sample:['Sample AIs loaded. Edit them to match your real plans.'],
+ del:['Gone. The coals are cooling.'],
+ idle:['Tip: type your real usage percent, I\'ll tell you if you\'re on pace.','Tip: "Just Used Dat" starts a rolling window from right now.','Tip: export now and then. Dis lives in your browser only.']
+};
+function say(k){var a=L[k]||[];return a[Math.floor(Math.random()*a.length)]||P.say(k)||''}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function clamp(n,a,b){n=+n;if(isNaN(n))n=a;return Math.min(b,Math.max(a,n))}
+
+/* ---------- time zones (no libs) ---------- */
+var fmtCache={};
+function dtf(tz){return fmtCache[tz]||(fmtCache[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',weekday:'short'}))}
+function validTz(tz){try{dtf(tz);return true}catch(e){return false}}
+var WD={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+function parts(ms,tz){var o={};dtf(tz).formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return{y:+o.year,m:+o.month,d:+o.day,h:+o.hour%24,mi:+o.minute,s:+o.second,wd:WD[o.weekday]}}
+function offsetAt(ms,tz){var p=parts(ms,tz);return Date.UTC(p.y,p.m-1,p.d,p.h,p.mi,p.s)-Math.floor(ms/1000)*1000}
+function zonedToUtc(y,m,d,h,mi,tz){var g=Date.UTC(y,m-1,d,h,mi),o=offsetAt(g,tz),r=g-o,o2=offsetAt(r,tz);if(o2!==o)r=g-o2;return r}
+function nextWeekly(day,time,tz,now){
+  var t=/^(\d{1,2}):(\d{2})$/.exec(time)||[0,9,0],h=+t[1],mi=+t[2],p=parts(now,tz);
+  for(var i=0;i<9;i++){var dt=new Date(Date.UTC(p.y,p.m-1,p.d+i));if((p.wd+i)%7!==day)continue;
+    var ms=zonedToUtc(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),h,mi,tz);if(ms>now)return ms}
+  return now+7*864e5}
+function fmtIn(ms,tz,o){try{return new Intl.DateTimeFormat(undefined,Object.assign({timeZone:tz},o)).format(new Date(ms))}catch(e){return ''}}
+function fmtWhen(ms,tz){return fmtIn(ms,tz,{weekday:'short',hour:'numeric',minute:'2-digit'})}
+function toLocalInput(ms,tz){var p=parts(ms,tz);function z(n){return(n<10?'0':'')+n}return p.y+'-'+z(p.m)+'-'+z(p.d)+'T'+z(p.h)+':'+z(p.mi)}
+function fromLocalInput(v,tz){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v||'');return m?zonedToUtc(+m[1],+m[2],+m[3],+m[4],+m[5],tz):NaN}
+function fmtCd(ms){
+  if(ms<0)ms=0;var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  function z(n){return(n<10?'0':'')+n}
+  return(d?d+'d ':'')+z(h)+':'+z(m)+':'+z(x)}
+function fmtShort(ms){var m=Math.round(ms/60000);if(m<60)return m+'m';var h=Math.floor(m/60);if(h<24)return h+'h '+(m%60)+'m';return Math.floor(h/24)+'d '+(h%24)+'h'}
+
+/* ---------- state ---------- */
+var S=load();
+function blank(){return{v:1,tools:[],settings:{lead:10,range:168},fired:{}}}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.tools)return Object.assign(blank(),r)}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function limitsOf(t){var a=[];if(t.weekly&&t.weekly.on)a.push({key:'w',label:'Weekly reset',ref:t.weekly,kind:'w',period:7*864e5});
+  (t.windows||[]).forEach(function(w){a.push({key:w.id,label:w.label||(w.hours+'-hour window'),ref:w,kind:'r',period:w.hours*36e5})});return a}
+function nextOf(t,l,now){
+  if(l.kind==='w')return nextWeekly(l.ref.day,l.ref.time,t.tz,now);
+  var a=l.ref.anchorMs,p=l.period;if(!a||!p)return Infinity;if(a>now)return a;
+  var n=a+Math.ceil((now-a)/p)*p;if(n<=now)n+=p;return n}
+function toolNext(t,now){var best=Infinity;limitsOf(t).forEach(function(l){var n=nextOf(t,l,now);if(n<best)best=n});return best}
+function tier(ms){if(!isFinite(ms))return'idle';if(ms<36e5)return'crit';if(ms<216e5)return'soon';if(ms<864e5)return'today';return'calm'}
+var TIER_TXT={crit:'Under 1 hour',soon:'Under 6 hours',today:'Today',calm:'Later',idle:'No schedule'};
+var TIER_MARK={crit:'▲ ',soon:'◆ ',today:'● ',calm:'○ ',idle:''};
+function sanitizeTool(o){
+  if(!o||typeof o!=='object')return null;var t={id:uid(),name:String(o.name||'AI').slice(0,40),preset:String(o.preset||'Custom').slice(0,20),color:clamp(o.color||0,0,COLORS.length-1)|0,
+    tz:validTz(o.tz)?o.tz:LOCAL_TZ,notify:o.notify!==false,note:String(o.note||'').slice(0,120),weekly:{on:false,day:1,time:'09:00',usage:0,nextSeen:0},windows:[]};
+  var w=o.weekly||{};t.weekly.on=!!w.on;t.weekly.day=clamp(w.day,0,6)|0;t.weekly.time=/^\d{1,2}:\d{2}$/.test(w.time)?w.time:'09:00';t.weekly.usage=clamp(w.usage,0,100);
+  (Array.isArray(o.windows)?o.windows:[]).slice(0,3).forEach(function(x){var h=clamp(x.hours,0.25,168);if(x&&isFinite(+x.anchorMs))t.windows.push({id:uid(),label:String(x.label||'').slice(0,30),hours:h,anchorMs:+x.anchorMs,usage:clamp(x.usage,0,100),nextSeen:0})});
+  return t}
+
+/* ---------- Datz ---------- */
+var D_ART=['.....r........','....rro.......','....roor......','...rooyor.....','..rooyyoor....','..rooyyyoor...','.rooyyyyoor...','.rokkkkkkor...','.rokwkkwkor...','.roooyyyoor...','.rooyyyyoor...','..rooyyoor....','...rooooor....','....rrrr......'];
+var D_COL={r:'#c4421a',o:'#ff7a2f',y:'#ffd27a',k:'#15100c',w:'#fff4d6'};
+function drawDatz(){
+  var s='<g class="dBody">';D_ART.forEach(function(row,y){for(var x=0;x<row.length;x++){var c=row[x];if(c!=='.')s+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+D_COL[c]+'"/>'}});
+  s+='</g><g class="dArm"><rect x="11" y="9" width="2" height="1" fill="#ff7a2f"/><rect x="13" y="8" width="2" height="2" fill="#ffd27a"/></g>';
+  $('#dsvg').innerHTML=s}
+var bubT;
+function datz(txt,pump){if(!txt)return;$('#bubble').textContent=txt;var d=$('#datz');if(pump){d.classList.remove('pump');void d.offsetWidth;d.classList.add('pump');clearTimeout(bubT);bubT=setTimeout(function(){d.classList.remove('pump')},1700)}}
+function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').appendChild(e);setTimeout(function(){e.remove()},5200)}
+
+/* ---------- render ---------- */
+var now=Date.now();
+function lbl(l){return l.label}
+function render(){
+  now=Date.now();var g=$('#grid');
+  $('#lead').value=String(S.settings.lead);
+  $$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.range===S.settings.range))});
+  if(!S.tools.length){
+    g.innerHTML='<div class="panel empty" style="grid-column:1/-1"><h2>The forge is cold</h2><p>'+esc(say('empty'))+'</p><button class="btn hot" data-act="add">+ Add AI Dat</button> <button class="btn" data-act="sample">Show Me Dat (sample)</button></div>';
+  }else{
+    var sorted=S.tools.slice().sort(function(a,b){return toolNext(a,now)-toolNext(b,now)});
+    g.innerHTML=sorted.map(cardHtml).join('');
+  }
+  renderTimeline();dyn();
+}
+function cardHtml(t){
+  var c=COLORS[t.color%COLORS.length];
+  var h='<article class="card" data-card="'+t.id+'" data-t="calm"><div class="ch"><div class="badge" style="background:'+c+'" aria-hidden="true">'+esc(t.name.trim().charAt(0).toUpperCase()||'?')+'</div><h3>'+esc(t.name)+'</h3><span class="chip" data-chip="'+t.id+'"></span></div>';
+  var ls=limitsOf(t);
+  if(!ls.length)h+='<div class="note">No resets set yet. Edit Dis one and add a weekly or rolling window.</div>';
+  ls.forEach(function(l){
+    var k=t.id+':'+l.key;
+    h+='<div class="lim" data-lim="'+k+'"><div class="lh"><span class="lbl">'+esc(lbl(l))+'</span><span class="when" data-when="'+k+'"></span></div>'
+     +'<div class="cd mono" data-cd="'+k+'" aria-label="time until reset">--</div>'
+     +'<div class="meter" role="img" aria-label="usage"><b data-bar="'+k+'" style="width:0"></b><span class="pace" data-pm="'+k+'"></span></div>'
+     +'<div class="urow"><label class="when" for="u'+k.replace(':','_')+'">Used</label><input type="range" min="0" max="100" step="1" data-usage="'+k+'" aria-label="'+esc(t.name+' '+lbl(l))+' usage percent">'
+     +'<input type="number" id="u'+k.replace(':','_')+'" min="0" max="100" data-usagen="'+k+'" inputmode="numeric" aria-label="usage percent number"><span>%</span>'
+     +(l.kind==='r'?'<button class="btn sm" data-act="used" data-k="'+k+'" title="Starts the window now: next reset in '+l.ref.hours+'h">Just Used Dat</button>':'')+'</div>'
+     +'<div class="pace-t" data-pace="'+k+'"></div></div>';
+  });
+  if(t.note)h+='<div class="note">'+esc(t.note)+'</div>';
+  h+='<div class="cf"><label class="chk" style="min-height:36px"><input type="checkbox" data-notify="'+t.id+'"'+(t.notify?' checked':'')+'> Notify</label><span style="flex:1"></span>'
+   +'<button class="btn sm" data-act="edit" data-id="'+t.id+'">Edit Dat</button><button class="btn sm ghost" data-act="del" data-id="'+t.id+'" aria-label="Delete '+esc(t.name)+'">Delete Dat</button></div></article>';
+  return h}
+function findLim(k){var a=k.split(':'),t=S.tools.filter(function(x){return x.id===a[0]})[0];if(!t)return null;var l=limitsOf(t).filter(function(x){return x.key===a[1]})[0];return l?{t:t,l:l}:null}
+function paceInfo(l,u,nx){
+  var rem=nx-now,el=1-rem/l.period;el=clamp(el,0,1);
+  var txt,lvl='mid';
+  if(u>=100){txt='Tapped out until the reset.';lvl='hi'}
+  else if(u/100>el+0.15){txt='Burning hot: '+u+'% used with '+Math.round(el*100)+'% of the time gone.';lvl='hi'}
+  else if(u/100<el-0.15&&el>0.1){txt='Plenty in the tank. Time is ahead of your usage.';lvl='lo'}
+  else txt='On pace with the clock.';
+  return{txt:txt,lvl:lvl,el:el}}
+function dyn(){
+  now=Date.now();var soon=null;
+  S.tools.forEach(function(t){
+    var ls=limitsOf(t),tn=toolNext(t,now),tr=tier(tn-now);
+    var card=$('[data-card="'+t.id+'"]');
+    if(card){card.dataset.t=tr;card.dataset.tier=tr;var ch=$('[data-chip="'+t.id+'"]',card);ch.textContent=TIER_MARK[tr]+TIER_TXT[tr]}
+    ls.forEach(function(l){
+      var n=nextOf(t,l,now),k=t.id+':'+l.key,u=l.ref.usage||0;
+      if(!soon||n<soon.n)soon={n:n,t:t,l:l};
+      var q=function(a){return $('['+a+'="'+k+'"]')};
+      var cd=q('data-cd');if(!cd)return;
+      var tl=tier(n-now);var lim=q('data-lim');lim.dataset.t=tl;
+      cd.textContent=isFinite(n)?fmtCd(n-now):'Set an anchor time';
+      q('data-when').textContent=isFinite(n)?fmtWhen(n,t.tz)+' ('+(l.kind==='w'?t.tz:'your time')+')':'';
+      if(l.kind==='w'&&t.tz!==LOCAL_TZ)q('data-when').textContent+=' · you: '+fmtWhen(n,LOCAL_TZ);
+      var r=q('data-usage'),nn=q('data-usagen');if(document.activeElement!==r)r.value=u;if(document.activeElement!==nn)nn.value=u;
+      var p=paceInfo(l,u,n);var b=q('data-bar');b.style.width=u+'%';b.dataset.l=p.lvl;
+      q('data-pm').style.left='calc('+Math.round(p.el*100)+'% - 1px)';
+      q('data-pace').textContent=p.txt;
+    });
+  });
+  var hero=$('#hero');
+  if(soon&&isFinite(soon.n)){var tr2=tier(soon.n-now);hero.dataset.tier=tr2;hero.dataset.t=tr2;
+    $('#heroCd').textContent=fmtCd(soon.n-now);
+    $('#heroWho').textContent=soon.t.name+' • '+soon.l.label+' • '+fmtWhen(soon.n,LOCAL_TZ)+' your time';
+    document.title=soon.t.name+' resets in '+fmtShort(soon.n-now)+' · Reset Forge';
+  }else{hero.dataset.tier='idle';hero.dataset.t='idle';$('#heroCd').textContent='--:--:--';$('#heroWho').textContent='Add an AI to light the forge.';document.title='Reset Forge · NowDatz'}
+  clock();
+}
+function clock(){var d=new Date(),m=d.getMinutes()+d.getSeconds()/60,h=(d.getHours()%12)+m/60;
+  function set(id,deg,len){var a=(deg-90)*Math.PI/180;var e=$(id);e.setAttribute('x2',46+len*Math.cos(a));e.setAttribute('y2',52+len*Math.sin(a))}
+  set('#tkH',h*30,11);set('#tkM',m*6,17)}
+function renderTimeline(){
+  var box=$('#timeline'),R=S.settings.range*36e5,items=[];now=Date.now();
+  S.tools.forEach(function(t){limitsOf(t).forEach(function(l){var n=nextOf(t,l,now);
+    var step=l.period;while(isFinite(n)&&n-now<=R&&items.length<80){items.push({t:t,l:l,n:n});if(l.kind==='w')break;n+=step}})});
+  items.sort(function(a,b){return a.n-b.n});
+  var list=$('#nextList');
+  var first={};var firsts=[];items.forEach(function(it){var k=it.t.id+it.l.key;if(!first[k]){first[k]=1;firsts.push(it)}});
+  list.innerHTML=firsts.slice(0,8).map(function(it){var tr=tier(it.n-now);return'<li data-t="'+tr+'"><span class="mono" data-lc="'+it.n+'">'+TIER_MARK[tr]+fmtCd(it.n-now)+'</span><span class="sp">'+esc(it.t.name)+' • '+esc(it.l.label)+'</span><span class="when">'+esc(fmtWhen(it.n,LOCAL_TZ))+'</span></li>'}).join('');
+  if(!items.length){box.innerHTML='<div class="tl-empty">Nothing rings in dis range. Pick a longer range or add a reset.</div>';return}
+  var W=Math.max(box.clientWidth||300,200),lanes=[],H=34,maxL=0;
+  var html='<div class="track" style="height:@H@px">';
+  for(var i=0;i<=4;i++){var x=i/4*100;var tt=now+R*i/4;html+='<span class="tick" style="left:'+x+'%"></span><span class="tlab" style="left:'+Math.min(Math.max(x,9),91)+'%">'+(i===0?'now':esc(S.settings.range<=24?fmtIn(tt,LOCAL_TZ,{hour:'numeric',minute:'2-digit'}):fmtIn(tt,LOCAL_TZ,{weekday:'short',hour:'numeric'})))+'</span>'}
+  html+='<span class="now"></span>';
+  items.forEach(function(it){
+    var f=(it.n-now)/R,x=f*W,txt=it.t.name+' '+(it.l.kind==='w'?'weekly':it.l.label),wd=14+6+txt.length*6.6;
+    var flip=x+wd>W,s=flip?x-wd+14:x,e=flip?x+14:x+wd,lane=0;
+    while(lanes[lane]&&lanes[lane].some(function(r){return s<r[1]+4&&e>r[0]-4}))lane++;
+    if(lane>4)lane=-1;
+    var tr=tier(it.n-now),top=(lane<0?0:lane)*28+26;if(lane>maxL)maxL=lane;
+    if(lane>=0){(lanes[lane]=lanes[lane]||[]).push([s,e])}
+    var pos=flip?'right:'+Math.max(W-x-14,0)+'px':'left:'+Math.max(x-2,0)+'px';
+    html+='<button class="mk'+(flip?' flip':'')+'" data-t="'+tr+'" style="'+pos+';top:'+top+'px" title="'+esc(txt+' • '+fmtWhen(it.n,LOCAL_TZ))+'" data-focus="'+it.t.id+'"><i></i>'+(lane>=0?esc(txt):'')+'</button>';
+  });
+  box.innerHTML=html.replace('@H@',maxL*28+56)+'</div>';
+}
+/* ---------- resets & notifications ---------- */
+function notify(title,body,tag){
+  toast(title+' '+body);
+  if('Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body:body,tag:tag})}catch(e){}}}
+function tick(){
+  now=Date.now();var changed=false,rang=[];
+  S.tools.forEach(function(t){
+    limitsOf(t).forEach(function(l){
+      var n=nextOf(t,l,now);
+      if(l.ref.nextSeen&&now>=l.ref.nextSeen){
+        var late=now-l.ref.nextSeen;l.ref.usage=0;changed=true;
+        rang.push({t:t,l:l,late:late});
+      }
+      if(l.ref.nextSeen!==n){l.ref.nextSeen=n;changed=true}
+      if(t.notify&&S.settings.lead>0){var ms=n-now,key=t.id+l.key+n;
+        if(ms<=S.settings.lead*6e4&&ms>0&&!S.fired[key]){S.fired[key]=now;changed=true;notify(t.name+' resets soon','in '+fmtShort(ms)+' ('+l.label+')',key)}}
+    });
+  });
+  if(rang.length){
+    var recent=rang.filter(function(r){return r.late<12e4});
+    recent.forEach(function(r){if(r.t.notify)notify(r.t.name+' reset!',r.l.label+' is fresh. Usage zeroed.','r'+r.t.id+r.l.key)});
+    if(recent.length)datz(say('reset'),true);else datz(say('away'));
+    if(!recent.length)toast(rang.length+' reset'+(rang.length>1?'s':'')+' passed while away. Usage zeroed.');
+  }
+  Object.keys(S.fired).forEach(function(k){if(now-S.fired[k]>864e5*10){delete S.fired[k];changed=true}});
+  if(changed)save();
+  if(rang.length)render();else dyn();
+  var lc=$$('[data-lc]');lc.forEach(function(e){var n=+e.dataset.lc;e.textContent=TIER_MARK[tier(n-now)]+fmtCd(n-now)});
+}
+function bellState(){
+  var b=$('#bellBtn');
+  if(!('Notification' in window)){b.textContent='Bell Unavailable';b.disabled=true;return}
+  var p=Notification.permission;b.textContent=p==='granted'?'Bell Is Armed':p==='denied'?'Bell Blocked':'Ring Dat Bell';
+  b.title=p==='denied'?'Notifications are blocked for Dis site in your browser settings.':'Enable browser notifications (asks only when you press Dis)'}
+/* ---------- form ---------- */
+var editing=null,fPreset='Custom',fColor=0;
+function openForm(id){
+  editing=id?S.tools.filter(function(t){return t.id===id})[0]:null;
+  $('#dlgT').textContent=editing?'Edit Dat':'Add AI Dat';$('#formErr').textContent='';
+  var t=editing||{name:'',preset:'Custom',color:S.tools.length%COLORS.length,tz:LOCAL_TZ,notify:true,note:'',weekly:{on:true,day:1,time:'09:00',usage:0},windows:[]};
+  fPreset=t.preset;fColor=t.color;
+  $('#presets').innerHTML=PRESETS.map(function(p){return'<button type="button" data-preset="'+esc(p.n)+'" aria-pressed="'+(p.n===fPreset)+'">'+esc(p.n)+'</button>'}).join('');
+  $('#fName').value=t.name;$('#fWeeklyOn').checked=!!t.weekly.on;$('#fDay').value=t.weekly.day;$('#fTime').value=t.weekly.time;
+  $('#fTz').value=t.tz;$('#fWUse').value=t.weekly.usage||0;$('#fWUseV').textContent=t.weekly.usage||0;$('#fNote').value=t.note;$('#fNotify').checked=t.notify;
+  $('#weeklyBox').style.display=t.weekly.on?'grid':'none';
+  $('#wins').innerHTML='';t.windows.forEach(function(w){addWinRow(w,t.tz)});updAddWin();
+  $('#dlg').showModal();$('#fName').focus()}
+function addWinRow(w,tz){
+  var d=document.createElement('div');d.className='wbox';d.dataset.w='1';d.dataset.wid=w&&w.id||uid();d.dataset.use=w&&w.usage||0;
+  var a=w&&w.anchorMs?toLocalInput(w.anchorMs,tz||LOCAL_TZ):'';
+  d.innerHTML='<div class="row2"><div class="f"><label>Label</label><input type="text" class="wl" maxlength="30" value="'+esc(w?w.label:'')+'" placeholder="5-hour window"></div>'
+   +'<div class="f"><label>Lasts (hours)</label><input type="number" class="wh" min="0.25" max="168" step="0.25" value="'+(w?w.hours:5)+'"></div></div>'
+   +'<div class="f"><label>Next reset (in the timezone above)</label><input type="datetime-local" class="wa" value="'+a+'"><small>Leave blank to start the clock now. Dat\'s the "Just Used Dat" trick.</small></div>'
+   +'<div><button type="button" class="btn sm ghost" data-act="rmwin">Remove Dat</button></div>';
+  $('#wins').appendChild(d);updAddWin()}
+function updAddWin(){$('#addWinBtn').disabled=$$('#wins [data-w]').length>=3}
+function submitForm(e){
+  e.preventDefault();var err=$('#formErr');err.textContent='';
+  var name=$('#fName').value.trim();if(!name){err.textContent='Give it a name first.';$('#fName').focus();return}
+  var tz=$('#fTz').value.trim()||LOCAL_TZ;if(!validTz(tz)){err.textContent='Dat timezone isn\'t one I know. Try America/Chicago or UTC.';$('#fTz').focus();return}
+  var wOn=$('#fWeeklyOn').checked;var time=$('#fTime').value;if(wOn&&!/^\d{1,2}:\d{2}$/.test(time)){err.textContent='Pick a weekly reset time.';return}
+  var wins=[],bad=false,nowMs=Date.now();
+  $$('#wins [data-w]').forEach(function(d){
+    var h=+$('.wh',d).value;if(!(h>=0.25&&h<=168)){bad=true;return}
+    var av=$('.wa',d).value,am=av?fromLocalInput(av,tz):nowMs+h*36e5;if(isNaN(am)){bad=true;return}
+    var old=editing&&editing.windows.filter(function(x){return x.id===d.dataset.wid})[0];
+    wins.push({id:d.dataset.wid,label:$('.wl',d).value.trim(),hours:h,anchorMs:am,usage:old?old.usage:0,nextSeen:0})});
+  if(bad){err.textContent='Check your window hours and reset time.';return}
+  if(!wOn&&!wins.length){err.textContent='Add a weekly reset or at least one rolling window.';return}
+  var t=editing||{id:uid()};
+  t.name=name;t.preset=fPreset;t.color=fColor;t.tz=tz;t.notify=$('#fNotify').checked;t.note=$('#fNote').value.trim();
+  t.weekly={on:wOn,day:+$('#fDay').value,time:time,usage:+$('#fWUse').value,nextSeen:0};t.windows=wins;
+  if(!editing)S.tools.push(t);
+  save();$('#dlg').close();render();datz(say(editing?'saved':'added'),!editing);toast(name+' saved.');
+}
+/* ---------- import/export ---------- */
+function exportJson(){return JSON.stringify({app:'NowDatz Reset Forge',v:1,exportedAt:new Date().toISOString(),tools:S.tools.map(function(t){var c=JSON.parse(JSON.stringify(t));delete c.id;c.windows.forEach(function(w){delete w.id;delete w.nextSeen});delete c.weekly.nextSeen;return c}),settings:S.settings},null,2)}
+function openIO(mode){
+  var ta=$('#ioText'),btns=$('#ioBtns');$('#ioErr').textContent='';$('#ioFile').style.display=mode==='import'?'':'none';$('#ioMergeRow').style.display=mode==='import'?'':'none';
+  if(mode==='export'){$('#ioT').textContent='Export Dat';$('#ioHelp').textContent='Copy it or download the file. Dat\'s your whole forge in one JSON.';ta.value=exportJson();ta.readOnly=true;
+    btns.innerHTML='<button class="btn" data-act="copy">Copy Dat</button><button class="btn hot" data-act="download">Download Dat</button>'}
+  else{$('#ioT').textContent='Import Dat';$('#ioHelp').textContent='Pick a file or paste JSON from an earlier export.';ta.value='';ta.readOnly=false;
+    btns.innerHTML='<button class="btn hot" data-act="doimport">Import Dat</button>'}
+  $('#dlgIO').showModal()}
+function doImport(){
+  var err=$('#ioErr');err.textContent='';var o;
+  try{o=JSON.parse($('#ioText').value)}catch(e){err.textContent='Dat isn\'t valid JSON.';datz(say('impBad'));return}
+  if(!o||!Array.isArray(o.tools)){err.textContent='No "tools" list found.';datz(say('impBad'));return}
+  var tools=o.tools.slice(0,40).map(sanitizeTool).filter(Boolean);
+  if(!tools.length){err.textContent='No usable AIs in there.';datz(say('impBad'));return}
+  if($('#ioMerge').checked)S.tools=S.tools.concat(tools);else S.tools=tools;
+  if(o.settings&&[0,5,10,30,60,180].indexOf(+o.settings.lead)>=0)S.settings.lead=+o.settings.lead;
+  save();$('#dlgIO').close();render();datz(say('imp'),true);toast('Imported '+tools.length+' AI'+(tools.length>1?'s':'')+'.')}
+function sample(){
+  var n=Date.now(),tz=LOCAL_TZ;
+  [{name:'Claude',preset:'Claude',color:0,weekly:{on:true,day:5,time:'09:00',usage:35},windows:[{label:'5-hour window',hours:5,anchorMs:n+1.7*36e5,usage:60}]},
+   {name:'ChatGPT',preset:'ChatGPT',color:1,weekly:{on:true,day:3,time:'18:30',usage:80},windows:[]},
+   {name:'Suno',preset:'Suno',color:2,weekly:{on:false},windows:[{label:'Daily credits',hours:24,anchorMs:n+10*60000,usage:20}]}
+  ].forEach(function(o){o.tz=tz;S.tools.push(sanitizeTool(o))});
+  save();render();datz(say('sample'),true)}
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var pb=e.target.closest('[data-preset]');
+  if(pb){fPreset=pb.dataset.preset;$$('#presets button').forEach(function(b){b.setAttribute('aria-pressed',String(b===pb))});
+    var p=PRESETS.filter(function(x){return x.n===fPreset})[0];if(fPreset!=='Custom'&&!$('#fName').value.trim()||PRESETS.some(function(x){return x.n===$('#fName').value.trim()}))$('#fName').value=fPreset==='Custom'?'':fPreset;
+    if(p&&!$$('#wins [data-w]').length)p.w.forEach(function(w){addWinRow({label:w.label,hours:w.hours,anchorMs:0},$('#fTz').value||LOCAL_TZ)});return}
+  var rg=e.target.closest('[data-range]');if(rg){S.settings.range=+rg.dataset.range;save();render();return}
+  var mk=e.target.closest('[data-focus]');if(mk){var c=$('[data-card="'+mk.dataset.focus+'"]');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('pump')}return}
+  var a=e.target.closest('[data-act]');if(!a)return;var act=a.dataset.act;
+  if(act==='add')openForm();
+  else if(act==='edit')openForm(a.dataset.id);
+  else if(act==='close')$('#dlg').close();
+  else if(act==='closeio')$('#dlgIO').close();
+  else if(act==='addwin')addWinRow(null,$('#fTz').value||LOCAL_TZ);
+  else if(act==='rmwin'){a.closest('[data-w]').remove();updAddWin()}
+  else if(act==='sample')sample();
+  else if(act==='export'){openIO('export');datz(say('exp'))}
+  else if(act==='import')openIO('import');
+  else if(act==='doimport')doImport();
+  else if(act==='copy'){var ta=$('#ioText');ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}
+    if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){toast('Copied.')},function(){toast(ok?'Copied.':'Select the text and copy it.')});else toast(ok?'Copied.':'Select the text and copy it.')}
+  else if(act==='download'){var bl=new Blob([$('#ioText').value],{type:'application/json'}),u=URL.createObjectURL(bl),an=document.createElement('a');an.href=u;an.download='nowdatz-reset-forge.json';document.body.appendChild(an);an.click();an.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+  else if(act==='del'){var t=S.tools.filter(function(x){return x.id===a.dataset.id})[0];if(t&&confirm('Delete '+t.name+'?')){S.tools=S.tools.filter(function(x){return x!==t});save();render();datz(say('del'))}}
+  else if(act==='used'){var f=findLim(a.dataset.k);if(f){f.l.ref.anchorMs=Date.now()+f.l.period;f.l.ref.usage=0;f.l.ref.nextSeen=0;save();tick();datz('Window started. Reset in '+fmtShort(f.l.period)+'.',true)}}
+  else if(act==='bell'){
+    if(!('Notification' in window)){datz(say('bellNone'));return}
+    if(Notification.permission==='granted'){datz(say('bell'),true);try{new Notification('Reset Forge',{body:'Bell test: Dat works.'})}catch(x){}return}
+    Notification.requestPermission().then(function(p){bellState();datz(say(p==='granted'?'bell':'bellNo'),p==='granted')})}
+});
+document.addEventListener('input',function(e){
+  var el=e.target,k=el.dataset.usage||el.dataset.usagen;
+  if(k){var f=findLim(k);if(!f)return;f.l.ref.usage=clamp(el.value,0,100);dyn();
+    if(f.l.ref.usage>=100)datz(say('tapped'));else if(f.l.ref.usage>=85)datz(say('burn'))}
+  if(el.id==='fWUse')$('#fWUseV').textContent=el.value;
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.dataset.usage||el.dataset.usagen){save()}
+  else if(el.dataset.notify){var t=S.tools.filter(function(x){return x.id===el.dataset.notify})[0];if(t){t.notify=el.checked;save();if(el.checked&&'Notification' in window&&Notification.permission==='default')datz('Press "Ring Dat Bell" up top to let me ring your browser.')}}
+  else if(el.id==='lead'){S.settings.lead=+el.value;save()}
+  else if(el.id==='fWeeklyOn')$('#weeklyBox').style.display=el.checked?'grid':'none';
+});
+$('#ioFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#ioText').value=String(r.result)};r.readAsText(f)});
+$('#form').addEventListener('submit',submitForm);
+var rzT;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(renderTimeline,150)});
+/* ---------- boot ---------- */
+(function(){
+  $('#fDay').innerHTML=DAYS.map(function(d,i){return'<option value="'+i+'">'+d+'</option>'}).join('');
+  var zs=[];try{zs=Intl.supportedValuesOf('timeZone')}catch(e){zs=['UTC','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Europe/London','Europe/Paris','Asia/Tokyo','Australia/Sydney']}
+  $('#tzList').innerHTML=['UTC'].concat(zs).map(function(z){return'<option value="'+z+'">'}).join('');
+  $('#tzNote').textContent='Your timezone: '+LOCAL_TZ+'.';
+  drawDatz();
+  var tk=$('#tkTicks'),s='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;s+='<line x1="'+(46+17*Math.sin(a))+'" y1="'+(52-17*Math.cos(a))+'" x2="'+(46+19.5*Math.sin(a))+'" y2="'+(52-19.5*Math.cos(a))+'"/>'}
+  tk.innerHTML=s;
+  bellState();render();tick();
+  datz(S.tools.length?say('greet'):say('empty'));
+  setInterval(tick,1000);
+  setInterval(function(){if(!$('#dlg').open&&Math.random()<.5)datz(say('idle'))},45000);
+})();
+})();
+</script>
+</body>
+</html>

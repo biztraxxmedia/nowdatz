@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="The NowDatz Bazaar. A little marketplace for big ideas, coming soon. Pull up a crate and join the Dat AI Newsletter.">
+  <title>The Bazaar · NowDatz</title>
+  <style>
+    :root{--paper:#f7f3e9;--ink:#343c31;--muted:#6e7162;--ember:#a64c2f;--line:#dedbcd;--cream:#fffdf6;--sage:#e8eadb;--wood:#70503b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.5' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button,a,input{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    button:disabled{cursor:wait;opacity:.7}
+    :focus-visible{outline:3px solid #a64c2f;outline-offset:5px}
+    ::selection{background:#ead2ad;color:#343c31}
+    .wrap{width:min(1180px,calc(100% - 80px));margin-inline:auto}
+    .topbar{height:85px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+    .brand svg{width:31px;height:36px}
+    .wordmark{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:25px;letter-spacing:-1.1px}
+    .brand-note{font-family:'Courier New',monospace;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-left:24px}
+    .back-link{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;white-space:nowrap}
+    .back-link svg{width:15px;height:15px;transition:transform .2s}
+    .back-link:hover svg{transform:translateX(-3px)}
+    .hero{display:grid;grid-template-columns:.83fr 1.17fr;align-items:center;gap:18px;padding-top:20px;padding-bottom:18px;min-height:400px}
+    .eyebrow{display:flex;align-items:center;gap:9px;font-family:'Courier New',monospace;font-weight:700;font-size:10px;line-height:1.5;letter-spacing:1.7px;text-transform:uppercase}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px #a64c2f0b}
+    h1,h2,h3,p{margin:0}
+    h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-2.8px;font-size:clamp(48px,4.65vw,67px);line-height:1.04;margin-top:20px}
+    h1 em{color:var(--ember);font-weight:400;white-space:nowrap}
+    .hero-copy>p{color:var(--muted);max-width:350px;font-size:14px;line-height:1.8;margin-top:21px}
+    .hero-actions{display:flex;align-items:center;gap:16px;margin-top:25px}
+    .button{min-height:46px;border:1px solid var(--ember);background:var(--ember);color:#fffaf0;display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:12px 19px;border-radius:5px;font-size:12px;font-weight:700;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 3px 0 #753a2320}
+    .button svg{width:15px;height:15px}
+    .button:hover{background:#8a3d26;transform:translateY(-1px);box-shadow:0 4px 0 #753a2320}
+    .tiny-note{font-size:10px;color:var(--muted);line-height:1.5;max-width:108px}
+    .market-scene{position:relative;min-width:0;isolation:isolate;margin-top:-2px;width:100%;max-width:530px;justify-self:end}
+    .market-art{display:block;width:100%;height:auto;overflow:visible}
+    .dat-quote{position:absolute;right:9%;top:14%;width:144px;border:1px solid #d7cdb9;background:#fffdf5;padding:10px 13px;border-radius:10px 10px 10px 2px;transform:rotate(3deg);box-shadow:0 3px 0 #cdbd9c20;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-style:italic;line-height:1.4}
+    .dat-quote:after{content:"";position:absolute;bottom:-7px;left:15px;width:10px;height:10px;background:#fffdf5;border-right:1px solid #d7cdb9;border-bottom:1px solid #d7cdb9;transform:skewY(35deg)}
+    .scene-foot{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-12px;position:relative}
+    .scene-caption{font-family:'Courier New',monospace;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#7d7e6a}
+    .talk-button{display:flex;align-items:center;gap:6px;min-height:44px;padding:7px 8px;background:none;border:0;color:var(--ember);font-size:10px;font-weight:700;border-radius:3px}
+    .talk-button:hover{background:#ebe3d4}
+    .talk-button svg{height:12px;width:12px}
+    .stalls{padding:18px 0 24px;border-top:1px solid var(--line)}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .section-heading h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:24px;letter-spacing:-.6px;line-height:1.3}
+    .section-heading p{font-family:'Courier New',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+    .section-heading p svg{width:12px;height:12px}
+    .stall-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .stall{border:1px solid #dedbce;border-radius:7px;background:#f0eddf;position:relative;padding:14px 17px 13px;min-width:0;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .stall:nth-child(2){background:#e9ecdf}
+    .stall:nth-child(3){background:#f3e7d9}
+    .stall:nth-child(4){background:#e7e9e2}
+    .stall:nth-child(5){background:#efe4d6}
+    .stall:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#c5a46f 0 13px,transparent 13px 26px);opacity:.48}
+    .stall:nth-child(2):before{background:repeating-linear-gradient(90deg,#8c9c73 0 13px,transparent 13px 26px)}
+    .stall:nth-child(3):before{background:repeating-linear-gradient(90deg,#c78f71 0 13px,transparent 13px 26px)}
+    .stall:nth-child(4):before{background:repeating-linear-gradient(90deg,#8c9b8e 0 13px,transparent 13px 26px)}
+    .stall:nth-child(5):before{background:repeating-linear-gradient(90deg,#bf9c79 0 13px,transparent 13px 26px)}
+    .stall:hover{transform:translateY(-3px);box-shadow:0 5px 14px #574a3210}
+    .stall-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+    .item-icon{width:48px;height:44px;overflow:visible}
+    .stall-lock{width:12px;height:12px;color:#969787}
+    .stall h3{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.3;font-weight:400;letter-spacing:-.3px}
+    .stall p{color:#727361;font-family:'Courier New',monospace;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;margin-top:6px;display:flex;align-items:center;gap:5px}
+    .newsletter{background:#e9ecdf;border:1px solid #d7ddcb;border-radius:8px;display:grid;grid-template-columns:.88fr 1.12fr;gap:60px;padding:28px 34px 21px;position:relative}
+    .newsletter-intro{padding-left:51px;position:relative}
+    .letter-icon{position:absolute;left:0;top:3px;width:36px;height:36px;color:#69765a;transform:rotate(-9deg)}
+    .newsletter .eyebrow{font-size:9px;letter-spacing:1.4px;color:#657153;margin-bottom:7px}
+    .newsletter h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:31px;line-height:1.15;letter-spacing:-.8px}
+    .newsletter-intro>p{font-size:12px;color:#6a715f;max-width:320px;line-height:1.75;margin-top:10px}
+    .field-row{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px}
+    label{display:block;font-size:10px;font-weight:700;margin-bottom:5px;color:#4e5946}
+    input{width:100%;min-width:0;min-height:44px;background:#fafbf3;border:1px solid #c8cfbb;border-radius:4px;padding:10px 12px;color:var(--ink);font-size:12px;transition:border .2s}
+    input::placeholder{color:#878e7a;opacity:1}
+    input:hover{border-color:#929f81}
+    input[aria-invalid="true"]{border-color:var(--ember)}
+    .field-error{font-size:10px;color:#8f3523;line-height:1.4;margin-top:4px}
+    .field-error:empty{display:none}
+    .form-bottom{display:flex;align-items:center;gap:16px;margin-top:11px}
+    .form-bottom .button{min-width:125px;min-height:44px;padding-block:10px;gap:22px}
+    .privacy{font-size:10px;color:#67735b;line-height:1.6;max-width:265px}
+    .form-status{font-size:11px;line-height:1.6;color:#3f6037;margin-top:9px;min-height:18px;overflow-wrap:anywhere}
+    .form-status.error{color:#8f3523}
+    .forget-button{border:0;background:none;padding:0 4px;min-height:44px;font-size:10px;text-decoration:underline;text-underline-offset:3px;color:#657153;white-space:nowrap;display:block;margin-top:0}
+    .forget-button[hidden]{display:none}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0 24px;font-size:10px;color:#7c7d6d}
+    .footer-note{display:flex;align-items:center;gap:7px;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.5px}
+    .footer-note svg{width:12px;height:14px;color:var(--ember)}
+    .icon-defs{position:absolute;width:0;height:0;overflow:hidden}
+    .skip{position:fixed;left:12px;top:10px;z-index:20;padding:12px 18px;background:var(--ink);color:white;transform:translateY(-150%);border-radius:4px}
+    .skip:focus{transform:translateY(0)}
+    @media(min-width:1350px){.hero{gap:35px}.market-scene{margin-right:0}}
+    @media(max-width:1000px){.brand-note{display:none}.hero{gap:6px;grid-template-columns:.9fr 1.1fr;min-height:430px}h1{font-size:52px;letter-spacing:-2px}.dat-quote{font-size:10px;width:122px;right:5%;top:9%}.hero-copy>p{font-size:13px;max-width:300px}.scene-caption{font-size:8px;letter-spacing:.5px}.scene-foot{gap:4px}.newsletter{gap:25px;padding:25px}.newsletter-intro{padding-left:0}.letter-icon{display:none}.stall{padding-inline:12px}.stall h3{font-size:16px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 40px)}.topbar{height:72px}.wordmark{font-size:23px}.brand svg{width:27px;height:32px}.back-link{font-size:11px;gap:7px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:32px;padding-bottom:16px;min-height:0}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:9px;letter-spacing:1.6px}h1{font-size:51px;letter-spacing:-2.1px;line-height:1.04;margin-top:17px}.hero-copy>p{max-width:340px;font-size:13px;line-height:1.8;margin-top:16px}.hero-actions{margin-top:20px;gap:16px}.button{padding:12px 17px}.tiny-note{font-size:9px;max-width:112px}.market-scene{margin-top:4px;width:calc(100% + 18px);max-width:530px;align-self:center;margin-inline:0}.market-art{width:100%}.dat-quote{right:5%;top:13%;font-size:10px;width:118px;padding:8px 10px;border-radius:8px 8px 8px 2px}.scene-foot{margin-top:-8px;gap:8px}.scene-caption{font-size:8px;letter-spacing:.7px}.talk-button{font-size:9px}.stalls{padding:21px 0 26px}.section-heading{align-items:flex-start;margin-bottom:15px;gap:10px}.section-heading h2{font-size:22px;max-width:190px;line-height:1.15}.section-heading p{font-size:8px;letter-spacing:1px;max-width:85px;line-height:1.7;padding-top:2px;align-items:flex-start}.section-heading p svg{flex-shrink:0;margin-top:2px}.stall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stall{padding:15px 15px 14px}.stall h3{font-size:18px}.stall-top{margin-bottom:7px}.stall p{font-size:8px}.stall:last-child{grid-column:1/-1;display:grid;grid-template-columns:58px 1fr;align-items:center;column-gap:12px;padding-top:14px;padding-bottom:13px}.stall:last-child .stall-top{grid-row:1/3;margin:0}.stall:last-child .stall-lock{position:absolute;right:15px;top:20px}.stall:last-child h3{align-self:end}.stall:last-child p{align-self:start;margin-top:4px}.newsletter{display:block;padding:23px 20px 18px;border-radius:7px}.newsletter-intro{padding-left:0}.newsletter h2{font-size:30px}.newsletter-intro>p{font-size:12px;line-height:1.75;margin-top:10px}.newsletter .eyebrow{margin-bottom:9px}.newsletter-form{margin-top:21px}.field-row{grid-template-columns:1fr;gap:12px}label{font-size:11px}input{font-size:14px;min-height:46px}.form-bottom{gap:14px;margin-top:14px;align-items:center}.form-bottom .button{min-width:111px}.privacy{font-size:9px;line-height:1.65}.form-status{font-size:11px;min-height:0;margin-top:10px}.form-status:empty{margin-top:0}.footer{padding:22px 0;gap:10px;flex-direction:column-reverse;font-size:10px}.footer-note{font-size:8px}.letter-icon{display:block;left:auto;right:2px;top:0;width:30px;height:30px}.newsletter-intro h2{max-width:215px}.forget-button{margin-top:3px}}
+    @media(max-width:360px){.wrap{width:calc(100% - 32px)}h1{font-size:44px}.dat-quote{width:108px;font-size:9px}.scene-caption{font-size:7px}.stall h3{font-size:16px}.form-bottom{flex-direction:column;align-items:stretch}.privacy{max-width:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the Bazaar</a>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="lock" viewBox="0 0 20 20"><rect x="4.5" y="8.5" width="11" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8V6a3 3 0 0 1 6 0v2m-3 4v1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="flame" viewBox="0 0 36 44"><path d="M18 2c3 12 14 12 14 25a14 14 0 0 1-28 0c0-8 5-11 7-17 1 4 2 5 4 6 3-5 4-9 3-14Z" fill="#c56538"/><path d="M17 21c3 5 8 6 8 12a7 7 0 0 1-14 0c0-5 5-7 6-12Z" fill="#f1b95c"/><path d="M7 24h9v6H9v-2H7zm13 0h9v4h-2v2h-7z" fill="#333c31"/><path d="M15 25h6v2h-6" fill="#333c31"/><path d="M9 25h2v2H9m13-2h2v2h-2" fill="#f7f3e9" opacity=".8"/></symbol>
+      <symbol id="animation" viewBox="0 0 54 48"><g stroke="#736341" stroke-width="1.4" stroke-linejoin="round"><path d="m10 9 31-3 3 30-31 3z" fill="#d2bd88"/><path d="m7 15 33-3 3 30-33 3z" fill="#fffcdf"/><path d="m8 20 33-3m-31 22 32-3M13 15l3 28m18-30 3 28" fill="none"/><path d="m22 24 9 4-8 6z" fill="#ba7842" stroke="#a2683c"/><path d="m9 24 5-.5m-4 6 5-.5m-4 6 5-.5m20-14 5-.5m-5 6 5-.5m-4 6 5-.5" fill="none"/></g></symbol>
+      <symbol id="music" viewBox="0 0 54 48"><g stroke="#647152" stroke-width="1.4" stroke-linejoin="round"><rect x="5" y="12" width="43" height="29" rx="3" fill="#afbc91" transform="rotate(-7 26 26)"/><path d="m10 16 30-4 2 15-30 4z" fill="#e7ead5"/><circle cx="19" cy="23" r="4" fill="#8c9b75"/><circle cx="34" cy="21" r="4" fill="#8c9b75"/><path d="m16 36 2-5 17-2 3 4z" fill="#d8dfc4"/><path d="M41 7V3l6-1v6m-6-1c-3-1-4 3-1 3 2 0 2-2 1-3m6 0c-3-1-4 3-1 3 2 0 2-2 1-3" fill="none" stroke-linecap="round"/></g></symbol>
+      <symbol id="template" viewBox="0 0 54 48"><g stroke="#997053" stroke-width="1.4" stroke-linejoin="round"><path d="m14 5 26 3 7 7-4 30-33-4z" fill="#e4c5a7"/><path d="m9 3 25 3 7 8-4 31-32-4z" fill="#fff6e5"/><path d="m34 6-1 8 8 0" fill="#dab89b"/><path d="m12 15 22 2-1 7-22-2z" fill="#cca17f"/><path d="m11 27 9 1-1 10-9-1zm14 1 8 1-1 10-8-1z" fill="#e6d6be"/><path d="m12 10 10 1" fill="none" stroke-linecap="round"/></g></symbol>
+      <symbol id="game" viewBox="0 0 54 48"><g stroke="#59695d" stroke-width="1.5" stroke-linejoin="round"><path d="M23 12c-1-8 9-1 10-9" fill="none" stroke-linecap="round"/><path d="M14 15c-4 0-6 4-7 9L4 37c-1 6 5 7 8 4l7-6h17l7 6c4 3 9 1 7-5l-4-14c-1-5-4-7-8-7Z" fill="#b3bfb0"/><path d="M14 21h5v5h5v5h-5v5h-5v-5H9v-5h5z" fill="#657768"/><circle cx="38" cy="24" r="3" fill="#c18360"/><circle cx="43" cy="31" r="3" fill="#e0c490"/><path d="M27 30h4" stroke-linecap="round"/></g></symbol>
+      <symbol id="stickers" viewBox="0 0 54 48"><g stroke="#997252" stroke-width="1.4" stroke-linejoin="round"><path d="m13 4 32 6-6 33-32-6z" fill="#d5b695"/><path d="m7 8 34-2 2 26-10 11-24 1z" fill="#fff8e8"/><path d="m33 43-1-11 11 0" fill="#e6cfac"/><path d="m20 13 2.7 6 6.3.6-4.6 4.3 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3-4.6-4.3 6.3-.6z" fill="#e4b359"/><path d="m29 11 3 2m-1 11 4-1m-23 14 11-1" fill="none" stroke-linecap="round"/></g></symbol>
+    </defs>
+  </svg>
+  <header class="topbar wrap">
+    <div class="brand"><svg aria-hidden="true"><use href="#flame"/></svg><span class="wordmark">NowDatz</span><span class="brand-note">A little world of good things</span></div>
+    <a class="back-link" href="../../"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg>Back to hub</a>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>The Bazaar · Coming soon</div>
+        <h1 id="hero-title">Small stalls.<br><em>Big possibilities.</em></h1>
+        <p>A little marketplace for things made by creators. Find inspiration for your next big project. Dis market is still a work in progress.</p>
+        <div class="hero-actions"><a href="#newsletter" class="button">Notify Dat<svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="tiny-note">Good things take<br>a little crafting.</span></div>
+      </div>
+      <div class="market-scene">
+        <svg class="market-art" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="market-title market-desc">
+          <title id="market-title">The Bazaar, before opening day</title>
+          <desc id="market-desc">Three wooden market stalls with striped awnings and closed shutters, glowing lanterns, crates, and Datz, a cheerful little flame wearing pixel shades.</desc>
+          <defs>
+            <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee7d4"/><stop offset="1" stop-color="#f5f0e4"/></linearGradient>
+            <radialGradient id="light"><stop stop-color="#f6cd76" stop-opacity=".5"/><stop offset="1" stop-color="#f6cd76" stop-opacity="0"/></radialGradient>
+            <pattern id="roof-stripe" width="48" height="60" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)"><path fill="#e7cb91" d="M0 0h48v60H0z"/><path fill="#ae7950" d="M0 0h24v60H0z"/></pattern>
+            <pattern id="green-stripe" width="38" height="45" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)"><path fill="#dad7b7" d="M0 0h38v45H0z"/><path fill="#7e8b66" d="M0 0h19v45H0z"/></pattern>
+            <pattern id="red-stripe" width="36" height="45" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)"><path fill="#e7c8a7" d="M0 0h36v45H0z"/><path fill="#aa654c" d="M0 0h18v45H0z"/></pattern>
+          </defs>
+          <!-- Native vector artwork: all market assets are contained in this file. -->
+          <path d="M126 320V184a202 202 0 0 1 404 0v136Z" fill="url(#arch)"/>
+          <circle cx="468" cy="97" r="43" fill="#e8d8aa" opacity=".45"/>
+          <path d="M134 169h22m-38 31h17m379-45h17m-7 23h20M290 40h15m-8-7v14" fill="none" stroke="#d5cdb7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M93 93q223 45 493-14" fill="none" stroke="#8b8164" stroke-width="1.4"/>
+          <path d="m115 98 11 23 13-19" fill="#b7845c"/><path d="m160 106 10 20 13-18" fill="#9aa07c"/><path d="m205 111 11 20 12-19" fill="#d2b16f"/><path d="m250 112 12 21 11-21" fill="#b7845c"/><path d="m296 111 12 21 11-22" fill="#9aa07c"/><path d="m342 108 13 21 10-23" fill="#d2b16f"/><path d="m389 104 13 19 10-22" fill="#b7845c"/><path d="m435 98 13 20 10-24" fill="#9aa07c"/><path d="m482 91 13 18 9-22" fill="#d2b16f"/><path d="m528 85 15 17 8-22" fill="#b7845c"/>
+          <!-- Stone square -->
+          <ellipse cx="346" cy="342" rx="283" ry="51" fill="#e8e3d2"/>
+          <path d="m102 336 31-8 29 9-31 9Zm68 14 35-7 31 9-36 8Zm41-24 35-7 27 8-33 7Zm64 36 35-7 31 9-34 8Zm81-23 32-7 29 8-33 7Zm68 27 34-7 28 8-32 8Zm57-30 36-8 28 9-33 8Zm50 18 29-6 26 7-32 7Z" fill="#f1ede0" stroke="#d5cebb" stroke-width="1"/>
+          <path d="m125 365 19 4m91 12 25 3m217-6 24-3m56-45 18 4" stroke="#d5cebb" stroke-linecap="round" fill="none"/>
+          <!-- Left stall -->
+          <path d="m90 191 137-14 14 135-137 15Z" fill="#8e6d4a" stroke="#68533b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m90 191-18 16 13 123 19-3Z" fill="#765d42" stroke="#68533b" stroke-width="2"/>
+          <path d="m102 208 111-11 9 88-111 11Z" fill="#ad9066" stroke="#68533b" stroke-width="2"/>
+          <path d="m105 222 110-11m-108 24 109-11m-108 24 109-11m-108 24 109-11m-107 24 109-11m-106 24 108-11" stroke="#836a49" stroke-width="1.5"/>
+          <path d="m156 203 9 87" stroke="#70573d" stroke-width="3"/>
+          <path d="m85 194 14 135m125-147 14 133" stroke="#614e38" stroke-width="7"/>
+          <path d="m78 168 131-14 28 37-150 16-20-9Z" fill="url(#green-stripe)" stroke="#5f6a4d" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m67 198 20 9 150-16v11q-10 9-18 1-9 10-19 2-8 10-18 2-9 10-18 2-10 10-19 2-9 10-18 2-10 10-19 2-10 9-21 2l-20-9Z" fill="#86926c" stroke="#5f6a4d" stroke-width="1.5"/>
+          <path d="m93 295 148-15 3 13-148 16z" fill="#bda178" stroke="#68533b" stroke-width="2"/>
+          <path d="m106 310 124-13 1 12-124 13z" fill="#98754e"/><path d="m115 313 4 9m26-12 4 8m26-11 3 8m27-11 2 8" stroke="#816242"/>
+          <!-- Right stall -->
+          <path d="m462 181 131 20-5 125-131-20Z" fill="#9b7753" stroke="#705239" stroke-width="2"/>
+          <path d="m593 201 16-12-6 122-15 15Z" fill="#765b40" stroke="#705239" stroke-width="2"/>
+          <path d="m476 208 103 15-3 69-103-16Z" fill="#b99a72" stroke="#705239" stroke-width="2"/>
+          <path d="m476 220 103 15m-104-2 103 15m-104-2 103 15m-104-2 103 15m-103-2 102 15" stroke="#8e704d" stroke-width="1.5"/>
+          <path d="m528 217-3 66" stroke="#705239" stroke-width="3"/>
+          <path d="m466 191-7 118m132-111-5 130" stroke="#684c36" stroke-width="7"/>
+          <path d="m472 151 121 20 23 34-151-23-16-15Z" fill="url(#red-stripe)" stroke="#85563e" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m449 167 16 15 151 23-1 11q-10 7-19-3-10 7-19-3-9 6-19-3-10 6-19-3-9 6-19-3-9 7-19-3-10 7-19-3-11 7-17-3l-17-15Z" fill="#b77555" stroke="#85563e" stroke-width="1.5"/>
+          <path d="m455 284 139 21-1 13-139-21Z" fill="#c1a078" stroke="#705239" stroke-width="2"/>
+          <path d="m532 238 27 4-1 20-27-4Z" fill="#e8d5ab" stroke="#8d7754"/><path d="m545 235 1-8m-8 20 14 2m-14 5 11 2" stroke="#8d7754" stroke-width="1.2"/>
+          <!-- Main stall, behind the counter -->
+          <path d="M240 166h219v166H240z" fill="#926d47" stroke="#654d35" stroke-width="2"/>
+          <path d="m459 166 16 15v151h-16Z" fill="#75573b" stroke="#654d35" stroke-width="2"/>
+          <path d="M254 192h191v94H254z" fill="#b99a6a" stroke="#654d35" stroke-width="2"/>
+          <path d="M255 206h189m-189 14h189m-189 14h189m-189 14h189m-189 14h189m-189 14h189" stroke="#94754b" stroke-width="1.5"/>
+          <path d="M349 193v91" stroke="#775a3b" stroke-width="4"/>
+          <path d="M241 170v166m218-166v166" stroke="#624c35" stroke-width="8"/>
+          <path d="m256 132 186 0 36 49H224Z" fill="url(#roof-stripe)" stroke="#8a6340" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M224 181h254v13q-11 12-23 0-11 12-23 0-12 12-24 0-11 12-23 0-12 12-23 0-11 12-23 0-11 12-23 0-12 12-23 0-12 12-23 0-12 12-23 0-12 12-23 0Z" fill="#bb8b52" stroke="#8a6340" stroke-width="1.5"/>
+          <path d="M248 134v-17m204 17v-17" stroke="#775a3b" stroke-width="5"/>
+          <path d="m280 101 136-3 3 31-137 3Z" fill="#73523a" stroke="#513f2e" stroke-width="2"/>
+          <path d="m287 106 123-3" stroke="#b09260" stroke-linecap="round"/>
+          <text x="348" y="121" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="4" fill="#f0dbaf">BAZAAR</text>
+          <circle cx="289" cy="122" r="1.5" fill="#c8aa73"/><circle cx="409" cy="119" r="1.5" fill="#c8aa73"/>
+          <path d="m327 236 20-17 25 16" stroke="#70573b" stroke-width="1.5" fill="none"/>
+          <g transform="rotate(-5 349 249)"><rect x="305" y="234" width="88" height="28" rx="2" fill="#efe2bf" stroke="#816a46" stroke-width="1.5"/><text x="349" y="252" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="10" letter-spacing="1.5" fill="#806343">BACK SOON</text></g>
+          <path d="M232 283h236v17H232z" fill="#c2a171" stroke="#715439" stroke-width="2"/>
+          <path d="M242 301h216v38H242z" fill="#a17c4e" stroke="#715439" stroke-width="2"/>
+          <path d="M276 301v37m36-37v37m36-37v37m36-37v37m36-37v37" stroke="#88653f" stroke-width="2"/>
+          <path d="M250 309h199m-199 21h199" stroke="#b38c5b" stroke-width="1.5"/>
+          <circle cx="250" cy="293" r="1.5" fill="#705238"/><circle cx="451" cy="293" r="1.5" fill="#705238"/>
+          <!-- Lanterns -->
+          <circle cx="216" cy="226" r="29" fill="url(#light)"/><path d="M240 205h-23v10" fill="none" stroke="#5d5038" stroke-width="3" stroke-linecap="round"/>
+          <path d="m208 219 18-1 2 22-18 1Z" fill="#f2cc76" stroke="#5d5038" stroke-width="2"/><path d="m207 218 10-5 10 4m-17 24 10 4 8-5m-12-21 2 23" fill="none" stroke="#5d5038" stroke-width="2"/>
+          <circle cx="484" cy="239" r="28" fill="url(#light)"/><path d="M460 218h23v9" fill="none" stroke="#5d5038" stroke-width="3" stroke-linecap="round"/>
+          <path d="m475 230 18 1-1 22-18-1Z" fill="#f2cc76" stroke="#5d5038" stroke-width="2"/><path d="m474 230 10-5 10 6m-20 21 9 5 10-4m-9-22-1 22" fill="none" stroke="#5d5038" stroke-width="2"/>
+          <!-- Crates -->
+          <g stroke="#816341" stroke-width="1.6" stroke-linejoin="round"><path d="m119 309 42-8 26 15-42 9Z" fill="#c9aa73"/><path d="m119 309 26 16v40l-26-17Z" fill="#a27e4f"/><path d="m145 325 42-9v40l-42 9Z" fill="#bc985e"/><path d="m123 316 18 11m-18 0 18 11m-18 0 18 11m27-23 35-8m-35 20 35-8m-35 20 35-8" fill="none"/><path d="m149 326 34 24m-34 9 34-37" fill="none" stroke-width="3"/><path d="m140 281 33-6 22 13-34 7Z" fill="#d7b984"/><path d="m140 281 21 14v29l-21-14Z" fill="#b18a57"/><path d="m161 295 34-7v29l-34 7Z" fill="#c9a56c"/><path d="m166 297 24 16m-24 5 24-25m-46-3 13 8m-13 0 13 8" fill="none"/></g>
+          <!-- Plant and folded canvas -->
+          <path d="m91 329 25 3-4 22-17-2Z" fill="#b97d5b" stroke="#8d6546" stroke-width="1.5"/>
+          <path d="M103 332c-17-3-24-18-19-22 13 0 17 11 19 22Zm0 0c0-15 5-28 13-26 4 12-5 22-13 26Zm0-4c-8-16-5-26 1-28 9 8 5 20-1 28Z" fill="#8a9470" stroke="#697650" stroke-width="1.3"/>
+          <path d="m555 324 32 4-2 18-33-4Z" fill="#a6ab89" stroke="#758061" stroke-width="1.5"/><path d="m556 327 29 4m-30 3 29 4" stroke="#d4d3b9" stroke-width="2"/>
+          <!-- Datz, self-appointed market inspector -->
+          <ellipse cx="422" cy="360" rx="34" ry="7" fill="#c8bc9d" opacity=".55"/>
+          <path d="m410 348-4 11-8 1m35-12 5 11 7-1" fill="none" stroke="#6d4d32" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M421 271c4 21 31 28 31 56 0 19-13 29-31 29-20 0-34-11-34-29 0-18 13-25 17-39 0 11 6 15 9 16 7-10 10-20 8-33Z" fill="#ce6b38" stroke="#9b4f2e" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M419 317c2 8 17 11 17 24 0 9-7 14-16 14-10 0-17-5-17-14 0-10 13-16 16-24Z" fill="#efb856"/>
+          <path d="M393 312h22v14h-17v-5h-5Zm31 0h22v9h-5v5h-17Z" fill="#333a2e"/><path d="M414 315h11v5h-11" fill="#333a2e"/><path d="M398 314h5v4h-5m31-4h5v4h-5" fill="#f4ebd4" opacity=".9"/>
+          <path d="M415 336q6 5 12-1" fill="none" stroke="#7d472b" stroke-width="2" stroke-linecap="round"/>
+          <path d="m390 333-9 8-7-2m76-9 10 4 6-6" fill="none" stroke="#9b4f2e" stroke-width="3" stroke-linecap="round"/>
+          <!-- A little stool, a few weeds, a little magic -->
+          <path d="m506 336-3 22m22-20 4 23m-23-9 21 2" stroke="#816341" stroke-width="4" stroke-linecap="round"/><ellipse cx="516" cy="335" rx="18" ry="6" fill="#b39869" stroke="#816341" stroke-width="1.5"/>
+          <path d="m189 362 2-8m0 9 5-5m348-5 2-9m0 10 5-6m-217 27 1-7m0 8 5-5" stroke="#92976b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M598 130v13m-6-6h12m-534 115v10m-5-5h10m461-144v8m-4-4h8" fill="none" stroke="#bc9a5c" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="566" cy="264" r="2" fill="#cbb16d"/><circle cx="153" cy="137" r="2" fill="#b9bd98"/>
+        </svg>
+        <p class="dat-quote" id="dat-quote" aria-live="polite">“Just here for the side quests. And snacks.”</p>
+        <div class="scene-foot"><span class="scene-caption">Shutters closed. Possibilities open.</span><button class="talk-button" id="talk-dat" type="button">Talk Dat <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12 5a5 5 0 1 0 1 5M12 2v4H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+    </section>
+    <section class="stalls" aria-labelledby="stalls-title">
+      <div class="section-heading"><h2 id="stalls-title">A peek behind the shutters</h2><p><svg aria-hidden="true"><use href="#lock"/></svg>Still setting up shop</p></div>
+      <div class="stall-grid">
+        <article class="stall"><div class="stall-top"><svg class="item-icon" aria-hidden="true"><use href="#animation"/></svg><svg class="stall-lock" aria-hidden="true"><use href="#lock"/></svg></div><h3>Animations</h3><p>Coming soon</p></article>
+        <article class="stall"><div class="stall-top"><svg class="item-icon" aria-hidden="true"><use href="#music"/></svg><svg class="stall-lock" aria-hidden="true"><use href="#lock"/></svg></div><h3>Music loops</h3><p>Coming soon</p></article>
+        <article class="stall"><div class="stall-top"><svg class="item-icon" aria-hidden="true"><use href="#template"/></svg><svg class="stall-lock" aria-hidden="true"><use href="#lock"/></svg></div><h3>Templates</h3><p>Coming soon</p></article>
+        <article class="stall"><div class="stall-top"><svg class="item-icon" aria-hidden="true"><use href="#game"/></svg><svg class="stall-lock" aria-hidden="true"><use href="#lock"/></svg></div><h3>Mini-games</h3><p>Coming soon</p></article>
+        <article class="stall"><div class="stall-top"><svg class="item-icon" aria-hidden="true"><use href="#stickers"/></svg><svg class="stall-lock" aria-hidden="true"><use href="#lock"/></svg></div><h3>Sticker packs</h3><p>Coming soon</p></article>
+      </div>
+    </section>
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-intro">
+        <svg class="letter-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12h31v23H4Z" fill="#f5f5e8" stroke="currentColor" stroke-width="1.3"/><path d="m4 13 15.5 13L35 13M4 35l11-12m20 12L24 23" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 19V5h16v14l-8.5 7Z" fill="#f5f5e8" stroke="currentColor" stroke-width="1.3"/><path d="M16 10h8m-8 4h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <div class="eyebrow">Dat AI Newsletter</div>
+        <h2 id="newsletter-title">A little spark<br>in your inbox.</h2>
+        <p>AI curiosities, creative finds, and news from our little world. Leave your details for when the adventure begins.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="signup-name">What should Datz call you?</label><input id="signup-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" maxlength="80" required aria-describedby="name-error"><p id="name-error" class="field-error"></p></div>
+          <div class="field"><label for="signup-email">Your email address</label><input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.cozy" maxlength="254" required aria-describedby="email-error"><p id="email-error" class="field-error"></p></div>
+        </div>
+        <div class="form-bottom"><button class="button" type="submit">Join Dat<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <!-- OWNER EDIT: PRIVACY NOTE PLACEHOLDER. Replace this note with your actual privacy policy before connecting a signup service. -->
+          <p class="privacy">Dis signup stays in this browser.<br>Nothing is sent. No email just yet.</p>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="forget-button" id="forget-dat" type="button" hidden>Forget Dat · clear saved signup</button>
+      </form>
+    </section>
+  </main>
+  <footer class="footer wrap"><span class="footer-note"><svg aria-hidden="true"><use href="#flame"/></svg>Made of pixels, possibility & a little patience.</span><span>Coded by the NowDatz crew</span></footer>
+  <script>
+    const NEWSLETTER_ENDPOINT = ""; // PASTE SIGNUP ENDPOINT HERE — intentionally unused; this teaser only saves locally.
+
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'nowdatz.bazaar.newsletter.v1';
+      const form = document.getElementById('newsletter-form');
+      const nameInput = document.getElementById('signup-name');
+      const emailInput = document.getElementById('signup-email');
+      const status = document.getElementById('form-status');
+      const forgetButton = document.getElementById('forget-dat');
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const readEntries = () => {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const entries = JSON.parse(raw);
+        if (!Array.isArray(entries) || entries.some(entry => !entry || typeof entry.name !== 'string' || typeof entry.email !== 'string')) {
+          throw new Error('Invalid saved signup');
+        }
+        return entries;
+      };
+      const announce = (message, isError = false) => {
+        status.textContent = message;
+        status.classList.toggle('error', isError);
+      };
+      const clearError = (input, error) => {
+        input.removeAttribute('aria-invalid');
+        error.textContent = '';
+      };
+      nameInput.addEventListener('input', () => clearError(nameInput, nameError));
+      emailInput.addEventListener('input', () => clearError(emailInput, emailError));
+
+      // A saved signup is a local preview only. No network request is made, even if the config is edited.
+      try {
+        const entries = readEntries();
+        if (entries.length) {
+          forgetButton.hidden = false;
+          announce("You’re already on the list in dis browser. Datz is keeping your spot warm!");
+        }
+      } catch {
+        announce('Datz can’t read saved signups here. Check browser storage settings or clear the saved signup below.', true);
+        forgetButton.hidden = false;
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        clearError(nameInput, nameError);
+        clearError(emailInput, emailError);
+        announce('');
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        emailInput.value = email;
+        let firstInvalid = null;
+        if (!name) {
+          nameError.textContent = 'A name, nickname, or adventurer alias will do.';
+          nameInput.setAttribute('aria-invalid', 'true');
+          firstInvalid = nameInput;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !emailInput.validity.valid) {
+          emailError.textContent = 'Pop in a valid email, like you@example.com.';
+          emailInput.setAttribute('aria-invalid', 'true');
+          firstInvalid = firstInvalid || emailInput;
+        }
+        if (firstInvalid) {
+          firstInvalid.focus();
+          announce('A couple of details need a little crafting.', true);
+          return;
+        }
+        try {
+          const entries = readEntries();
+          const existing = entries.find(entry => entry.email.toLowerCase() === email);
+          if (existing) {
+            announce(`You’re already on the list, ${existing.name}! Datz saved you a seat in dis browser.`);
+          } else {
+            entries.push({name, email});
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            announce(`You’re on the local list, ${name}! Datz is keeping your spot warm. Nothing has left dis browser.`);
+          }
+          forgetButton.hidden = false;
+        } catch {
+          announce('Datz couldn’t save your spot. Please allow browser storage and try again. Nothing was sent.', true);
+        }
+      });
+
+      forgetButton.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          form.reset();
+          clearError(nameInput, nameError);
+          clearError(emailInput, emailError);
+          forgetButton.hidden = true;
+          announce('All clear! Datz removed the saved signups from dis browser.');
+          nameInput.focus();
+        } catch {
+          announce('Datz couldn’t clear browser storage. You can remove it in your browser settings.', true);
+        }
+      });
+
+      const quotes = [
+        '“Just here for the side quests. And snacks.”',
+        '“Dis crate? Legendary seating. Very rare.”',
+        '“I came. I saw. I sat on a crate.”',
+        '“I put all my skill points into ambiance.”',
+        '“The shutters are closed. My snack bag isn’t.”'
+      ];
+      let quoteIndex = 0;
+      document.getElementById('talk-dat').addEventListener('click', () => {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        document.getElementById('dat-quote').textContent = quotes[quoteIndex];
+      });
+    })();
+  </script>
+</body>
+</html>

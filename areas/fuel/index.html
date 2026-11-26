@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="Toss a little kindling on Datz's campfire. A cozy corner to support NowDatz and preview your place on the Kindling Wall.">
+  <title>Fuel Dat Flame · NowDatz</title>
+  <style>
+    :root{--paper:#f4efe5;--ink:#352e27;--muted:#756a5c;--line:#dcd3c4;--ember:#ac482c;--ember-dark:#85351f;--cream:#fffaf0;--flame-scale:1;--flame-glow:.65}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23908472' opacity='.15' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button,a{touch-action:manipulation}button{color:inherit}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ad6b32;outline-offset:4px}button:disabled{cursor:wait}button svg{flex-shrink:0}svg{display:block}button{border:0}::selection{background:#e9bb8b;color:#352e27}.wrap{width:min(1232px,calc(100% - 96px));margin-inline:auto}.site-header{border-bottom:1px solid var(--line)}.header-inner{height:87px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:25px;letter-spacing:-1.1px}.brand svg{width:27px;height:34px}.brand span span{color:var(--ember)}.header-note{font-size:10px;letter-spacing:2px;color:var(--muted);margin-left:44px;margin-right:auto}.back{display:flex;align-items:center;gap:9px;text-decoration:none;min-height:44px;font-size:12px;font-weight:600}.back svg{width:16px;transition:transform .2s}.back:hover svg{transform:translateX(-3px)}.intro{padding:28px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}.eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:700;color:var(--ember);display:flex;align-items:center;gap:8px;margin:0 0 11px}.eyebrow::before{content:"";width:18px;height:1px;background:var(--ember)}h1,h2,p{margin:0}h1{font-family:Georgia,'Times New Roman',serif;font-size:61px;letter-spacing:-2.7px;font-weight:400;line-height:1.07}h1 em{font-weight:400;color:var(--ember)}.intro-copy{max-width:295px;font-size:13px;color:#74695c;line-height:1.75;margin-bottom:3px}.intro-copy strong{font-weight:500;color:var(--ink)}.support-layout{display:grid;grid-template-columns:1.08fr 1fr;gap:36px;align-items:stretch}.campfire{position:relative;min-height:487px;isolation:isolate;border-radius:17px;overflow:hidden;background:#262d29;border:1px solid #30352d;box-shadow:0 11px 22px -17px #26271b80}.scene-art{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.scene-top{position:absolute;top:24px;left:25px;right:25px;display:flex;justify-content:space-between;align-items:center;color:#bfc0a7;font:9px/1.3 Arial,sans-serif;letter-spacing:1.8px}.scene-top span{display:flex;align-items:center;gap:7px}.live-dot{height:5px;width:5px;border-radius:50%;background:#e5ac60;box-shadow:0 0 8px #e5ac6070}.scene-top .scene-number{color:#8c9584;letter-spacing:1px}.speech{position:absolute;top:80px;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;background:#f5e5c2;color:#4b3b29;padding:10px 17px;border-radius:9px;font-family:Georgia,'Times New Roman',serif;font-size:16px;box-shadow:0 3px 0 #0f181f30}.speech::after{content:"";position:absolute;bottom:-8px;left:55%;border-width:9px 7px 0 0;border-style:solid;border-color:#f5e5c2 transparent transparent transparent}.datz-character{transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--flame-scale));transition:transform .6s cubic-bezier(.34,1.56,.64,1)}.fire-aura{opacity:var(--flame-glow);transition:opacity .5s}.spark{transform-box:fill-box;transform-origin:center;animation:drift 4.5s ease-in-out infinite}.spark:nth-child(2n){animation-delay:-2s}.spark:nth-child(3n){animation-delay:-3.3s}.extra-spark{opacity:0}.campfire.fueled .extra-spark{animation:spark-burst .85s ease-out both}.campfire.fueled .spark{animation-duration:1.2s}.campfire.fueled .speech{animation:quote-pop .45s ease}.mascot-label{position:absolute;left:0;right:0;text-align:center;bottom:83px;font-size:8px;letter-spacing:2px;color:#adad92}.scene-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 25px;background:#202720e8;border-top:1px solid #6f735a35}.cozy-label{font-size:8px;letter-spacing:1.8px;color:#929b84;margin-bottom:3px}.cozy-value{color:#e4dcc3;font-family:Georgia,'Times New Roman',serif;font-size:16px}.heat-meter{display:flex;align-items:center;gap:4px}.heat-meter i{width:5px;height:15px;border-radius:2px;background:#495044;transition:background .4s,box-shadow .4s}.heat-meter i:nth-child(2){height:19px}.heat-meter i:nth-child(3){height:23px}.heat-meter i:nth-child(4){height:27px}.heat-meter i:nth-child(5){height:31px}.heat-meter i.lit{background:#e9a35a;box-shadow:0 0 9px #e9a35a20}.selection{padding:0 0 1px}.selection-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.selection-heading h2{font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:400;letter-spacing:-.5px}.selection-heading p{font-size:10px;color:var(--muted);margin-top:2px}.one-time{border:1px solid var(--line);padding:5px 8px;border-radius:5px;color:#756a5c;font-size:8px;letter-spacing:1px;white-space:nowrap}.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;border:0;min-width:0}.tier{position:relative;display:block;cursor:pointer;min-width:0}.tier input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.tier-card{height:120px;display:flex;flex-direction:column;border:1px solid #d6ccbd;border-radius:10px;padding:12px 15px;background:#faf6ed80;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s;position:relative;pointer-events:none}.tier:hover .tier-card{border-color:#ba9c7a;transform:translateY(-2px)}.tier input:checked+.tier-card{border-color:var(--ember);background:#efe1ce;box-shadow:inset 0 0 0 .5px var(--ember)}.tier input:focus-visible+.tier-card{outline:3px solid #ad6b32;outline-offset:4px}.tier-top{display:flex;align-items:center;gap:8px}.tier-icon{width:24px;height:24px;color:#936342}.tier-name{font-weight:700;font-size:13px;letter-spacing:.1px}.radio-mark{width:14px;height:14px;border:1px solid #c7bba9;border-radius:50%;margin-left:auto;display:grid;place-items:center}.radio-mark::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember);opacity:0}.tier input:checked+.tier-card .radio-mark{border-color:var(--ember)}.tier input:checked+.tier-card .radio-mark::after{opacity:1}.tier-price{font-family:Georgia,'Times New Roman',serif;font-size:27px;letter-spacing:-.8px;line-height:1;margin:7px 0 8px}.tier-price small{font:9px Arial,sans-serif;color:#8c806f;letter-spacing:0;margin-left:3px}.tier-perks{font-size:10px;line-height:1.45;color:#6f624f}.tier-perks span{display:block}.popular{position:absolute;left:12px;top:-7px;background:var(--ember);color:#fff5e4;border-radius:3px;padding:1px 6px;font-size:7px;letter-spacing:1px;font-weight:bold}.custom-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;min-height:49px;border-top:1px solid var(--line);padding-top:13px}.custom-label{font-size:12px;font-weight:600;display:block}.custom-hint{font-size:10px;color:var(--muted);margin-top:1px}.amount-wrap{display:flex;align-items:center;gap:9px;border:1px solid #cfc3b1;border-radius:7px;background:#fbf7ee;width:145px;min-width:0;min-height:44px;padding-left:12px;transition:border-color .2s}.amount-wrap:focus-within{border-color:var(--ember)}.amount-wrap span{color:#8c7b66}.amount-wrap input{width:100%;min-width:0;border:0;background:transparent;outline:none;box-shadow:none;padding:10px 8px 10px 0;color:var(--ink);font-size:12px;appearance:textfield}.amount-wrap input::-webkit-outer-spin-button,.amount-wrap input::-webkit-inner-spin-button{appearance:none;margin:0}.amount-wrap input:focus-visible{outline:none}.amount-wrap:has(input:focus-visible){outline:3px solid #ad6b32;outline-offset:3px}.amount-wrap input::placeholder{color:#796c5a;font-size:11px}.amount-error{font-size:11px;color:#a33e26;margin-top:7px}.amount-error:empty{display:none}.fuel-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:14px;border-radius:8px;background:var(--ember);color:#fff5e3;font-size:14px;font-weight:700;box-shadow:0 3px 0 #80351f;transition:background .2s,transform .2s}.fuel-button svg{width:20px;height:23px}.fuel-button:hover{background:#963d25;transform:translateY(-1px)}.fuel-button:active{transform:translateY(2px);box-shadow:0 1px 0 #80351f}.fuel-button .button-arrow{width:16px;height:16px;margin-left:2px}.payment-note{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;color:#756a5c;font-size:9px}.payment-note svg{width:11px;height:11px}.wall{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.wall-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}.wall-title-row{display:flex;align-items:center;gap:11px}.wall h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:26px;letter-spacing:-.7px}.demo-label{color:#8a7255;border:1px solid #d9cbb4;padding:2px 5px;border-radius:3px;letter-spacing:1px;font-size:7px;font-weight:700}.wall-description{font-size:11px;color:var(--muted);margin-top:3px}.preview-button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid #cfc2af;border-radius:6px;padding:0 16px;font-size:11px;background:transparent;font-weight:600;white-space:nowrap}.preview-button:hover{background:#e9e0d0}.preview-button svg{width:13px;height:13px}.wall-entries{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.wall-entry{min-width:0;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 16px;border:1px solid #dfd5c5;border-radius:8px;background:#fbf7ee66}.wall-entry .badge{width:35px;height:35px;flex-shrink:0;padding:7px;border-radius:6px;color:#9b6940;background:#e9dfc9}.wall-entry:nth-child(2) .badge{background:#dedfd0;color:#697359}.wall-entry:nth-child(3) .badge{background:#e9d5bd;color:#a15b38}.entry-copy{min-width:0}.entry-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry-tier{font-size:9px;color:#756a5c;margin-top:4px;display:flex;align-items:center;gap:5px}.entry-tier::before{content:"";width:4px;height:4px;background:#bc9a6e;transform:rotate(45deg)}.wall-empty{border-style:dashed;background:transparent;color:#756a5c;justify-content:center;gap:8px;font-size:11px;min-height:76px}.wall-empty svg{width:20px;height:20px;color:#aa967b}.wall-form{margin-top:16px;padding:18px;background:#eae1d2;border-radius:9px;border:1px solid #dacebb}.wall-form[hidden]{display:none}.wall-form-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:12px}.wall-form label{font-size:12px;font-weight:600}.local-note{font-size:10px;color:#7c6d59}.wall-form-fields{display:flex;align-items:stretch;gap:9px}.wall-form input{min-width:0;flex:1;min-height:44px;background:#fbf7ee;border:1px solid #cbbca6;border-radius:6px;padding:10px 12px;color:var(--ink);font-size:12px}.wall-form button{min-height:44px;border:1px solid #b7a48a;border-radius:6px;background:transparent;padding:8px 15px;font-size:11px;font-weight:600}.wall-form button[type=submit]{background:#6c765d;color:#fff8e8;border-color:#6c765d}.wall-form-status{font-size:11px;color:#6c5234;margin-top:8px}.wall-form-status:empty{display:none}.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:27px;padding:19px 0 22px;font-size:9px;color:#756a5c}.footer-motto{display:flex;align-items:center;gap:6px}.footer-motto svg{width:11px;height:13px;color:#af6740}.toast{position:fixed;z-index:50;bottom:25px;left:50%;transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:calc(100% - 32px);width:395px;display:flex;align-items:flex-start;gap:12px;padding:17px 20px;background:#30382d;color:#fff2d8;border:1px solid #677057;border-radius:10px;box-shadow:0 8px 30px #211a2525;transition:opacity .2s,transform .2s,visibility .2s}.toast.show{opacity:1;transform:translate(-50%,0);visibility:visible}.toast svg{width:23px;height:26px;flex-shrink:0;margin-top:3px;color:#e9a655}.toast strong{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:400}.toast p{font-size:11px;line-height:1.65;color:#d1d4bd;margin-top:4px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes drift{0%,100%{transform:translate(0,0);opacity:.5}50%{transform:translate(4px,-10px);opacity:1}}@keyframes spark-burst{0%{transform:translateY(15px) scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(-55px) scale(.5);opacity:0}}@keyframes quote-pop{0%{transform:translateX(-50%) rotate(-3deg) scale(.9)}65%{transform:translateX(-50%) rotate(-3deg) scale(1.04)}100%{transform:translateX(-50%) rotate(-3deg) scale(1)}}
+    @media(min-width:1550px){.wrap{width:min(1280px,calc(100% - 120px))}.intro{padding-top:45px;padding-bottom:35px}.campfire{min-height:505px}.selection{padding-top:9px}}
+    @media(max-width:1050px){.wrap{width:calc(100% - 56px)}.support-layout{gap:24px;grid-template-columns:1fr 1fr}.tier-card{padding:12px 11px}.tier-perks{font-size:9px}.header-note{margin-left:25px;font-size:8px}.intro-copy{max-width:260px}h1{font-size:54px}.scene-top{left:18px;right:18px}.wall-entry{padding:11px;gap:9px}.entry-name{font-size:10px}}
+    @media(max-width:760px){.wrap{width:calc(100% - 40px)}.header-inner{height:72px}.brand{font-size:24px}.brand svg{width:25px;height:30px}.header-note{display:none}.back{font-size:11px;gap:6px}.back svg{width:14px}.intro{display:block;padding:29px 0 24px}.eyebrow{font-size:8px;letter-spacing:1.8px;margin-bottom:10px}h1{font-size:44px;letter-spacing:-2px;line-height:1.1}.intro-copy{max-width:320px;font-size:12px;line-height:1.65;margin-top:13px;margin-bottom:0}.intro-copy br{display:none}.support-layout{grid-template-columns:1fr;gap:27px}.campfire{height:348px;min-height:0;border-radius:13px}.scene-art{height:100%;width:100%}.scene-top{top:19px;left:19px;right:19px;font-size:8px;letter-spacing:1.3px}.scene-number{font-size:7px}.speech{top:53px;font-size:14px;padding:8px 13px}.scene-bottom{padding:12px 19px;gap:12px}.cozy-label{font-size:7px}.cozy-value{font-size:14px}.heat-meter i{width:4px;height:12px}.heat-meter i:nth-child(2){height:15px}.heat-meter i:nth-child(3){height:18px}.heat-meter i:nth-child(4){height:21px}.heat-meter i:nth-child(5){height:24px}.mascot-label{display:none}.selection-heading{margin-bottom:18px}.selection-heading h2{font-size:25px}.selection-heading p{font-size:10px}.one-time{font-size:7px}.tiers{gap:12px}.tier-card{height:138px;padding:13px}.tier-name{font-size:13px}.tier-icon{width:24px;height:24px}.tier-price{font-size:27px;margin-top:8px;margin-bottom:9px}.tier-perks{font-size:10px}.custom-row{margin-top:17px;padding-top:16px;gap:9px}.custom-label{font-size:11px}.custom-hint{font-size:9px}.amount-wrap{width:133px;min-height:46px}.amount-wrap input,.wall-form input{font-size:16px}.fuel-button{margin-top:17px;min-height:54px}.payment-note{margin-top:13px;font-size:8px}.wall{margin-top:29px;padding-top:24px}.wall-header{gap:8px;align-items:flex-start}.wall-title-row{gap:7px}.wall h2{font-size:24px}.wall-description span{display:block}.wall-description{max-width:240px;font-size:10px;line-height:1.7}.demo-label{font-size:6px}.preview-button{font-size:9px;padding:0 10px;min-height:44px;margin-top:1px;gap:5px}.preview-button svg{width:11px}.wall-entries{grid-template-columns:1fr 1fr;gap:10px}.wall-entry{padding:12px 10px;gap:8px;min-height:75px}.wall-entry .badge{width:29px;height:32px;padding:6px}.entry-name{font-size:10px}.entry-tier{font-size:8px;margin-top:3px}.wall-empty{font-size:10px}.wall-empty svg{width:18px}.wall-form{padding:14px}.wall-form-top{display:block}.local-note{margin-top:5px}.wall-form-fields{flex-wrap:wrap}.wall-form input{flex-basis:100%}.wall-form button{flex:1}.footer{margin-top:24px;flex-wrap:wrap;justify-content:center;text-align:center;font-size:8px;gap:7px;padding:17px 0 21px}.footer-motto{justify-content:center;width:100%}.toast{bottom:17px;padding:15px 17px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  .venmo-link{color:inherit;font-weight:700;text-decoration:underline;margin-left:4px}</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="icon-flame" viewBox="0 0 24 30"><path fill="currentColor" d="M13 1c2 7 10 10 10 18a11 11 0 0 1-22 0c0-5 3-8 6-11-1 5 1 5 2 6C12 11 10 7 13 1Z"/><path fill="#f3cb7c" d="M12 15c1 4 6 6 5 9-1 5-9 5-10 0-1-4 3-5 5-9Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-twig" viewBox="0 0 32 32"><path d="m8 26 17-20M17 16l-3-8m6 4 7 1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m8 25 9-11" stroke="#d5ae74" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-log" viewBox="0 0 32 32"><path fill="currentColor" d="m5 13 18-6c4-1 8 10 3 12L9 26c-6 2-10-11-4-13Z"/><ellipse cx="7" cy="19.5" rx="5" ry="7" transform="rotate(-20 7 19.5)" fill="#d6b885" stroke="#805b3c" stroke-width="1.4"/><ellipse cx="7" cy="19.5" rx="2.2" ry="3.6" transform="rotate(-20 7 19.5)" fill="none" stroke="#a48050" stroke-width="1.3"/><path d="m13 13 10-3m-9 7 10-3m-9 7 9-3" stroke="#c39b66" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-bonfire" viewBox="0 0 32 32"><path d="m4 25 23-7M5 18l22 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path fill="#bc733d" d="M17 2c1 5 7 7 7 12a8 8 0 0 1-16 0c0-3 2-5 5-8-1 3 1 4 2 4 1-3 0-5 2-8Z"/><path fill="#e5ba70" d="M16 11c1 3 4 4 4 6a4 4 0 0 1-8 0c0-2 3-3 4-6Z"/></symbol>
+    <symbol id="icon-inferno" viewBox="0 0 32 32"><path d="M5 8V5m22 3V4M3 15l2-1m23 2 2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path fill="#aa5334" d="M18 1c-3 8 10 11 9 20a12 12 0 0 1-24-1c0-7 6-10 8-15-1 6 1 7 3 8 3-4 0-7 4-12Z"/><path fill="#d69a50" d="M16 13c2 4 7 6 6 10a6 6 0 0 1-12-1c0-4 4-5 6-9Z"/><path fill="#f0ce83" d="M16 21c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5Z"/></symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24"><path d="M5 3h14v11l-7 7-7-7Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 6 1.3 3.3L17 10l-2.8 2.4.8 3.6-3-1.9-3 1.9.8-3.6L7 10l3.7-.7Z" fill="currentColor"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </defs></svg>
+  <header class="site-header"><div class="wrap header-inner">
+    <div class="brand" aria-label="NowDatz"><svg aria-hidden="true" style="color:#b65131"><use href="#icon-flame"/></svg><span>Now<span>Datz</span></span></div>
+    <span class="header-note">A LITTLE PLACE TO FEEL AT HOME.</span>
+    <a class="back" href="../../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to hub</a>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">GOOD COMPANY. A LITTLE KINDLING.</p><h1 id="page-title">Fuel Dat <em>Flame.</em></h1></div>
+      <p class="intro-copy">Every good side quest starts by a campfire.<br> Toss in a log. Keep dis little corner cozy.<br> <strong>Datz will handle the warm fuzzies.</strong></p>
+    </section>
+    <div class="support-layout">
+      <section class="campfire" id="campfire" aria-label="Datz's cozy woodland campfire">
+        <div class="scene-top"><span><i class="live-dot"></i>THE COZY CORNER</span><span class="scene-number">EST. ONE LOG AGO</span></div>
+        <div class="speech" id="datz-quote" role="status">You had me at extra crispy.</div>
+        <svg class="scene-art" viewBox="0 0 620 487" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="night"><stop stop-color="#3d4939"/><stop offset="1" stop-color="#232c29"/></radialGradient>
+            <radialGradient id="glow"><stop stop-color="#e9993b" stop-opacity=".5"/><stop offset=".48" stop-color="#ce8039" stop-opacity=".12"/><stop offset="1" stop-color="#ce8039" stop-opacity="0"/></radialGradient>
+            <linearGradient id="datz-fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd886"/><stop offset=".48" stop-color="#f4aa4f"/><stop offset="1" stop-color="#e77536"/></linearGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#414638"/><stop offset="1" stop-color="#30392e"/></linearGradient>
+            <pattern id="stars" width="170" height="143" patternUnits="userSpaceOnUse"><circle cx="20" cy="28" r="1" fill="#d4c594" opacity=".25"/><circle cx="126" cy="78" r="1.2" fill="#d4c594" opacity=".4"/><circle cx="65" cy="120" r=".7" fill="#d4c594" opacity=".25"/></pattern>
+          </defs>
+          <path fill="url(#night)" d="M0 0h620v487H0z"/><path fill="url(#stars)" d="M0 0h620v350H0z"/>
+          <path d="M476 80a16 16 0 0 1 23-20 14 14 0 1 0-23 20Z" fill="#aeb591" opacity=".55"/>
+          <path d="m116 150 26-44 24 44h-8l23 36h-11l18 28H93l18-28H99l23-36Zm360-4 22-39 22 39h-8l22 35h-12l22 32h-95l21-32h-10l23-35Z" fill="#344033"/>
+          <path d="M0 304c84-27 112-3 167-14s96-32 161-13 112 0 169 3 93 9 123-3v210H0Z" fill="#344031"/>
+          <path d="M0 334c98-32 174 1 268-12s137-10 208 4 111-3 144-6v167H0Z" fill="url(#ground)"/>
+          <path d="M41 0h20l7 141 21-44 5 7-24 59 8 185-43 10 11-188-22-51 6-7 18 27Z" fill="#202b26"/><path d="m61 0-3 161 6 116M48 131l-5 195" stroke="#354034" stroke-width="2" fill="none"/>
+          <path d="M0 72 73 0h52L79 44h34L71 82h29l-38 34H0ZM0 183l46-69 38 46H66l28 31H70l28 32H0Z" fill="#202c26"/>
+          <path d="M562 0h24l-6 136 20-28 4 8-26 46-1 189-33-9 10-166-22-53 5-9 19 39Z" fill="#202b26"/><path d="m570 0-7 194 2 117" stroke="#354034" stroke-width="2" fill="none"/>
+          <path d="m620 7-39-7h-45l-23 28h32l-38 37h32l-30 30h111Zm0 154-44-57-40 48h17l-30 34h23l-28 32h102Z" fill="#202c26"/>
+          <path d="m94 342 27-4m-24 9 13-2m384-8 31 5m-28 1 17 2M155 379l17-2m291-8 24 2M97 403l31-4m389-12 25 3" fill="none" stroke="#74745a" opacity=".35" stroke-width="2" stroke-linecap="round"/>
+          <path d="m118 334 3-10 4 10m-5-3-5-4m381 29 4-10 4 10m-3-5 6-3" stroke="#7b805c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M145 352v10m-8-12h16c-1-11-15-11-16 0Z" fill="#9d6a48" stroke="#9d6a48" stroke-width="3" stroke-linejoin="round"/><path d="M158 358v7m-5-9h11c0-8-11-8-11 0Z" fill="#b99160" stroke="#b99160" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse class="fire-aura" cx="312" cy="300" rx="200" ry="165" fill="url(#glow)"/>
+          <ellipse cx="312" cy="374" rx="104" ry="22" fill="#212921" opacity=".65"/>
+          <g fill="#747462" stroke="#414b3b" stroke-width="2"><path d="m222 366 8-13 25-3 13 11-5 15-29 2Z"/><path d="m256 382 6-17 31-3 13 14-8 14-29 2Z"/><path d="m303 386-1-16 33-4 18 13-6 14-31 1Z"/><path d="m349 382 4-18 28-6 15 12-5 14-27 6Z"/><path d="m374 356 4-12 20 3 10 13-12 13-14-4Z"/><path d="m218 354 4-12 23-3 12 11-10 12Z"/></g>
+          <g fill="none" stroke="#aaa183" stroke-width="2" opacity=".45"><path d="m229 353 18-4m21 22 20-2m23 6 19-2m34 0 17-4m-1-22 13 4"/></g>
+          <g transform="rotate(-14 308 352)"><rect x="257" y="338" width="112" height="26" rx="8" fill="#80502e" stroke="#392e21" stroke-width="2"/><ellipse cx="262" cy="351" rx="9" ry="13" fill="#c19a62" stroke="#563c25" stroke-width="2"/><ellipse cx="262" cy="351" rx="4" ry="7" fill="none" stroke="#8e6a3e" stroke-width="1.5"/><path d="m279 344 66 2m-69 6 50 2m-39 5h66" stroke="#b07b43" stroke-width="2" stroke-linecap="round"/></g>
+          <g transform="rotate(15 312 357)"><rect x="261" y="343" width="109" height="23" rx="8" fill="#986039" stroke="#392e21" stroke-width="2"/><ellipse cx="363" cy="354" rx="8" ry="12" fill="#cda773" stroke="#654629" stroke-width="2"/><ellipse cx="363" cy="354" rx="3.5" ry="6" fill="none" stroke="#967246" stroke-width="1.5"/><path d="m272 349 70 1m-66 7 66 2" stroke="#bd864d" stroke-width="2" stroke-linecap="round"/></g>
+          <g class="datz-character">
+            <path d="M307 185c-5 24 18 28 17 50 13-8 15-20 14-30 25 25 41 54 37 82-4 35-27 58-63 58s-63-20-63-54c0-26 19-42 28-60-1 22 4 27 12 32 22-20 1-42 18-78Z" fill="url(#datz-fire)" stroke="#f3bb64" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M311 277c1 22 26 25 26 44 0 15-13 22-26 22-21 0-34-12-32-26 1-12 9-18 12-25-1 12 4 15 8 16 11-8 3-19 12-31Z" fill="#ffdc84"/>
+            <g fill="#282c25" shape-rendering="crispEdges"><path d="M271 271h34v5h12v-5h34v8h-4v20h-26v-16h-16v16h-26v-20h-8Z"/><path d="M277 269h23v3h-23Zm46 0h23v3h-23Z"/></g>
+            <path d="M282 278h5v5h-5Zm7 5h5v5h-5Zm38-5h5v5h-5Zm7 5h5v5h-5Z" fill="#ebe4b4" opacity=".9" shape-rendering="crispEdges"/>
+            <path d="M302 313q10 11 21-1" fill="none" stroke="#6f3e25" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="282" cy="309" rx="7" ry="3" fill="#dd753c" opacity=".7"/><ellipse cx="342" cy="309" rx="7" ry="3" fill="#dd753c" opacity=".7"/>
+            <path d="m257 307-12-5m124 5 12-8" stroke="#f2ac57" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g fill="#eab66b"><path class="spark" d="m259 214 3-8 3 8-3 4Z"/><path class="spark" d="m376 242 3-9 3 9-3 4Z"/><path class="spark" d="m350 175 2-6 2 6-2 3Z"/><path class="spark" d="m226 289 2-6 2 6-2 3Z"/><circle class="spark" cx="393" cy="306" r="1.7"/><circle class="spark" cx="287" cy="164" r="1.2"/>
+            <path class="extra-spark" d="m226 251 3-8 3 8-3 5Z"/><path class="extra-spark" d="m388 210 3-9 3 9-3 5Z"/><path class="extra-spark" d="m342 162 3-8 3 8-3 5Z"/><circle class="extra-spark" cx="284" cy="190" r="2"/><circle class="extra-spark" cx="358" cy="227" r="2.5"/><circle class="extra-spark" cx="244" cy="308" r="2"/>
+          </g>
+          <path d="m175 395 6-6 8 6m245-2 7-6 8 6" fill="none" stroke="#5a624b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="mascot-label">DATZ · KEEPER OF THE COZY</p>
+        <div class="scene-bottom"><div><p class="cozy-label">CURRENT COZY LEVEL</p><p class="cozy-value" id="cozy-value">A healthy crackle</p></div><div class="heat-meter" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></div></div>
+      </section>
+      <section class="selection" aria-labelledby="selection-title">
+        <div class="selection-heading"><div><h2 id="selection-title">Pick your kindling.</h2><p>Datz worth paying for.</p></div><span class="one-time">ONE-TIME SUPPORT</span></div>
+        <fieldset class="tiers"><legend class="sr-only">Choose a suggested support amount in US dollars</legend>
+          <label class="tier"><input type="radio" name="tier" value="twig"><span class="tier-card"><span class="tier-top"><svg class="tier-icon" aria-hidden="true"><use href="#icon-twig"/></svg><span class="tier-name">Twig</span><span class="radio-mark"></span></span><span class="tier-price">$3<small>USD</small></span><span class="tier-perks"><span>Twig badge · gentle sparks</span><span>Your alias on the Kindling Wall</span></span></span></label>
+          <label class="tier"><input type="radio" name="tier" value="log" checked><span class="tier-card"><span class="popular">CAMPFIRE FAVORITE</span><span class="tier-top"><svg class="tier-icon" aria-hidden="true"><use href="#icon-log"/></svg><span class="tier-name">Log</span><span class="radio-mark"></span></span><span class="tier-price">$8<small>USD</small></span><span class="tier-perks"><span>Log badge · golden embers</span><span>Your alias on the Kindling Wall</span></span></span></label>
+          <label class="tier"><input type="radio" name="tier" value="bonfire"><span class="tier-card"><span class="tier-top"><svg class="tier-icon" aria-hidden="true"><use href="#icon-bonfire"/></svg><span class="tier-name">Bonfire</span><span class="radio-mark"></span></span><span class="tier-price">$15<small>USD</small></span><span class="tier-perks"><span>Bonfire badge · campfire glow</span><span>Your alias on the Kindling Wall</span></span></span></label>
+          <label class="tier"><input type="radio" name="tier" value="inferno"><span class="tier-card"><span class="tier-top"><svg class="tier-icon" aria-hidden="true"><use href="#icon-inferno"/></svg><span class="tier-name">Inferno</span><span class="radio-mark"></span></span><span class="tier-price">$30<small>USD</small></span><span class="tier-perks"><span>Inferno badge · meteor sparks</span><span>Your alias on the Kindling Wall</span></span></span></label>
+        </fieldset>
+        <div class="custom-row"><div><label class="custom-label" for="custom-amount">A log of your own?</label><p class="custom-hint" id="amount-hint">Choose your amount in USD.</p></div><div class="amount-wrap"><span aria-hidden="true">$</span><input type="number" id="custom-amount" placeholder="Other amount" min="1" max="9999" step="0.01" inputmode="decimal" aria-describedby="amount-hint amount-error"></div></div>
+        <p class="amount-error" id="amount-error" role="status"></p>
+        <button class="fuel-button" id="fuel-button" type="button"><svg aria-hidden="true"><use href="#icon-flame"/></svg><span id="fuel-button-text">Fuel Dat Flame · $8</span><svg class="button-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        <p class="payment-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10v6H3Zm2 0V5a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>via Venmo · 100% of anything donated right now goes to the build. <a class="venmo-link" href="https://venmo.com/u/MooseTraxx" target="_blank" rel="noopener">Fuel Dat Flame</a></p>
+      </section>
+    </div>
+    <section class="wall" aria-labelledby="wall-title">
+      <div class="wall-header"><div><div class="wall-title-row"><h2 id="wall-title">The Kindling Wall</h2><span class="demo-label">DEMO</span></div><p class="wall-description">A few imaginary legends. A little space for you. <span>Local-only preview, saved on dis device.</span></p></div><button type="button" class="preview-button" id="preview-button" aria-expanded="false" aria-controls="wall-form"><svg aria-hidden="true"><use href="#icon-plus"/></svg>Preview Dat</button></div>
+      <div class="wall-entries" id="wall-entries"></div>
+      <form class="wall-form" id="wall-form" hidden><div class="wall-form-top"><label for="wall-alias">What’s your campfire alias?</label><p class="local-note">Just a demo. No payment or personal info needed.</p></div><div class="wall-form-fields"><input id="wall-alias" name="alias" type="text" placeholder="e.g. Cozy Cave Dweller" maxlength="26" autocomplete="off" required><button type="submit">Add Dat</button><button type="button" id="reset-wall">Reset Dat</button><button type="button" id="close-wall">Close Dat</button></div><p class="wall-form-status" id="wall-form-status" role="status"></p></form>
+    </section>
+    <footer class="footer"><span class="footer-motto"><svg aria-hidden="true"><use href="#icon-flame"/></svg>Made of little moments. Kept warm by you.</span><span>Coded by the NowDatz crew</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><svg aria-hidden="true"><use href="#icon-flame"/></svg><div><strong id="toast-title"></strong><p id="toast-message"></p></div></div>
+  <script>
+    const DONATE_LINK = "https://venmo.com/u/MooseTraxx"; // TEMP donate link (Venmo). Swap for Ko-fi later.
+
+    const tiers = {
+      twig: { amount: 3, label: 'Twig', scale: .83, glow: .4, heat: 2, cozy: 'A happy little flicker', quote: 'Smol twig. Enormous gratitude.' },
+      log: { amount: 8, label: 'Log', scale: 1, glow: .65, heat: 3, cozy: 'A healthy crackle', quote: 'You had me at extra crispy.' },
+      bonfire: { amount: 15, label: 'Bonfire', scale: 1.14, glow: .85, heat: 4, cozy: 'Maximum blanket energy', quote: 'My cozy level has a cozy level.' },
+      inferno: { amount: 30, label: 'Inferno', scale: 1.28, glow: 1, heat: 5, cozy: 'Legendary toasty status', quote: 'BRB. Becoming a local sun.' }
+    };
+    const $ = id => document.getElementById(id);
+    const campfire = $('campfire');
+    const customAmount = $('custom-amount');
+    const radios = [...document.querySelectorAll('input[name="tier"]')];
+    let currentTier = 'log';
+    let selectedAmount = 8;
+    let sparkTimer;
+    let toastTimer;
+
+    function toast(title, message) {
+      clearTimeout(toastTimer);
+      $('toast-title').textContent = title;
+      $('toast-message').textContent = message;
+      $('toast').classList.add('show');
+      toastTimer = setTimeout(() => $('toast').classList.remove('show'), 6500);
+    }
+
+    function updateFire(tier) {
+      campfire.style.setProperty('--flame-scale', tier.scale);
+      campfire.style.setProperty('--flame-glow', tier.glow);
+      $('cozy-value').textContent = tier.cozy;
+      $('datz-quote').textContent = tier.quote;
+      document.querySelectorAll('.heat-meter i').forEach((bar, i) => bar.classList.toggle('lit', i < tier.heat));
+      clearTimeout(sparkTimer);
+      campfire.classList.remove('fueled');
+      void campfire.offsetWidth;
+      campfire.classList.add('fueled');
+      sparkTimer = setTimeout(() => campfire.classList.remove('fueled'), 1100);
+    }
+
+    function setButton(amount) {
+      $('fuel-button-text').textContent = 'Fuel Dat Flame · ' + new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(amount).replace(/\.00$/, '');
+    }
+
+    function amountValid() {
+      const raw = customAmount.value;
+      const value = Number(raw);
+      const valid = !customAmount.validity.badInput && (raw === '' || (Number.isFinite(value) && value >= 1 && value <= 9999 && Math.abs(value * 100 - Math.round(value * 100)) < .000001));
+      customAmount.setAttribute('aria-invalid', String(!valid));
+      $('amount-error').textContent = valid ? '' : 'A little log between $1 and $9,999, with up to 2 decimal places.';
+      return valid;
+    }
+
+    radios.forEach(radio => radio.addEventListener('change', () => {
+      currentTier = radio.value;
+      selectedAmount = tiers[currentTier].amount;
+      customAmount.value = '';
+      amountValid();
+      setButton(selectedAmount);
+      updateFire(tiers[currentTier]);
+    }));
+
+    customAmount.addEventListener('input', () => {
+      if (!amountValid()) return;
+      if (customAmount.value === '') {
+        const restoreTier = currentTier || 'log';
+        radios.find(radio => radio.value === restoreTier).checked = true;
+        selectedAmount = tiers[restoreTier].amount;
+        setButton(selectedAmount);
+        updateFire(tiers[restoreTier]);
+        return;
+      }
+      selectedAmount = Number(customAmount.value);
+      radios.forEach(radio => radio.checked = false);
+      const equivalent = selectedAmount >= 30 ? tiers.inferno : selectedAmount >= 15 ? tiers.bonfire : selectedAmount >= 8 ? tiers.log : tiers.twig;
+      setButton(selectedAmount);
+      updateFire({ ...equivalent, quote: 'Custom kindling? Fancy. I like you.' });
+    });
+
+    $('fuel-button').addEventListener('click', () => {
+      if (!amountValid()) { customAmount.focus(); return; }
+      const chosenFire = selectedAmount >= 30 ? tiers.inferno : selectedAmount >= 15 ? tiers.bonfire : selectedAmount >= 8 ? tiers.log : tiers.twig;
+      updateFire({ ...chosenFire, quote: 'You legend. Dat fire is roaring.' });
+      window.open(DONATE_LINK, '_blank', 'noopener');
+      toast('Thanks for the kindling!', 'Venmo opened in a new tab. 100% of anything donated right now goes to the build.');
+    });
+
+    const STORAGE_KEY = 'nowdatz.kindling-wall.demo.v1';
+    const defaultEntries = [
+      { alias: 'Mossy Wanderer', tier: 'Bonfire', demo: true },
+      { alias: 'Midnight Crafter', tier: 'Log', demo: true },
+      { alias: 'Campfire Cryptid', tier: 'Twig', demo: true }
+    ];
+    let storageAvailable = true;
+    let entries = defaultEntries.map(entry => ({ ...entry }));
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (Array.isArray(saved)) {
+        entries = saved.filter(entry => entry && typeof entry.alias === 'string' && entry.alias.trim() && typeof entry.tier === 'string')
+          .slice(0, 8).map(entry => ({ alias: entry.alias.slice(0, 26), tier: ['Twig', 'Log', 'Bonfire', 'Inferno', 'Custom'].includes(entry.tier) ? entry.tier : 'Custom', demo: true }));
+      }
+    } catch { storageAvailable = false; }
+
+    function saveWall() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+      catch { storageAvailable = false; }
+    }
+
+    function renderWall() {
+      const container = $('wall-entries');
+      container.replaceChildren();
+      entries.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'wall-entry';
+        card.innerHTML = '<svg class="badge" aria-hidden="true"><use href="#icon-badge"/></svg><div class="entry-copy"><p class="entry-name"></p><p class="entry-tier"></p></div>';
+        card.querySelector('.entry-name').textContent = entry.alias;
+        card.querySelector('.entry-tier').textContent = entry.tier + ' · Demo';
+        container.append(card);
+      });
+      if (entries.length < 8) {
+        const empty = document.createElement('div');
+        empty.className = 'wall-entry wall-empty';
+        empty.innerHTML = '<svg aria-hidden="true"><use href="#icon-badge"/></svg><span>Your cozy alias here</span>';
+        container.append(empty);
+      }
+    }
+
+    function showWallForm(open) {
+      $('wall-form').hidden = !open;
+      $('preview-button').setAttribute('aria-expanded', String(open));
+      if (open) $('wall-alias').focus();
+      else $('preview-button').focus();
+    }
+
+    $('preview-button').addEventListener('click', () => showWallForm($('wall-form').hidden));
+    $('close-wall').addEventListener('click', () => showWallForm(false));
+    $('reset-wall').addEventListener('click', () => {
+      entries = defaultEntries.map(entry => ({ ...entry }));
+      saveWall();
+      renderWall();
+      $('wall-form-status').textContent = 'Fresh kindling. Your demo wall has been reset.';
+    });
+    $('wall-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const alias = $('wall-alias').value.trim().replace(/\s+/g, ' ');
+      if (!alias) { $('wall-form-status').textContent = 'Give your campfire alias a little character first.'; $('wall-alias').focus(); return; }
+      if (entries.length >= 8) { $('wall-form-status').textContent = 'Dis demo campfire seats 8. Reset Dat to try a fresh wall.'; return; }
+      const chosenTier = radios.find(radio => radio.checked);
+      entries.push({ alias: alias.slice(0, 26), tier: chosenTier ? tiers[chosenTier.value].label : 'Custom', demo: true });
+      saveWall();
+      renderWall();
+      $('wall-alias').value = '';
+      $('wall-form-status').textContent = storageAvailable ? 'You look right at home. Demo badge saved on dis device.' : 'You look right at home. Storage is unavailable, so dis preview lasts for this visit.';
+    });
+    renderWall();
+  </script>
+</body>
+</html>

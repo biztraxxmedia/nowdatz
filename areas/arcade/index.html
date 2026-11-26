@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19150f">
+<meta name="description" content="Pull up a cabinet in the NowDatz arcade. A cozy place for your own retro games.">
+<title>The Arcade · NowDatz</title>
+<style>
+  :root{color-scheme:dark;--bg:#191711;--panel:#242019;--line:#42382a;--cream:#f3e7ce;--muted:#b4a58c;--ember:#ef9b45;--gold:#f3bd6a;--olive:#bdc390}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 24% 22%,#35271b55,transparent 58%),var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5}button,input{font:inherit}button,a,label{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}button{color:inherit}svg{display:block;max-width:100%}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .page{max-width:1200px;margin:auto;padding:0 32px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #76603d35}.brand{display:flex;align-items:center;gap:9px;letter-spacing:-1.1px;font-weight:900;font-size:23px}.brand svg{width:27px;height:35px}.brand small{font:10px 'Courier New',monospace;letter-spacing:1.4px;color:var(--muted);margin:5px 0 0 14px;padding-left:21px;border-left:1px solid var(--line)}.back{display:flex;align-items:center;gap:10px;min-height:44px;color:#c9bba4;text-decoration:none;font-size:12px}.back:hover{color:var(--gold)}.back svg{width:17px;height:17px}
+  .intro{display:flex;justify-content:space-between;align-items:center;padding:28px 0 24px;gap:22px}.eyebrow{font:700 10px 'Courier New',monospace;letter-spacing:2.1px;color:var(--gold);text-transform:uppercase}.eyebrow span{display:inline-block;width:6px;height:6px;background:var(--gold);margin-right:9px;box-shadow:0 0 9px #efa04e66}.intro h1{font-size:48px;letter-spacing:-2.3px;line-height:1.09;margin:11px 0 0;font-weight:800}.intro h1 em{font-family:Georgia,serif;font-weight:400;color:var(--gold)}.intro-aside{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:12px;line-height:1.7;padding-right:8px}.token{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #9b773f;outline:1px solid #624b2d;outline-offset:4px;color:var(--gold);font-family:Georgia,serif;font-size:23px;transform:rotate(-15deg);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px #624b2d}
+  .arcade-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}.room-column{min-width:0}.room{position:relative;border:1px solid #645034;border-radius:13px;overflow:hidden;background:#21170f;box-shadow:0 20px 45px #0003}.room-art{width:100%;height:auto;aspect-ratio:900/490}.room-label{position:absolute;left:20px;top:17px;display:flex;gap:8px;align-items:center;color:#dac8a6;font:9px 'Courier New',monospace;letter-spacing:1.5px}.room-label i{width:5px;height:5px;background:#c0c18a;box-shadow:0 0 8px #b2c471;border-radius:50%}.room-note{position:absolute;bottom:15px;right:19px;color:#d2b68c;font:8px 'Courier New',monospace;letter-spacing:1.7px}.cabinet-art{transition:filter .2s}.cabinet-art.selected{filter:drop-shadow(0 0 9px #f6b35c55)}
+  .choose-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 1px 10px}.step-label{font:700 9px 'Courier New',monospace;letter-spacing:1.6px;color:var(--muted)}.step-label b{font-weight:400;color:var(--gold);margin-right:8px}.choose-heading>span{font:9px 'Courier New',monospace;color:#9a8b73}.systems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.system{position:relative;min-height:91px;padding:11px 4px 8px;border:1px solid #443a2c;border-radius:8px;background:linear-gradient(#2b261d,#242019);display:flex;align-items:center;flex-direction:column;gap:6px;transition:background .15s,border-color .15s,transform .15s}.system:hover{border-color:#a1804b;transform:translateY(-2px)}.system[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(#493721,#32271b);box-shadow:inset 0 0 0 1px #edaf4a1a}.system svg{width:43px;height:29px;color:#bcad92}.system[aria-pressed=true] svg{color:var(--gold)}.system-name{font-size:11px;letter-spacing:.1px}.system small{font:8px 'Courier New',monospace;color:#9b8f7a;letter-spacing:.3px}.system[aria-pressed=true]::after{content:'';position:absolute;top:7px;right:7px;width:4px;height:4px;background:var(--gold);border-radius:50%}
+  .host{display:flex;align-items:center;gap:14px;margin-top:20px;min-height:81px;padding:5px 12px 0 3px}.datz{width:77px;height:86px;flex-shrink:0;filter:drop-shadow(0 4px 9px #ee7e2020)}.host-copy{flex:1;min-width:0}.host-name{font:700 9px 'Courier New',monospace;color:var(--gold);letter-spacing:1.4px}.host-name span{color:#8e826d;font-weight:400;letter-spacing:.6px;margin-left:9px}.host p{font-family:Georgia,serif;color:#dfd1b8;font-size:14px;line-height:1.55;margin:5px 0 0}.joke{width:44px;height:44px;flex-shrink:0;background:#2c261d;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#c5ad84}.joke:hover{background:#44321f}.joke svg{width:14px;height:14px}
+  .setup{background:linear-gradient(150deg,#2d281f,#252119 70%);border:1px solid #53432e;border-radius:12px;padding:25px 24px 20px;box-shadow:0 13px 35px #0002}.setup h2{font-size:25px;line-height:1.22;letter-spacing:-.7px;margin:16px 0 9px}.setup .intro-copy{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 21px}.selected-console{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}.selected-console svg{width:34px;height:27px;color:var(--gold)}.console-copy{display:flex;flex-direction:column}.console-copy strong{font-size:12px;font-weight:600}.console-copy span{font-size:10px;color:var(--muted);margin-top:1px}.ready-tag{margin-left:auto;color:#c2c893;font:8px 'Courier New',monospace;letter-spacing:.7px}.drop-zone{display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:151px;padding:15px 11px;border:1px dashed #7b6542;border-radius:7px;background:#18160f50;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.drop-zone:hover,.drop-zone.dragover,.file-control:focus-within .drop-zone{border-color:var(--gold);background:#4a341d55}.drop-zone>svg{width:29px;height:29px;color:var(--gold);margin-bottom:8px}.file-title{font-size:12px;font-weight:600;max-width:100%;overflow-wrap:anywhere}.file-subtitle{font-size:10px;color:#a99a81;margin-top:4px}.load-label{color:var(--gold);font-size:11px;margin-top:12px;border-bottom:1px solid #9b743c;padding-bottom:1px}.formats{font:9px 'Courier New',monospace;color:#a99a81;margin:10px 0 15px;min-height:14px;line-height:1.6;overflow-wrap:anywhere}.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:47px;background:linear-gradient(#f0b567,#d99949);border:1px solid #f6c57d;color:#241b10;border-radius:6px;font-size:13px;font-weight:800;box-shadow:0 3px 0 #72502b}.play:disabled{background:#4a3b27;color:#b6a080;border-color:#6b5231;box-shadow:0 3px 0 #1d1913}.play:not(:disabled):hover{background:#ffd08b}.play svg{width:15px;height:15px}.local-note{text-align:center;color:#b3a084;font-size:9px;margin:13px 0 17px;display:flex;align-items:center;justify-content:center;gap:5px}.local-note svg{width:11px;height:11px}.notice{border-top:1px solid var(--line);padding-top:15px;font-size:10px;line-height:1.7;color:#b8a98f}.notice strong{font-weight:500;color:#ddcfb6}.status{color:var(--gold);font-size:11px;margin:10px 0 0;overflow-wrap:anywhere}.status:empty{display:none}.help{margin-top:13px;color:var(--muted);font-size:10px}.help summary{cursor:pointer;min-height:44px;padding:12px 0;list-style-position:inside}.help p{line-height:1.7;margin:6px 0 10px}.help input{max-width:100%;font-size:10px;color:var(--muted);margin-top:5px}.help label{display:block;font-size:10px;margin-bottom:5px}
+  .house-rules{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #76603d35;margin-top:26px;padding:21px 0 20px;gap:20px}.house-rules p{margin:0;color:#c4b396;font-size:11px;display:flex;align-items:center;gap:9px}.house-rules p>svg{width:18px;height:18px;color:var(--gold)}.rule-list{display:flex;gap:22px;color:#8f826c;font:9px 'Courier New',monospace}.rule-list span::before{content:'+';color:#b99154;margin-right:7px}.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 27px;color:#8f826e;font-size:9px;border-top:1px solid #76603d20}.footer p{margin:0}.footer span{font:8px 'Courier New',monospace;letter-spacing:1.2px;color:#a48a63}
+  .player-dialog{width:min(1100px,calc(100% - 24px));max-width:1100px;max-height:calc(100dvh - 24px);padding:0;border:1px solid #8b6839;border-radius:12px;background:var(--bg);color:var(--cream);overflow:auto;box-shadow:0 25px 100px #0009}.player-dialog::backdrop{background:#100d0ae8;backdrop-filter:blur(6px)}.player-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;border-bottom:1px solid var(--line)}.player-bar strong{font-size:13px;overflow-wrap:anywhere}.player-bar small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.leave{flex-shrink:0;min-height:44px;border:1px solid #7b603a;background:#372b1c;border-radius:5px;padding:0 14px;font-size:12px}.leave:hover{background:#604127}.game-frame{width:100%;height:min(68dvh,650px);min-height:270px;border:0;display:block;background:#14120e}.player-foot{margin:0;padding:10px 18px;color:var(--muted);font-size:10px;line-height:1.6}
+  @media(min-width:1500px){.page{padding:0 32px}.intro{padding-top:43px;padding-bottom:35px}}
+  @media(max-width:1000px){.page{padding:0 24px}.arcade-layout{grid-template-columns:minmax(0,1fr) 290px;gap:18px}.setup{padding:21px 19px}.intro h1{font-size:43px}.intro-aside{font-size:11px;gap:12px}.room-art{aspect-ratio:900/560;object-fit:cover}.rule-list{gap:12px}.host p{font-size:12px}.host{gap:9px}.datz{width:64px}.host-name span{display:none}}
+  @media(max-width:740px){.page{padding:0 19px}.topbar{height:68px}.brand{font-size:21px}.brand svg{width:24px;height:30px}.brand small{display:none}.back{font-size:11px;gap:6px}.intro{padding:26px 0 22px;align-items:flex-end}.intro h1{font-size:36px;letter-spacing:-1.4px;line-height:1.12;margin-top:9px}.eyebrow{font-size:8px;letter-spacing:1.8px}.intro-aside p{display:none}.intro-aside{padding:0 3px 3px 0}.token{width:32px;height:32px;font-size:18px}.arcade-layout{grid-template-columns:1fr;gap:23px}.room-art{aspect-ratio:900/490}.room{border-radius:9px}.room-label{font-size:7px;top:13px;left:13px}.room-note{font-size:6px;bottom:10px;right:12px}.choose-heading{margin-top:16px;margin-bottom:9px}.step-label{font-size:8px;letter-spacing:1.15px}.choose-heading>span{font-size:8px}.systems{gap:6px}.system{min-height:83px;padding:10px 3px 8px;gap:5px;border-radius:6px}.system svg{width:36px;height:27px}.system-name{font-size:10px;white-space:nowrap}.system small{font-size:7px}.system[aria-pressed=true]::after{top:5px;right:5px}.host{margin-top:12px;min-height:76px;padding:0;gap:9px}.datz{width:62px;height:77px}.host-name{font-size:8px}.host-name span{display:inline;font-size:7px;letter-spacing:0;margin-left:5px}.host p{font-size:12px;line-height:1.5;margin-top:4px}.joke{width:44px;height:44px}.setup{padding:21px 21px 18px}.setup h2{font-size:25px;margin-top:12px}.setup h2 br{display:initial}.setup .intro-copy{margin-bottom:17px}.drop-zone{min-height:143px}.formats{font-size:10px}.notice{font-size:11px}.local-note{font-size:10px}.help{font-size:11px}.help p,.help label,.help input{font-size:11px}.house-rules{margin-top:25px;padding:18px 0;align-items:flex-start;gap:14px}.house-rules p{font-size:10px;max-width:150px;line-height:1.7}.house-rules p svg{flex-shrink:0}.rule-list{flex-direction:column;gap:5px;font-size:8px}.footer{font-size:8px;padding-bottom:23px}.footer span{font-size:7px;letter-spacing:.7px}.player-bar{padding:11px 12px}.game-frame{height:65dvh}.player-foot{padding:10px 12px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- All artwork is inline and original. No fonts, media, ROMs, BIOS, or scripts are fetched on page load. -->
+<svg class="sr-only" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <symbol id="icon-ps1" viewBox="0 0 64 40"><path d="M7 8h50l5 25H2Z" fill="currentColor" opacity=".75"/><ellipse cx="32" cy="18" rx="15" ry="9" fill="#302b22"/><ellipse cx="32" cy="18" rx="12" ry="7" fill="none" stroke="currentColor"/><path d="M9 14h5m-6 4h5m38-4h5m-6 4h5M10 30h13m18 0h13" stroke="#302b22" stroke-width="2"/><circle cx="12" cy="25" r="2" fill="#302b22"/><circle cx="52" cy="25" r="2" fill="#302b22"/></symbol>
+ <symbol id="icon-n64" viewBox="0 0 64 40"><path d="M7 13 15 6h34l8 7 6 21H1Z" fill="currentColor" opacity=".8"/><path d="M18 10h28v6H18Z" fill="#302b22"/><path d="M9 25h46v9H9Z" fill="#302b22"/><g fill="currentColor"><circle cx="16" cy="29" r="2"/><circle cx="27" cy="29" r="2"/><circle cx="38" cy="29" r="2"/><circle cx="49" cy="29" r="2"/></g><path d="M11 18h7m30 0h5" stroke="#302b22" stroke-width="2"/></symbol>
+ <symbol id="icon-nes" viewBox="0 0 64 40"><path d="M4 7h56v28H4Z" fill="currentColor" opacity=".85"/><path d="M4 7h56v17H4Z" fill="currentColor"/><path d="M14 10h33v10H14Z" fill="#302b22"/><path d="M50 7h6v28h-6Z" fill="#302b22" opacity=".6"/><path d="M11 28h6m3 0h6" stroke="#302b22" stroke-width="2"/><circle cx="8" cy="28" r="1" fill="#ab5c33"/></symbol>
+ <symbol id="icon-gb" viewBox="0 0 64 40"><path d="M20 1h25v32l-6 6H20Z" fill="currentColor"/><path d="M24 5h17v15H24Z" fill="#302b22"/><path d="M27 8h11v9H27Z" fill="#89915f"/><path d="M25 24v9m-4-4h9" stroke="#302b22" stroke-width="3"/><circle cx="39" cy="26" r="2" fill="#68412d"/><circle cx="35" cy="30" r="2" fill="#68412d"/><path d="m33 35 6-1" stroke="#302b22"/></symbol>
+ <symbol id="icon-gba" viewBox="0 0 64 40"><path d="M8 8Q32 2 56 8l7 16q-2 10-10 10H11Q3 34 1 24Z" fill="currentColor" opacity=".9"/><rect x="19" y="8" width="27" height="23" rx="2" fill="#302b22"/><rect x="23" y="12" width="19" height="15" fill="#89915f"/><path d="M10 15v12m-6-6h12" stroke="#302b22" stroke-width="3"/><circle cx="55" cy="17" r="2" fill="#302b22"/><circle cx="51" cy="23" r="2" fill="#302b22"/></symbol>
+ <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M7 9V3h10v6M12 16V8m-3 3 3-3 3 3M4 14v6h16v-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</defs></svg>
+<div class="page">
+ <header class="topbar">
+  <div class="brand"><svg viewBox="0 0 32 42" aria-hidden="true"><path d="M17 1c3 11-8 11-5 21 5-2 5-6 6-9 7 6 12 12 10 19-3 12-23 12-25 0C0 22 10 19 8 11c5 3 5 5 6 7C13 10 20 8 17 1Z" fill="#efa64e"/><path d="M17 25c4 4 8 8 4 12-5 5-13-1-9-6 0 4 5 2 5-6Z" fill="#ffe0a0"/></svg><span>NowDatz</span><small>THE GOOD CORNER OF THE INTERNET</small></div>
+  <a class="back" href="../../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m9 5-5 5 5 5m-5-5h12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Back to hub</a>
+ </header>
+ <main>
+  <section class="intro" aria-labelledby="page-title">
+   <div><div class="eyebrow"><span></span>THE NOWDATZ ARCADE</div><h1 id="page-title">A little <em>pixel therapy.</em></h1></div>
+   <div class="intro-aside"><div class="token" aria-hidden="true">1UP</div><p>No quarters. No clock.<br>Just one more level.</p></div>
+  </section>
+  <div class="arcade-layout">
+   <div class="room-column">
+    <div class="room" role="img" aria-label="A cozy arcade with glowing retro cabinets, handheld consoles on a shelf, brick walls, and a warm wood floor.">
+     <div class="room-label"><i></i>THE GAME ROOM · OPEN LATE</div>
+     <svg class="room-art" viewBox="0 0 900 490" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+       <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#2d231b"/><stop offset="1" stop-color="#3b2b1e"/></linearGradient>
+       <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#49321f"/><stop offset="1" stop-color="#795035"/></linearGradient>
+       <linearGradient id="cab" x2="1" y2=".4"><stop stop-color="#473c2d"/><stop offset=".5" stop-color="#292922"/><stop offset="1" stop-color="#1b1c17"/></linearGradient>
+       <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#403e23"/><stop offset="1" stop-color="#1d281c"/></linearGradient>
+       <linearGradient id="screen2" x2="0" y2="1"><stop stop-color="#774b28"/><stop offset="1" stop-color="#2b2118"/></linearGradient>
+       <radialGradient id="light"><stop stop-color="#ffb14e" stop-opacity=".18"/><stop offset="1" stop-color="#ed9933" stop-opacity="0"/></radialGradient>
+       <pattern id="bricks" width="100" height="54" patternUnits="userSpaceOnUse"><path d="M0 0h100M0 27h100M0 54h100M50 0v27M0 27v27m100-27v27" stroke="#120e0a" stroke-opacity=".44" stroke-width="3"/><path d="M3 3h44m7 0h42M4 30h92" stroke="#795033" stroke-opacity=".2"/></pattern>
+       <pattern id="scan" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#000" stroke-opacity=".16" stroke-width="1"/></pattern>
+       <filter id="glow" x="-50%" y="-70%" width="200%" height="250%"><feGaussianBlur stdDeviation="5"/></filter>
+       <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <path fill="url(#wall)" d="M0 0h900v350H0Z"/><path fill="url(#bricks)" d="M0 0h900v350H0Z"/>
+      <path fill="#17140f" opacity=".65" d="M0 0h900v20H0Z"/><path fill="#1f1913" d="m0 0 67 32v295L0 367ZM900 0l-57 32v295l57 40Z"/>
+      <path fill="#4b3521" d="M65 323h780v12H65Z"/><path fill="#1b1711" d="M65 332h780v10H65Z"/>
+      <path fill="url(#floor)" d="M0 366 65 341h779l56 25v124H0Z"/>
+      <g stroke="#281c12" stroke-width="2" opacity=".8"><path d="M0 376h900M0 402h900M0 438h900M0 482h900M130 341 10 490m270-149-60 149m200-149-8 149m148-149 60 149m90-149 135 149M70 376l-10 26m138 36-14 44m104-141-5 35m129 26-2 36m159-62 10 26m153 36 41 44m42-141 26 35"/></g>
+      <g stroke="#b5814a" opacity=".19"><path d="M6 385h226m72 30h220m105-27h243M25 455h147m102 9h159m84-15h160m59 19h131M84 351h120m416 8h164"/></g>
+      <ellipse cx="455" cy="224" rx="370" ry="230" fill="url(#light)"/>
+      <!-- Amber tube neon, with its reflection kept inside the room. -->
+      <path d="M287 66h326v79H287Z" fill="#211b14" stroke="#5f4227" stroke-width="2"/>
+      <g fill="none" stroke="#e6913d" opacity=".3"><path d="M297 76h306v59H297Z"/></g>
+      <text x="450" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="4" fill="#ef9440" filter="url(#glow)">JUST ONE MORE</text>
+      <text x="450" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="4" fill="#f8c681" stroke="#ffe1a2" stroke-width=".5">JUST ONE MORE</text>
+      <path d="M449 145v17h-42" fill="none" stroke="#19150f" stroke-width="3"/>
+      <!-- Tiny notice and hanging utility light. -->
+      <g transform="translate(110 112) rotate(-5)"><path d="M0 0h81v54H0Z" fill="#bd9561"/><path d="M5 5h71v44H5Z" fill="none" stroke="#674528"/><text x="40" y="21" text-anchor="middle" font-family="monospace" font-size="8" fill="#392919">NO RAGE QUITS.</text><text x="40" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#392919">SNACK BREAKS? YES.</text><path d="M34 0 42-12 49 0" fill="none" stroke="#1b1710"/></g>
+      <path d="M763 19v48" stroke="#15120e" stroke-width="4"/><path d="m749 67-13 22h56l-14-22Z" fill="#77704a" stroke="#16160f" stroke-width="2"/><path d="M741 90h47" stroke="#e4ba71" stroke-width="3"/><ellipse cx="763" cy="143" rx="90" ry="72" fill="url(#light)"/>
+      <!-- Rug and cabinet shadows. -->
+      <path d="m219 365 446-3 70 75-580 1Z" fill="#261d15" stroke="#9a6d3c" stroke-width="2"/><path d="m229 374 426-2 51 55-531 1Z" fill="none" stroke="#6d4a2d" stroke-width="2"/><path d="m250 387 390-2m-407 15 441-1m-465 16h496" stroke="#8a5e35" stroke-opacity=".3"/>
+      <ellipse cx="445" cy="373" rx="247" ry="22" fill="#100e0b" opacity=".5" filter="url(#soft)"/>
+      <!-- PS1 cabinet: original pixel moon landscape. -->
+      <g class="cabinet-art" data-art="ps1" transform="translate(202 166)">
+       <path d="m0 7 118-7 26 16v203l-29 10H4l-10-13 6-71 14-21L1 66Z" fill="#181a17" stroke="#0f110f" stroke-width="3"/>
+       <path d="m118 0 26 16v203l-29 10 2-87-16-28 7-47Z" fill="#303127"/><path d="M0 7h117v42H2Z" fill="#736c55" stroke="#a99c7b" stroke-width="2"/>
+       <path d="M7 14h103v27H7Z" fill="#282b23"/><text x="59" y="33" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="18" letter-spacing="7" fill="#d8d0af">PS1</text>
+       <path d="M5 49h110l-10 74H17Z" fill="#121711"/><path d="M15 57h90l-6 56H23Z" fill="url(#screen)" stroke="#646a45" stroke-width="2"/>
+       <circle cx="78" cy="73" r="9" fill="#d5c58a"/><path d="m21 105 19-18 12 10 17-17 31 25v8H23Z" fill="#65704d"/><path d="m23 110 19-8 20 7 20-8 17 9" fill="none" stroke="#9fa873" stroke-width="3"/><path d="M23 64h12m1 9h3m13-12h3" stroke="#bfca91" stroke-width="2"/><path d="M15 57h90l-6 56H23Z" fill="url(#scan)"/>
+       <path d="m16 126 88-1 18 23H0Z" fill="#7d7658" stroke="#1c1c15" stroke-width="2"/><ellipse cx="42" cy="137" rx="12" ry="4" fill="#292d20"/><path d="M42 137v-12" stroke="#171c15" stroke-width="4"/><circle cx="42" cy="123" r="5" fill="#b7ae87"/><ellipse cx="82" cy="139" rx="5" ry="3" fill="#b19d6c"/><ellipse cx="98" cy="137" rx="5" ry="3" fill="#b16d3e"/>
+       <path d="M1 151h119l-5 78H4Z" fill="url(#cab)"/><path d="M43 161h34v43H43Z" fill="#191b14" stroke="#615b40"/><path d="M54 168h13v3H54Z" fill="#b5a574"/><path d="M12 220h95" stroke="#827554"/>
+      </g>
+      <!-- NES cabinet: original ember-platform scene. -->
+      <g class="cabinet-art selected" data-art="nes" transform="translate(365 157)">
+       <path d="m0 7 124-7 23 17v214l-28 10H2l-8-16 6-72 15-22L0 70Z" fill="#242019" stroke="#17110c" stroke-width="3"/>
+       <path d="m124 0 23 17v214l-28 10 2-91-16-28 9-51Z" fill="#603b25"/><path d="M0 7h123v43H2Z" fill="#b16c34" stroke="#f0b46a" stroke-width="2"/>
+       <path d="M7 14h109v28H7Z" fill="#3c261a"/><text x="63" y="35" text-anchor="middle" font-family="monospace" font-size="21" font-weight="bold" letter-spacing="8" fill="#ffd58a">NES</text>
+       <path d="M5 51h114l-10 77H18Z" fill="#1b160f"/><path d="M16 60h93l-6 58H23Z" fill="url(#screen2)" stroke="#a37841" stroke-width="2"/>
+       <path d="M23 109h19v9H23Zm41-14h20v5H64Zm21 14h18v9H85Z" fill="#c99550"/><path d="M33 107v-8h5v-6h6v6h5v8Z" fill="#f4ca76"/><path d="M38 94v-7h5v7" fill="#e89443"/><path d="M80 72h5v5h-5Z" fill="#e8bd6f"/><path d="M27 71h18m-18 3h11" stroke="#a27d4c" stroke-width="2"/><path d="M16 60h93l-6 58H23Z" fill="url(#scan)"/>
+       <path d="m17 132 89-1 21 23H0Z" fill="#aa7440" stroke="#382516" stroke-width="2"/><ellipse cx="43" cy="143" rx="12" ry="4" fill="#543421"/><path d="M43 143v-12" stroke="#362316" stroke-width="4"/><circle cx="43" cy="129" r="5" fill="#e5b66d"/><ellipse cx="85" cy="145" rx="5" ry="3" fill="#e7ad59"/><ellipse cx="102" cy="143" rx="5" ry="3" fill="#d07837"/>
+       <path d="M1 157h125l-7 84H2Z" fill="#593720"/><path d="M12 162h99l-4 70H14Z" fill="none" stroke="#986439"/><path d="M45 169h35v43H45Z" fill="#2c2418" stroke="#986439"/><path d="M56 176h13v3H56Z" fill="#e2b270"/><path d="M12 231h96" stroke="#e0a359"/><path d="M6 239h112" stroke="#e1a04b" stroke-width="2"/>
+      </g>
+      <!-- N64 cabinet: original polygon mountain scene. -->
+      <g class="cabinet-art" data-art="n64" transform="translate(535 166)">
+       <path d="m0 7 118-7 25 16v203l-29 10H3l-9-13 6-71 14-21L0 66Z" fill="#22251a" stroke="#11150f" stroke-width="3"/><path d="m118 0 25 16v203l-29 10 2-87-16-28 7-47Z" fill="#4c5033"/>
+       <path d="M0 7h117v42H2Z" fill="#777b4c" stroke="#b0b17a" stroke-width="2"/><path d="M7 14h103v27H7Z" fill="#2c3421"/><text x="60" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="5" fill="#d6d7a1">N64</text>
+       <path d="M5 49h110l-10 74H17Z" fill="#151c12"/><path d="M15 57h90l-6 56H23Z" fill="url(#screen)" stroke="#6c7b45" stroke-width="2"/>
+       <path d="m22 109 25-32 18 21 16-31 20 44Z" fill="#687447"/><path d="m47 77-2 26 20-5Zm34-10-4 42 24 2Z" fill="#9a9b60"/><path d="m47 77-8 10 10-3 5 2ZM81 67l-7 13 6-3 7 3Z" fill="#d4c78d"/><path d="m51 113 17-13 6 13Z" fill="#d5ac56"/><path d="M15 57h90l-6 56H23Z" fill="url(#scan)"/>
+       <path d="m16 126 88-1 18 23H0Z" fill="#7d8250" stroke="#29301e" stroke-width="2"/><ellipse cx="42" cy="137" rx="12" ry="4" fill="#303d23"/><path d="M42 137v-12" stroke="#202c1b" stroke-width="4"/><circle cx="42" cy="123" r="5" fill="#c2c88d"/><ellipse cx="82" cy="139" rx="5" ry="3" fill="#d3b666"/><ellipse cx="98" cy="137" rx="5" ry="3" fill="#a38849"/>
+       <path d="M1 151h119l-6 78H3Z" fill="#353b26"/><path d="M43 161h34v43H43Z" fill="#212b1b" stroke="#667344"/><path d="M54 168h13v3H54Z" fill="#abb376"/><path d="M12 220h95" stroke="#85905a"/>
+      </g>
+      <!-- Handheld shelf, speaker, a very stubborn little plant. -->
+      <path d="M712 190h117v94H712Z" fill="#211b13" stroke="#755234" stroke-width="3"/><path d="M718 196h105v39H718Z" fill="#181a12"/><path d="M707 235h127v8H707Zm4 48h119v9H711Z" fill="#9d7040"/><path d="M720 292v13m101-13v13" stroke="#23180f" stroke-width="6"/>
+      <g class="cabinet-art" data-art="gb"><path d="M746 196h26v33l-5 4h-21Z" fill="#b6b48a"/><path d="M750 200h18v14h-18Z" fill="#4b5538"/><path d="M753 203h12v8h-12Z" fill="#8c985d"/><path d="M752 218v10m-5-5h10" stroke="#414a32" stroke-width="3"/><circle cx="764" cy="220" r="2" fill="#965833"/><circle cx="768" cy="217" r="2" fill="#965833"/></g>
+      <g class="cabinet-art" data-art="gba"><path d="M740 253q28-8 56 0l4 17q-29 13-64 0Z" fill="#a38654"/><path d="M754 252h28v23h-28Z" fill="#3a422d"/><path d="M758 256h20v14h-20Z" fill="#7e8c53"/><path d="M745 255v12m-6-6h12" stroke="#4b432f" stroke-width="3"/><circle cx="791" cy="257" r="2" fill="#4b432f"/><circle cx="787" cy="263" r="2" fill="#4b432f"/></g>
+      <text x="770" y="179" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="2" fill="#bca778">SMALL BUT MIGHTY</text>
+      <path d="M733 320h68v60h-68Z" fill="#353224" stroke="#171a12" stroke-width="3"/><circle cx="767" cy="350" r="23" fill="#22271b" stroke="#5e6140" stroke-width="3"/><circle cx="767" cy="350" r="12" fill="#3a4228" stroke="#181f13" stroke-width="3"/>
+      <path d="m102 335 48 1-7 41h-34Z" fill="#895a32" stroke="#322617" stroke-width="2"/><path d="M124 341v-57m1 36q-36-2-31-26 28-3 31 26m1-15q34-2 27-28-30 4-27 28m-2-12q-18-7-12-27 22 7 12 27" fill="#60673c" stroke="#777b46" stroke-width="2"/><path d="M103 343h47" stroke="#b17c49" stroke-width="4"/>
+      <path d="M0 488h900" stroke="#c39054" stroke-opacity=".3" stroke-width="2"/>
+     </svg>
+     <div class="room-note">EST. WHEN SAVING MEANT SOMETHING</div>
+    </div>
+    <div class="choose-heading"><div class="step-label"><b>01</b>PICK YOUR CONSOLE</div><span>5 ways to rewind</span></div>
+    <div class="systems" role="group" aria-label="Choose your console">
+     <button class="system" type="button" data-system="ps1" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-ps1"/></svg><span class="system-name">PS1</span><small>1994</small></button>
+     <button class="system" type="button" data-system="n64" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-n64"/></svg><span class="system-name">N64</span><small>1996</small></button>
+     <button class="system" type="button" data-system="nes" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-nes"/></svg><span class="system-name">NES</span><small>1983</small></button>
+     <button class="system" type="button" data-system="gb" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-gb"/></svg><span class="system-name">Game Boy</span><small>1989</small></button>
+     <button class="system" type="button" data-system="gba" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-gba"/></svg><span class="system-name">GBA</span><small>2001</small></button>
+    </div>
+    <aside class="host" aria-label="Datz, your arcade host">
+     <svg class="datz" viewBox="0 0 95 105" aria-hidden="true"><defs><linearGradient id="flame" x2="0" y2="1"><stop stop-color="#ffca66"/><stop offset=".65" stop-color="#f5a13e"/><stop offset="1" stop-color="#ce632c"/></linearGradient></defs><ellipse cx="48" cy="98" rx="30" ry="4" fill="#0d100c" opacity=".5"/><path d="m30 91-4 8 13 1 4-8m17-1 3 9 14-2-6-8" fill="#a6582a" stroke="#4e311e" stroke-width="2"/><path d="M48 4c7 21-11 24-4 40 8-7 10-14 10-20 22 17 36 36 29 53-9 25-57 24-66 3C7 58 22 47 26 28c7 6 10 13 9 21C28 24 52 26 48 4Z" fill="url(#flame)" stroke="#ffcf7522" stroke-width="2"/><path d="M48 62c8 11 19 15 15 26-6 12-28 7-29-3-1-8 6-12 6-18 5 4 5 8 4 11 7-3 7-8 4-16Z" fill="#ffdc83"/><path d="M19 72 8 67m71 7 9-8" stroke="#e68a32" stroke-width="8" stroke-linecap="round"/><path d="M24 51h20v4h9v-4h24v15h-5v4H57v-4h-4V57h-9v10h-5v4H25v-5h-4V51Z" fill="#1d2019"/><path d="M27 54h5v5h-5Zm5 5h5v5h-5Zm26-5h5v5h-5Zm5 5h5v5h-5Z" fill="#d6d7aa"/><path d="M47 76q6 5 12-1" fill="none" stroke="#724024" stroke-width="2.5" stroke-linecap="round"/></svg>
+     <div class="host-copy"><div class="host-name">DATZ <span>YOUR PLAYER TWO</span></div><p id="datz-line" aria-live="polite">“I brought the fire. You bring the save file.”</p></div>
+     <button type="button" class="joke" id="joke-button" aria-label="Chat Dat — another line from Datz" title="Chat Dat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6 6 0 0 0-10-2L3 8m0-5v5h5m-4 5a6 6 0 0 0 10 2l3-3m0 5v-5h-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </aside>
+   </div>
+   <section class="setup" aria-labelledby="setup-title">
+    <div class="step-label"><b>02</b>BRING YOUR OWN ADVENTURE</div>
+    <h2 id="setup-title">Old favorites. <br>New save point.</h2>
+    <p class="intro-copy">Pick a console, load your game, and make yourself right at home.</p>
+    <div class="selected-console"><svg aria-hidden="true"><use id="selected-icon" href="#icon-nes"/></svg><div class="console-copy"><strong id="console-name">NES</strong><span id="console-desc">The 8-bit original</span></div><span class="ready-tag">READY, PLAYER 1</span></div>
+    <div class="file-control" id="file-control">
+     <input class="sr-only" type="file" id="rom-file" accept=".nes,.zip,.7z" aria-describedby="formats file-status">
+     <label class="drop-zone" id="drop-zone" for="rom-file"><svg aria-hidden="true"><use href="#icon-upload"/></svg><span class="file-title" id="file-title">Drop your ROM right here</span><span class="file-subtitle" id="file-subtitle">or pick a file from your device</span><span class="load-label" id="load-label">Load Dat <span aria-hidden="true">↗</span></span></label>
+    </div>
+    <p class="formats" id="formats">NES · .nes / .zip / .7z</p>
+    <button class="play" type="button" id="play-button" disabled><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 3 10 6-10 6Z" fill="currentColor"/></svg>Play Dat</button>
+    <p class="status" id="file-status" role="status"></p>
+    <p class="local-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v8H3Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Your game stays on your device.</p>
+    <div class="notice"><strong>Bring your own legally owned games.</strong><br>Dis arcade ships no games.</div>
+    <details class="help"><summary>First time in dis arcade?</summary><p>Load a ROM for your selected console, then press Play Dat. The emulator downloads only when you play. Use its menu for controls, saves, and touch buttons. A keyboard or gamepad works too.</p><p id="system-help">Compressed files should contain one game. Keep a copy of your saves using the emulator’s export menu.</p><div id="bios-control" hidden><label for="bios-file">Optional: load your own dumped PS1 BIOS</label><input id="bios-file" type="file" accept=".bin,.rom" aria-label="Optional own PS1 BIOS file"></div></details>
+   </section>
+  </div>
+  <div class="house-rules"><p><svg aria-hidden="true"><use href="#icon-spark"/></svg>Good games never get old.<br>Neither does hanging out.</p><div class="rule-list"><span>YOUR ROMS</span><span>YOUR SAVE FILES</span><span>YOUR LITTLE ESCAPE</span></div></div>
+ </main>
+ <footer class="footer"><p>Coded by the NowDatz crew</p><span>LOW POLYGONS. HIGH SPIRITS.</span></footer>
+</div>
+<dialog class="player-dialog" id="player-dialog" aria-labelledby="session-title">
+ <div class="player-bar"><div><strong id="session-title">Your arcade session</strong><small id="session-status" role="status">Warming up the cabinet…</small></div><button type="button" class="leave" id="leave-button">Leave Dat</button></div>
+ <div id="player-mount"></div><p class="player-foot">Use the emulator menu for controls, save exports, volume, and fullscreen. Leave Dat ends your session; export saves before leaving.</p>
+</dialog>
+<script>
+(() => {
+ 'use strict';
+ // Official release pinned throughout: https://cdn.emulatorjs.org/4.2.3/data/
+ // Core licenses (commercial use allowed subject to their source/license obligations):
+ // pcsx_rearmed: GPL-2.0 — https://github.com/libretro/pcsx_rearmed/blob/master/COPYING
+ // mupen64plus_next: GPL-3.0 overall, GPL-compatible Mupen64Plus/GLideN64 components.
+ // https://docs.libretro.com/library/mupen64plus/ (GLideN64/xBRZ includes GPL-3.0 code)
+ // fceumm: GPL-2.0 — https://github.com/libretro/libretro-fceumm/blob/master/Copying
+ // gambatte: GPL-2.0 — https://github.com/libretro/gambatte-libretro/blob/master/COPYING
+ // mgba: MPL-2.0 — https://github.com/mgba-emu/mgba/blob/master/LICENSE
+ // No ROMs, BIOS, game databases, artwork fetches, or external fonts are bundled.
+ const CDN = 'https://cdn.emulatorjs.org/4.2.3/data/';
+ const systems = {
+  ps1: {name:'PS1',desc:'Big discs. Bigger adventures.',core:'pcsx_rearmed',ext:['chd','pbp','bin','iso','img','zip','7z'],help:'For multi-file discs, load one .zip containing the .cue and all its .bin files. PCSX ReARMed can use HLE without a BIOS, with reduced compatibility. Some games need your own dumped BIOS; no BIOS is supplied.'},
+  n64: {name:'N64',desc:'A whole new dimension',core:'mupen64plus_next',ext:['z64','n64','v64','zip','7z'],help:'N64 performance depends on your device. Try a desktop and a gamepad for the comfiest adventure. Keep a copy of your saves using the emulator’s export menu.'},
+  nes: {name:'NES',desc:'The 8-bit original',core:'fceumm',ext:['nes','zip','7z'],help:'Compressed files should contain one game. Keep a copy of your saves using the emulator’s export menu.'},
+  gb: {name:'Game Boy',desc:'Pocket-sized good times',core:'gambatte',ext:['gb','gbc','zip','7z'],help:'Game Boy and Game Boy Color files are welcome. Keep a copy of your saves using the emulator’s export menu.'},
+  gba: {name:'GBA',desc:'Small screen. Grand adventures.',core:'mgba',ext:['gba','zip','7z'],help:'Compressed files should contain one game. Keep a copy of your saves using the emulator’s export menu.'}
+ };
+ const $ = id => document.getElementById(id);
+ let selected = 'nes', rom = null, bios = null, frame = null, slowTimer = null;
+ const input = $('rom-file'), play = $('play-button'), drop = $('drop-zone'), dialog = $('player-dialog');
+ function resetFile() {
+  rom = null; input.value = ''; play.disabled = true;
+  $('file-title').textContent = 'Drop your ROM right here';
+  $('file-subtitle').textContent = 'or pick a file from your device';
+  $('load-label').textContent = 'Load Dat ↗'; $('file-status').textContent = '';
+ }
+ function selectSystem(key) {
+  if (selected !== key) resetFile();
+  selected = key; const system = systems[key];
+  document.querySelectorAll('[data-system]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.system === key)));
+  document.querySelectorAll('[data-art]').forEach(art => art.classList.toggle('selected',art.dataset.art === key));
+  $('selected-icon').setAttribute('href','#icon-'+key);
+  $('console-name').textContent = system.name; $('console-desc').textContent = system.desc;
+  input.accept = system.ext.map(ext => '.'+ext).join(',');
+  $('formats').textContent = system.name+' · '+system.ext.map(ext => '.'+ext).join(' / ');
+  $('system-help').textContent = system.help; $('bios-control').hidden = key !== 'ps1';
+ }
+ document.querySelectorAll('[data-system]').forEach(button => button.addEventListener('click',() => selectSystem(button.dataset.system)));
+ function acceptFile(file) {
+  if (!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!systems[selected].ext.includes(ext)) {
+   resetFile(); $('file-status').textContent = 'Dat file doesn’t match '+systems[selected].name+'. Pick a matching ROM or change consoles.'; return;
+  }
+  if (!file.size) {resetFile(); $('file-status').textContent = 'Dat file is empty. Try another ROM.'; return;}
+  rom = file; $('file-title').textContent = file.name;
+  const size = file.size < 1048576 ? Math.max(1,Math.round(file.size/1024))+' KB' : (file.size/1048576).toFixed(1)+' MB';
+  $('file-subtitle').textContent = size+' · loaded from your device';
+  $('load-label').textContent = 'Swap Dat ↗'; play.disabled = false;
+  $('file-status').textContent = 'All set. Your next adventure is one button away.';
+ }
+ input.addEventListener('change',() => acceptFile(input.files[0]));
+ $('bios-file').addEventListener('change',event => {
+  const file = event.target.files[0];
+  if (file && (!/\.(bin|rom)$/i.test(file.name) || !file.size)) {
+   bios = null; event.target.value = ''; $('file-status').textContent = 'Choose a nonempty .bin or .rom file for your own PS1 BIOS.';
+  } else {bios = file || null; $('file-status').textContent = bios ? 'Your local BIOS is ready for PS1.' : '';}
+ });
+ // Prevent dropped files from navigating away. A drop never starts the emulator.
+ document.addEventListener('dragover',event => event.preventDefault());
+ document.addEventListener('drop',event => event.preventDefault());
+ let dragDepth = 0;
+ drop.addEventListener('dragenter',event => {event.preventDefault(); dragDepth++; drop.classList.add('dragover');});
+ drop.addEventListener('dragleave',() => {if (--dragDepth <= 0) {dragDepth=0;drop.classList.remove('dragover');}});
+ drop.addEventListener('drop',event => {
+  event.preventDefault(); dragDepth=0; drop.classList.remove('dragover');
+  if (event.dataTransfer.files.length !== 1) {$('file-status').textContent='One game at a time, player one. Drop a single ROM or archive.';return;}
+  acceptFile(event.dataTransfer.files[0]);
+ });
+ const lines = ['“I brought the fire. You bring the save file.”','“My high score? I prefer to call it a warm-up.”','“Blow on the cartridge? Please. I’m a fire hazard.”','“One more level” is a perfectly good sleep schedule.','“Dis is a safe space for terrible jumps.”'];
+ let line = 0;
+ $('joke-button').addEventListener('click',() => {$('datz-line').textContent=lines[++line % lines.length];});
+ function endSession() {
+  clearTimeout(slowTimer);
+  // Destroy the isolated browsing context to stop its emulation, audio, and workers.
+  if (frame) {frame.remove(); frame=null;}
+  $('player-mount').replaceChildren(); play.disabled = !rom;
+  if (dialog.open) dialog.close();
+ }
+ $('leave-button').addEventListener('click',endSession);
+ dialog.addEventListener('cancel',event => {event.preventDefault();endSession();});
+ dialog.addEventListener('close',() => {if(frame) endSession();});
+ window.addEventListener('pagehide',endSession);
+ play.addEventListener('click',() => {
+  if (!rom || frame) return;
+  const system = systems[selected], sessionRom = rom, sessionBios = selected === 'ps1' ? bios : null;
+  play.disabled = true; $('session-title').textContent=system.name+' · '+sessionRom.name;
+  $('session-status').textContent='Warming up the cabinet… downloading EmulatorJS 4.2.3.';
+  dialog.showModal();
+  const sessionFrame = document.createElement('iframe'); frame=sessionFrame;
+  sessionFrame.className='game-frame'; sessionFrame.title=system.name+' emulator';
+  // Explicit delegation also works for file:// documents with opaque origins.
+  // The frame is created only after Play Dat; no media exists on page load.
+  sessionFrame.allow='autoplay *; fullscreen *; gamepad *'; sessionFrame.allowFullscreen=true;
+  sessionFrame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;background:#16130e;overflow:hidden}body{font-family:Arial,sans-serif;color:#e8ce9e}#game{display:grid;place-items:center}</style></head><body><div id="game">Getting your cabinet ready…</div></body></html>';
+  sessionFrame.addEventListener('load',() => {
+   if (frame !== sessionFrame) return;
+   const w=sessionFrame.contentWindow, d=sessionFrame.contentDocument;
+   // Construct Files in the emulator's realm for its instanceof File checks.
+   Object.assign(w,{
+    EJS_player:'#game', EJS_core:system.core, EJS_gameName:sessionRom.name.replace(/\.[^.]+$/,''),
+    EJS_gameUrl:new w.File([sessionRom],sessionRom.name,{type:sessionRom.type}),
+    EJS_biosUrl:sessionBios ? new w.File([sessionBios],sessionBios.name,{type:sessionBios.type}) : '',
+    EJS_pathtodata:CDN, EJS_color:'#df9d4e', EJS_backgroundColor:'#16130e',
+    EJS_language:'en-US', EJS_disableAutoLang:true, EJS_disableDatabases:true,
+    // Keep saved emulator preferences from switching to an unapproved core.
+    EJS_disableLocalStorage:true, EJS_hideSettings:['retroarch_core'],
+    EJS_defaultOptions:{retroarch_core:system.core},
+    EJS_threads:false, EJS_volume:0.5, EJS_startButtonName:'Play Dat',
+    // Starts only as the direct result of the user's Play Dat action above.
+    EJS_startOnLoaded:true, EJS_fullscreenOnLoaded:false,
+    EJS_onGameStart:() => {if(frame===sessionFrame){clearTimeout(slowTimer);$('session-status').textContent='You’re up, player one. Have a good adventure.';}}
+   });
+   const script=d.createElement('script'); script.src=CDN+'loader.js';
+   script.onerror=() => {if(frame===sessionFrame){clearTimeout(slowTimer);$('session-status').textContent='The cabinet couldn’t connect. Leave Dat and try again when you’re online.';d.getElementById('game').textContent='Emulator download failed. Your local game is still ready.';}};
+   d.body.appendChild(script);
+  },{once:true});
+  $('player-mount').appendChild(sessionFrame);
+  slowTimer=setTimeout(() => {if(frame===sessionFrame)$('session-status').textContent='Still warming up? Large cores take a moment. If loading stops, Leave Dat and retry.';},30000);
+ });
+})();
+</script>
+</body>
+</html>

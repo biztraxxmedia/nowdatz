@@ -304,8 +304,8 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#150e09;color:var
 
     /* ---------- who he is ---------- */
     personality: {
-      species: 'a small cartoon pixel flame spirit',
-      look: 'wears 8-bit shades, never takes them off, flame flickers when he is happy',
+      species: 'a small cartoon voxel spirit',
+      look: 'wears 8-bit shades, never takes them off, bounces when he is happy',
       vibe: 'cozy, cheeky, loyal campfire buddy. Big heart, small attention span.',
       traits: ['warm', 'playful', 'proud of tiny wins', 'easily distracted by fireflies', 'a little vain about the shades'],
       likes: ['fishing', 'noon naps in the hammock', 'sunsets', 'fist pumps', 'bragging about his catch'],
@@ -620,7 +620,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#150e09;color:var
         'Fishing is how Datz searches: send him a prompt and he goes to the pond.'
       ],
       facts: [
-        'Datz is a pixel flame, so he gets brighter when you are around.',
+        'Datz is a voxel buddy, so he lights up when you are around.',
         'He naps in the hammock around noon, and sleeps by the fire late at night.',
         'Datz worth paying for = how we say "premium" around here.'
       ]
@@ -877,7 +877,7 @@ function sprite(id,view,mood){
  }
  return '<svg viewBox="0 0 16 20">'+o+'</svg>';
 }
-var DATZ_SVG='<svg viewBox="0 0 12 14"><path fill="#ff7a2e" d="M5 0h2v2h1v2h1v2h1v4h-1v2h-6v-2h-1v-4h1v-2h1v-2h1z"/><path fill="#ffb347" d="M5 5h2v2h1v3h-1v2h-2v-2h-1v-3h1z"/><path fill="#fff3b0" d="M5 8h2v3h-2z"/><path fill="#1a0f08" d="M2 6h8v2h-8z"/><path fill="#3a2a22" d="M3 6h2v1h-2zM7 6h2v1h-2z"/></svg>';
+var DATZ_SVG='<svg viewBox="0 0 12 14"><path fill="#1c161c" d="M3 2h6v8H3z"/><path fill="#3a323a" d="M4 3h2v2H4z"/><path fill="#0a090c" d="M2 5h8v3H2z"/><path fill="#16141a" d="M3 6h3v2H3zM7 6h3v2H7z"/><path fill="#f3ece0" d="M4 6h1v1H4zM8 6h1v1H8z"/><path fill="#ff8a3d" d="M5 9h2v1H5z"/><path fill="#161218" d="M4 10h1v3H4zM7 10h1v3H7z"/></svg>';
 $('datzsprite').innerHTML=DATZ_SVG;
 
 /* ---------- state ---------- */

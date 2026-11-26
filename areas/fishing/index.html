@@ -781,19 +781,9 @@ function drawDatz(){
   const ga=.05+(clamp(1-kf(LIGHT,clock),0,1))*.07;
   glow(x+6,by-7,26,'255,130,40',ga*4.5);
   ctx.globalCompositeOperation='source-over';
-  // flame body: rows from top
-  const prof=[2,4,6,6,8,10,10,12,12,12,10];
-  const fl=Math.sin(t*(nap?3:9));const tipSway=Math.round(fl*(nap?.6:1.4));
-  const top=by-prof.length+1;
-  for(let i=0;i<prof.length;i++){
-    const w=prof[i];const off=6-w/2+(i<3?tipSway*(3-i)/3:0)+(i>3&&i<5?lean:0)*(nap?(i<7?(7-i)*.2:0):0);
-    const yy=top+i;
-    R(x+off,yy,w,1,'#ff7a1f');
-    if(w>=4&&i>2)R(x+off+1,yy,w-2,1,'#ffb347');
-    if(w>=6&&i>4)R(x+off+3,yy,w-6,1,'#ffe08a');
-  }
-  // flame tip extras
-  R(x+6+tipSway-1,top-2,2,2,'#ff9a3c');R(x+6+tipSway,top-3,1,1,'#ffd25c');
+  // voxel body (retired teardrop / row-flame silhouette removed)
+  const top=by-12;
+  R(x+1,top+1,10,10,'#1c161c');R(x+2,top+2,3,3,'#3a323a');
   // shades (row 5-6)
   const sy=top+4+(nap?1:0);
   R(x+1,sy,10,3,'#14100c');R(x+2,sy,3,1,'#5a5a66');R(x+7,sy,3,1,'#5a5a66');R(x+5,sy+1,2,1,'#14100c');
@@ -805,9 +795,9 @@ function drawDatz(){
   // feet
   R(x+2,by,3,1,'#3a1a0c');R(x+7,by,3,1,'#3a1a0c');
   // arms
-  if(datz.mode==='pump'){const up=Math.round(Math.abs(Math.sin(t*12))*3);R(x+12,top+2-up,2,6,'#ff7a1f');R(x+12,top+1-up,2,2,'#ffe08a');R(x-1,top+6,2,3,'#ff7a1f')}
-  else if(!nap){R(x-1,top+6,2,3,'#ff7a1f');R(x+11,top+6,2,3,'#ff7a1f')}
-  else{R(x+1,top+8,2,2,'#ff7a1f');R(x+9,top+8,2,2,'#ff7a1f')}
+  if(datz.mode==='pump'){const up=Math.round(Math.abs(Math.sin(t*12))*3);R(x+12,top+2-up,2,6,'#2a2228');R(x+12,top+1-up,2,2,'#3a323a');R(x-1,top+6,2,3,'#2a2228')}
+  else if(!nap){R(x-1,top+6,2,3,'#2a2228');R(x+11,top+6,2,3,'#2a2228')}
+  else{R(x+1,top+8,2,2,'#2a2228');R(x+9,top+8,2,2,'#2a2228')}
   // cozy blanket-lil scarf when napping
   if(nap){R(x+1,top+9,10,1,'#c4631c')}
   geo.dRect={x:(x-2)*SC,y:(top-4)*SC,w:18*SC,h:(by-top+6)*SC};

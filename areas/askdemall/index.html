@@ -187,7 +187,7 @@ footer{margin-top:18px;text-align:center;color:var(--dim);font-size:11px}
 
   <section class="prompt-row" aria-label="Prompt">
     <div class="datzbox">
-      <canvas id="datz" width="14" height="16" role="img" aria-label="Datz, a tiny pixel flame in shades"></canvas>
+      <canvas id="datz" width="14" height="16" role="img" aria-label="Datz, a tiny voxel mascot in shades"></canvas>
       <div class="bubble" id="bubble" aria-live="polite">...</div>
     </div>
     <div class="promptcard">
@@ -516,8 +516,8 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 function datz(k,pump){$('#bubble').textContent=typeof k==='string'&&DATZ[k]?say(k):k;
   if(pump&&!reduced()){const d=$('#datz');d.classList.remove('pump');void d.offsetWidth;d.classList.add('pump');}}
 (function sprite(){
-  const rows=['......rr......','.....rro......','....rroor.....','...rrooyor.r..','...roooyyor...','..rrooyyyoor..','..roooyyyyor..','.rkkkkkkkkkkr.','.rkwwkkkkwwkr.','.roooyyyyyoor.','.rooyyyyyyoor.','..rooyyyyoor..','...rrooooorr..','....rrrrrrr...','..............','..............'];
-  const col={r:'#c8431a',o:'#ff8a2a',y:'#ffd36b',k:'#14100e',w:'#8a7a6a'};
+  const rows=['......kk......','.....kkkk.....','....kkkkkk....','...kkkkkkkk...','..kkkkkkkkkk..','..kkwwkkwkkk..','..kkkkkkkkkk..','..kkkkkkkkkk..','...kkooookk...','...kkkkkkkk...','....kkkkkk....','.....k..k.....','.....k..k.....','....kk..kk....','..............','..............'];
+  const col={k:'#1c161c',w:'#f3ece0',o:'#ff8a3d'};
   const c=$('#datz'),x=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(col[ch]){x.fillStyle=col[ch];x.fillRect(i,y,1,1);}}));
 })();
 function copyText(t){

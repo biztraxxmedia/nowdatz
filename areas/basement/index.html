@@ -345,10 +345,10 @@ function say(scene, pump) {
 }
 function sayRaw(t) { bubbleEl.textContent = t; }
 
-/* Datz sprite: a small pixel flame in 8-bit shades */
+/* Datz sprite: voxel body with 8-bit shades (retired pixel-flame silhouette removed) */
 (function () {
-  var rows = ['......r.......', '......or......', '.....oor.r....', '.....ooooor...', '....ooooooor..', '...oooyoooooor', '..ooooyyoooor.', '..okkkkokkkkor', '..okwkkokwkkor', '..ookkoookkoor', '..oooooooooor.', '..ooodooodooor', '...oooddddooor', '...yoooooooyr.', '....yyoooyyr..', '.....yyyyyr...', '......rrrr....'];
-  var col = { r: '#b8361a', o: '#ff8a3d', y: '#ffd27a', k: '#15100c', w: '#fff1e4', d: '#7a2a0e' };
+  var rows = ['......kk......', '.....kkkk.....', '....kkkkkk....', '...kkkkkkkk...', '..kkkkkkkkkk..', '..kkwwkkwkkk..', '..kkkkkkkkkk..', '..kkkkkkkkkk..', '...kkooookk...', '...kkkkkkkk...', '....kkkkkk....', '.....k..k.....', '.....k..k.....', '....kk..kk....', '..............', '..............', '..............'];
+  var col = { k: '#1c161c', w: '#f3ece0', o: '#ff8a3d' };
   var out = '';
   rows.forEach(function (row, y) { for (var x = 0; x < 14; x++) { var c = row[x]; if (c && c !== '.') out += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + col[c] + '"/>'; } });
   $('#datzsvg').innerHTML = out;

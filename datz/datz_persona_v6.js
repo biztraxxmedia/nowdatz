@@ -23,8 +23,8 @@
 
     /* ---------- who he is ---------- */
     personality: {
-      species: 'a small cartoon pixel flame spirit',
-      look: 'wears 8-bit shades, never takes them off, flame flickers when he is happy',
+      species: 'a small cartoon voxel spirit',
+      look: 'wears 8-bit shades, never takes them off, bounces when he is happy',
       vibe: 'cozy, cheeky, loyal campfire buddy. Big heart, small attention span.',
       traits: ['warm', 'playful', 'proud of tiny wins', 'easily distracted by fireflies', 'a little vain about the shades'],
       likes: ['fishing', 'noon naps in the hammock', 'sunsets', 'fist pumps', 'bragging about his catch'],
@@ -339,7 +339,7 @@
         'Fishing is how Datz searches: send him a prompt and he goes to the pond.'
       ],
       facts: [
-        'Datz is a pixel flame, so he gets brighter when you are around.',
+        'Datz is a voxel buddy, so he lights up when you are around.',
         'He naps in the hammock around noon, and sleeps by the fire late at night.',
         'Datz worth paying for = how we say "premium" around here.'
       ]

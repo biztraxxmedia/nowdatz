@@ -551,7 +551,7 @@
       var pop = null;
       function paint() {
         var c = P().character, a = AVBY[c.avatar];
-        chip.innerHTML = faceSvg(c.avatar) + '<span class="ndsv-n" id="ndsv-name">' + esc(c.name || (a ? a.name : 'Pick a Dat')) + '</span><span><i class="ndsv-coin"></i><span id="ndsv-coins">' + coins() + '</span></span><span class="ndsv-bag" id="ndsv-bag">' + totalItems() + ' items</span>';
+        chip.innerHTML = faceSvg(c.avatar) + '<span class="ndsv-n" id="ndsv-name">' + esc(c.name || (a ? a.name : 'Pick your Dude')) + '</span><span><i class="ndsv-coin"></i><span id="ndsv-coins">' + coins() + '</span></span><span class="ndsv-bag" id="ndsv-bag">' + totalItems() + ' items</span>';
         chip.setAttribute('aria-label', chipLabel() + (opts.area ? ' · ' + opts.area : ''));
         if (pop) fillPop();
       }
@@ -567,7 +567,7 @@
       function closePop() { if (pop) { pop.remove(); pop = null; chip.setAttribute('aria-expanded', 'false'); } }
       function togglePop() {
         if (pop) { closePop(); return; }
-        pop = el('div', 'ndsv-pop'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Your Dat and bag');
+        pop = el('div', 'ndsv-pop'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Your Dude and bag');
         var r = chip.getBoundingClientRect();
         pop.style.top = Math.min(innerHeight - 80, r.bottom + 8) + 'px';
         if (h === 'right') pop.style.right = Math.max(8, innerWidth - r.right) + 'px'; else pop.style.left = Math.max(8, r.left) + 'px';

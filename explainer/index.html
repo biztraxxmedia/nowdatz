@@ -61,7 +61,7 @@ body{overflow-x:hidden;overflow-y:auto}
 </style></head><body>
 <div id="app">
  <div id="stage">
-  <canvas id="cv" width="320" height="180" aria-label="Datz the pixel flame mascot in a cozy wooden hub with a campfire, vault chest, arcade cabinet and bazaar stall"></canvas>
+  <canvas id="cv" width="320" height="180" aria-label="Datz, a voxel mascot in a cozy wooden hub with a campfire, vault chest, arcade cabinet and bazaar stall"></canvas>
   <div id="title">Welcome to NowDatz</div>
   <div id="start"><button id="playbtn" class="btn" type="button">&#9654; Play Dat</button><small>NowDatz explainer &middot; about 90 seconds</small></div>
  </div>
@@ -217,8 +217,7 @@ function person(x,y,o){
 function crate(x,y){R(x-4,y-7,8,7,'#9c6b3c');R(x-4,y-7,8,1,'#c08a52');R(x-4,y-4,8,1,'#6b4426');R(x-1,y-7,2,7,'#6b4426')}
 function label(txt,x,y){ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText(txt,x+1,y+1);ctx.fillStyle='#f3e3cf';ctx.fillText(txt,x,y)}
 
-// ---------- Datz (8-bit shades, flame body from claude/datz/v8.html) ----------
-const PROF=[3,4,4.5,5,5,5,4.5,4,3.5,3,2,1.5,1];
+// ---------- Datz (voxel body; retired star-flame / teardrop flame removed) ----------
 function pumpState(tt){
   for(const p of PUMPS){const d=tt-p;if(d>=0&&d<1.6){const k=d/1.6;return{d,env:Math.sin(Math.PI*k),arm:0.55+0.45*Math.abs(Math.sin(d*Math.PI*2.2)),big:p>84}}}
   return null;
@@ -228,55 +227,37 @@ function datz(c,x,y,tm,o){
   const S=n=>Math.round(n*sc);
   const jump=pump?Math.round(pump.env*7*sc):0;
   const bob=Math.round(Math.sin(tm*2.2)*.6);
-  const yy=y-jump;
-  const rows=PROF.length;
+  const yy=y-jump+bob;
   c.save();
-  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(Math.round(x-S(9)),y,S(18),Math.max(1,S(2)));
+  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(Math.round(x-S(8)),y,S(16),Math.max(1,S(2)));
   c.restore();
-  if(o.glow!==false){const g=c.createRadialGradient(x,yy-14*sc,0,x,yy-14*sc,38*sc);g.addColorStop(0,'rgba(255,140,50,.3)');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(x-40*sc,yy-54*sc,80*sc,80*sc)}
+  if(o.glow!==false){const g=c.createRadialGradient(x,yy-12*sc,0,x,yy-12*sc,28*sc);g.addColorStop(0,'rgba(255,140,50,.18)');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(x-32*sc,yy-40*sc,64*sc,64*sc)}
   const px=(ax,ay,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(ax),Math.round(ay),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
-  const bodyTop=yy-rows*2*sc+bob;
+  // stubby legs
+  px(x-6*sc,yy-6*sc,4*sc,7*sc,'#161218'); px(x+2*sc,yy-6*sc,4*sc,7*sc,'#161218');
+  // blocky body
+  px(x-8*sc,yy-28*sc,16*sc,22*sc,'#1c161c');
+  px(x-6*sc,yy-26*sc,5*sc,5*sc,'#3a323a');
+  // 8-bit shades
+  px(x-9*sc,yy-22*sc,18*sc,6*sc,'#0a090c');
+  px(x-7*sc,yy-21*sc,6*sc,4*sc,'#16141a'); px(x+1*sc,yy-21*sc,6*sc,4*sc,'#16141a');
+  px(x-6*sc,yy-20*sc,2*sc,2*sc,'#f3ece0'); px(x+2*sc,yy-20*sc,2*sc,2*sc,'#f3ece0');
+  // smile / talk
+  const mx=Math.round(x-3*sc), my=Math.round(yy-12*sc);
+  if(talk||pump){const open=pump?1:(Math.sin(tm*20)>0?1:.5);px(mx,my,6*sc,Math.max(2,Math.round(3*sc*open)),'#2a0e06');px(mx+sc,my+Math.max(1,Math.round(sc*open)),4*sc,Math.max(1,sc),'#ff8a3d')}
+  else{px(mx,my,6*sc,2*sc,'#ff8a3d')}
   // left arm
-  px(x-11*sc,yy-17*sc+bob,3*sc,3*sc,'#ff8f33');px(x-13*sc,yy-15*sc+bob,3*sc,3*sc,'#ffc25c');
-  let swTop=0;
-  for(let r=0;r<rows;r++){
-    const hw=PROF[r]*2*sc*(r>rows-5?1+Math.sin(tm*8+r)*.1:1);
-    const sway=Math.round(Math.sin(tm*4+r*.55)*(r/rows)*1.6*sc);if(r===rows-1)swTop=sway;
-    const f=r/rows,ry=yy-(r+1)*2*sc+bob;
-    for(let cx=-Math.floor(hw);cx<Math.floor(hw);cx++){
-      const edge=Math.abs(cx+.5)/hw;
-      let col=edge>.8||f>.8?'#e2521b':edge>.5||f>.6?'#ff7f2a':'#ffb347';
-      if(edge<.4&&f<.45)col='#ffd98a';
-      px(x+cx*1+sway,ry,1,2*sc,col);
-    }
-  }
-  // crown
-  for(let k=-1;k<=1;k++){
-    const h=Math.round((3+Math.abs(Math.sin(tm*9.3+k*2.3))*4+(k===0?3:0))*sc);
-    for(let j=0;j<h;j++){const f=j/h,w=Math.max(1,Math.round((k===0?3:2.4)*sc*(1-f*.6)));
-      px(x+k*3*sc-w/2+swTop+Math.round(Math.sin(tm*12+j+k)*f*1.2),bodyTop-j-1,w,1,f<.35?'#ff8a2a':f<.7?'#e8571c':'#b8361a')}
-  }
-  // shades
-  const SH=['################','.######..######.','.#WW###..#WW###.','..####....####..'];
-  const sy=Math.round(yy-18*sc+bob+(o.sleep?3:0)),sx=Math.round(x-8*sc+swTop*.6);
-  for(let r=0;r<4;r++)for(let q=0;q<16;q++){const ch=SH[r][q];if(ch==='.')continue;
-    c.fillStyle=ch==='W'?'#fff8ec':(r===0?'#1c1a1f':'#09080a');c.fillRect(sx+Math.round(q*sc),sy+Math.round(r*sc),Math.ceil(sc),Math.ceil(sc))}
-  // cheeks + mouth
-  px(x-8*sc+swTop*.6,yy-11*sc+bob,2*sc,sc,'#c8321a');px(x+6*sc+swTop*.6,yy-11*sc+bob,2*sc,sc,'#c8321a');
-  const mx=Math.round(x-2*sc+swTop*.6),my=Math.round(yy-10*sc+bob);
-  if(talk||pump){const open=pump?1:(Math.sin(tm*20)>0?1:.5);px(mx,my,4*sc,Math.max(2,Math.round(3*sc*open)),'#2a0e06');px(mx+sc,my+Math.max(1,Math.round(2*sc*open)),2*sc,Math.max(1,sc),'#d8432a')}
-  else{px(mx,my,sc,sc,'#2a0e06');px(mx+sc,my+sc,3*sc,sc,'#2a0e06');px(mx+4*sc,my,sc,sc,'#2a0e06')}
+  px(x-12*sc,yy-18*sc,4*sc,4*sc,'#2a2228'); px(x-13*sc,yy-15*sc,4*sc,3*sc,'#1c161c');
   // right arm / fist pump
-  const ax=x+10*sc;
+  const ax=x+9*sc;
   if(pump){
-    const up=pump.arm,fy=yy-(15+up*20)*sc+bob;
-    px(ax,yy-15*sc+bob,3*sc,3*sc,'#ff8f33');
-    for(let i=0;i<=3;i++)px(ax+1*sc,yy-(15+i*up*5)*sc+bob,2*sc,3*sc,'#ff8f33');
-    px(ax-1*sc,fy-2*sc,5*sc,5*sc,'#ffc25c');px(ax,fy-2*sc,3*sc,sc,'#fff0b0');
-    // burst
+    const up=pump.arm,fy=yy-(15+up*18)*sc;
+    px(ax,yy-18*sc,4*sc,4*sc,'#2a2228');
+    for(let i=0;i<=3;i++)px(ax+sc,yy-(15+i*up*5)*sc,3*sc,3*sc,'#2a2228');
+    px(ax-1*sc,fy-2*sc,5*sc,5*sc,'#3a323a');
     if(pump.d<1.1){const bx=ax+sc,by=fy;for(let i=0;i<12;i++){const a=i/12*Math.PI*2,rr=pump.d*28*sc+4;
       px(bx+Math.cos(a)*rr,by+Math.sin(a)*rr*.8,2,2,i%2?'#ffc25c':'#fff0b0')}}
-  }else{px(ax,yy-17*sc+bob,3*sc,3*sc,'#ff8f33');px(ax+2*sc,yy-15*sc+bob,3*sc,3*sc,'#ffc25c')}
+  }else{px(ax,yy-18*sc,4*sc,4*sc,'#2a2228'); px(ax+2*sc,yy-15*sc,4*sc,3*sc,'#1c161c')}
 }
 function embers(n,xs,xe){for(let i=0;i<n;i++){const ph=(anim*.25+i/n)%1;const x=xs+(xe-xs)*rnd(i+3)+Math.sin(anim*2+i)*5,y=170-ph*150;R(x,y,rnd(i)>.6?2:1,rnd(i)>.6?2:1,ph<.5?'#ffb347':'#e2521b')}}
 
@@ -297,7 +278,7 @@ function drawScene(i,at){
     // platformer bits
     const hop=Math.abs(Math.sin(anim*3))*10;
     R(96,76,34,5,'#8a8379');R(96,76,34,2,'#a39c92');R(138,58,34,5,'#8a8379');R(138,58,34,2,'#a39c92');
-    R(112,64-hop,6,8,'#ff8a2a');R(113,62-hop,4,3,'#ffc25c');
+    R(112,64-hop,6,8,'#1c161c');R(111,66-hop,8,3,'#0a090c');R(113,70-hop,2,2,'#ff8a3d');
     R(156,48+Math.sin(anim*4)*2,5,5,'#ffc25c');R(157,49+Math.sin(anim*4)*2,2,2,'#fff0b0');
     glow(268,118,40,.12);
   }

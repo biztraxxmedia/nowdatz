@@ -111,7 +111,14 @@
     <defs>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="lock" viewBox="0 0 20 20"><rect x="4.5" y="8.5" width="11" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8V6a3 3 0 0 1 6 0v2m-3 4v1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
-      <symbol id="flame" viewBox="0 0 36 44"><path d="M18 2c3 12 14 12 14 25a14 14 0 0 1-28 0c0-8 5-11 7-17 1 4 2 5 4 6 3-5 4-9 3-14Z" fill="#c56538"/><path d="M17 21c3 5 8 6 8 12a7 7 0 0 1-14 0c0-5 5-7 6-12Z" fill="#f1b95c"/><path d="M7 24h9v6H9v-2H7zm13 0h9v4h-2v2h-7z" fill="#333c31"/><path d="M15 25h6v2h-6" fill="#333c31"/><path d="M9 25h2v2H9m13-2h2v2h-2" fill="#f7f3e9" opacity=".8"/></symbol>
+      <symbol id="flame" viewBox="0 0 36 44"><!-- voxel Datz; retired teardrop-flame character removed -->
+    <rect x="10" y="32" width="5" height="8" fill="#161218"/><rect x="21" y="32" width="5" height="8" fill="#161218"/>
+    <rect x="8" y="10" width="20" height="24" fill="#1c161c"/><rect x="10" y="12" width="6" height="6" fill="#3a323a"/>
+    <rect x="7" y="16" width="22" height="7" fill="#0a090c"/>
+    <rect x="9" y="17" width="8" height="5" fill="#16141a"/><rect x="19" y="17" width="8" height="5" fill="#16141a"/>
+    <rect x="10" y="18" width="2" height="2" fill="#f4ebd4"/><rect x="20" y="18" width="2" height="2" fill="#f4ebd4"/>
+    <rect x="14" y="26" width="8" height="2" fill="#ce6b38"/>
+  </symbol>
       <symbol id="animation" viewBox="0 0 54 48"><g stroke="#736341" stroke-width="1.4" stroke-linejoin="round"><path d="m10 9 31-3 3 30-31 3z" fill="#d2bd88"/><path d="m7 15 33-3 3 30-33 3z" fill="#fffcdf"/><path d="m8 20 33-3m-31 22 32-3M13 15l3 28m18-30 3 28" fill="none"/><path d="m22 24 9 4-8 6z" fill="#ba7842" stroke="#a2683c"/><path d="m9 24 5-.5m-4 6 5-.5m-4 6 5-.5m20-14 5-.5m-5 6 5-.5m-4 6 5-.5" fill="none"/></g></symbol>
       <symbol id="music" viewBox="0 0 54 48"><g stroke="#647152" stroke-width="1.4" stroke-linejoin="round"><rect x="5" y="12" width="43" height="29" rx="3" fill="#afbc91" transform="rotate(-7 26 26)"/><path d="m10 16 30-4 2 15-30 4z" fill="#e7ead5"/><circle cx="19" cy="23" r="4" fill="#8c9b75"/><circle cx="34" cy="21" r="4" fill="#8c9b75"/><path d="m16 36 2-5 17-2 3 4z" fill="#d8dfc4"/><path d="M41 7V3l6-1v6m-6-1c-3-1-4 3-1 3 2 0 2-2 1-3m6 0c-3-1-4 3-1 3 2 0 2-2 1-3" fill="none" stroke-linecap="round"/></g></symbol>
       <symbol id="template" viewBox="0 0 54 48"><g stroke="#997053" stroke-width="1.4" stroke-linejoin="round"><path d="m14 5 26 3 7 7-4 30-33-4z" fill="#e4c5a7"/><path d="m9 3 25 3 7 8-4 31-32-4z" fill="#fff6e5"/><path d="m34 6-1 8 8 0" fill="#dab89b"/><path d="m12 15 22 2-1 7-22-2z" fill="#cca17f"/><path d="m11 27 9 1-1 10-9-1zm14 1 8 1-1 10-8-1z" fill="#e6d6be"/><path d="m12 10 10 1" fill="none" stroke-linecap="round"/></g></symbol>
@@ -134,7 +141,7 @@
       <div class="market-scene">
         <svg class="market-art" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="market-title market-desc">
           <title id="market-title">The Bazaar, before opening day</title>
-          <desc id="market-desc">Three wooden market stalls with striped awnings and closed shutters, glowing lanterns, crates, and Datz, a cheerful little flame wearing pixel shades.</desc>
+          <desc id="market-desc">Three wooden market stalls with striped awnings and closed shutters, glowing lanterns, crates, and Datz, a cheerful voxel mascot wearing pixel shades.</desc>
           <defs>
             <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee7d4"/><stop offset="1" stop-color="#f5f0e4"/></linearGradient>
             <radialGradient id="light"><stop stop-color="#f6cd76" stop-opacity=".5"/><stop offset="1" stop-color="#f6cd76" stop-opacity="0"/></radialGradient>
@@ -209,11 +216,14 @@
           <!-- Datz, self-appointed market inspector -->
           <ellipse cx="422" cy="360" rx="34" ry="7" fill="#c8bc9d" opacity=".55"/>
           <path d="m410 348-4 11-8 1m35-12 5 11 7-1" fill="none" stroke="#6d4d32" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M421 271c4 21 31 28 31 56 0 19-13 29-31 29-20 0-34-11-34-29 0-18 13-25 17-39 0 11 6 15 9 16 7-10 10-20 8-33Z" fill="#ce6b38" stroke="#9b4f2e" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M419 317c2 8 17 11 17 24 0 9-7 14-16 14-10 0-17-5-17-14 0-10 13-16 16-24Z" fill="#efb856"/>
-          <path d="M393 312h22v14h-17v-5h-5Zm31 0h22v9h-5v5h-17Z" fill="#333a2e"/><path d="M414 315h11v5h-11" fill="#333a2e"/><path d="M398 314h5v4h-5m31-4h5v4h-5" fill="#f4ebd4" opacity=".9"/>
-          <path d="M415 336q6 5 12-1" fill="none" stroke="#7d472b" stroke-width="2" stroke-linecap="round"/>
-          <path d="m390 333-9 8-7-2m76-9 10 4 6-6" fill="none" stroke="#9b4f2e" stroke-width="3" stroke-linecap="round"/>
+          <rect x="402" y="286" width="38" height="52" rx="3" fill="#1c161c" stroke="#0a090c" stroke-width="1.6"/>
+          <rect x="406" y="290" width="12" height="12" fill="#3a323a"/>
+          <rect x="398" y="302" width="46" height="14" fill="#0a090c"/>
+          <rect x="402" y="304" width="16" height="10" fill="#16141a"/><rect x="422" y="304" width="16" height="10" fill="#16141a"/>
+          <rect x="404" y="306" width="5" height="4" fill="#f4ebd4"/><rect x="424" y="306" width="5" height="4" fill="#f4ebd4"/>
+          <path d="M415 336q6 5 12-1" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round"/>
+          <rect x="408" y="338" width="8" height="18" fill="#161218"/><rect x="426" y="338" width="8" height="18" fill="#161218"/>
+          <path d="m390 333-9 8-7-2m76-9 10 4 6-6" fill="none" stroke="#2a2228" stroke-width="3" stroke-linecap="round"/>
           <!-- A little stool, a few weeds, a little magic -->
           <path d="m506 336-3 22m22-20 4 23m-23-9 21 2" stroke="#816341" stroke-width="4" stroke-linecap="round"/><ellipse cx="516" cy="335" rx="18" ry="6" fill="#b39869" stroke="#816341" stroke-width="1.5"/>
           <path d="m189 362 2-8m0 9 5-5m348-5 2-9m0 10 5-6m-217 27 1-7m0 8 5-5" stroke="#92976b" stroke-width="1.5" fill="none" stroke-linecap="round"/>

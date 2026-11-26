@@ -721,8 +721,8 @@ body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition:n
 
     /* ---------- who he is ---------- */
     personality: {
-      species: 'a small cartoon pixel flame spirit',
-      look: 'wears 8-bit shades, never takes them off, flame flickers when he is happy',
+      species: 'a small cartoon voxel spirit',
+      look: 'wears 8-bit shades, never takes them off, bounces when he is happy',
       vibe: 'cozy, cheeky, loyal campfire buddy. Big heart, small attention span.',
       traits: ['warm', 'playful', 'proud of tiny wins', 'easily distracted by fireflies', 'a little vain about the shades'],
       likes: ['fishing', 'noon naps in the hammock', 'sunsets', 'fist pumps', 'bragging about his catch'],
@@ -1037,7 +1037,7 @@ body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition:n
         'Fishing is how Datz searches: send him a prompt and he goes to the pond.'
       ],
       facts: [
-        'Datz is a pixel flame, so he gets brighter when you are around.',
+        'Datz is a voxel buddy, so he lights up when you are around.',
         'He naps in the hammock around noon, and sleeps by the fire late at night.',
         'Datz worth paying for = how we say "premium" around here.'
       ]
@@ -2115,7 +2115,7 @@ body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition:n
       var pop = null;
       function paint() {
         var c = P().character, a = AVBY[c.avatar];
-        chip.innerHTML = faceSvg(c.avatar) + '<span class="ndsv-n" id="ndsv-name">' + esc(c.name || (a ? a.name : 'Pick a Dat')) + '</span><span><i class="ndsv-coin"></i><span id="ndsv-coins">' + coins() + '</span></span><span class="ndsv-bag" id="ndsv-bag">' + totalItems() + ' items</span>';
+        chip.innerHTML = faceSvg(c.avatar) + '<span class="ndsv-n" id="ndsv-name">' + esc(c.name || (a ? a.name : 'Pick your Dude')) + '</span><span><i class="ndsv-coin"></i><span id="ndsv-coins">' + coins() + '</span></span><span class="ndsv-bag" id="ndsv-bag">' + totalItems() + ' items</span>';
         chip.setAttribute('aria-label', chipLabel() + (opts.area ? ' · ' + opts.area : ''));
         if (pop) fillPop();
       }
@@ -2131,7 +2131,7 @@ body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition:n
       function closePop() { if (pop) { pop.remove(); pop = null; chip.setAttribute('aria-expanded', 'false'); } }
       function togglePop() {
         if (pop) { closePop(); return; }
-        pop = el('div', 'ndsv-pop'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Your Dat and bag');
+        pop = el('div', 'ndsv-pop'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Your Dude and bag');
         var r = chip.getBoundingClientRect();
         pop.style.top = Math.min(innerHeight - 80, r.bottom + 8) + 'px';
         if (h === 'right') pop.style.right = Math.max(8, innerWidth - r.right) + 'px'; else pop.style.left = Math.max(8, r.left) + 'px';
@@ -3241,15 +3241,19 @@ var datz={};
 function buildDatz(){
   var g=new T.Group();
   function b(w,h,d,c,x,y,z){ var m=box(w,h,d,c,x,y,z,true); g.add(m); return m; }
-  b(0.62,0.44,0.46,0xe9561a,0,0.22,0);
-  b(0.54,0.44,0.4,0xff8a2a,0,0.62,0);
-  b(0.36,0.38,0.32,0xffc23a,0,0.98,0);
-  datz.tip=b(0.16,0.34,0.16,0xffe58a,0.02,1.3,0);
-  b(0.14,0.24,0.14,0xe9561a,-0.3,0.95,0);
-  b(0.5,0.1,0.06,0x0c0806,0,0.66,0.22); b(0.2,0.13,0.07,0x1a1410,-0.12,0.64,0.22); b(0.2,0.13,0.07,0x1a1410,0.12,0.64,0.22);
-  b(0.06,0.04,0.08,0x9a8a7a,-0.17,0.68,0.24);b(0.06,0.04,0.08,0x9a8a7a,0.07,0.68,0.24);
-  b(0.2,0.05,0.05,0x3a1608,0,0.46,0.22); b(0.06,0.05,0.05,0x3a1608,-0.13,0.5,0.22); b(0.06,0.05,0.05,0x3a1608,0.13,0.5,0.22);
-  var arm=new T.Group(); arm.position.set(0.32,0.7,0); var am=box(0.14,0.3,0.14,0xff8a2a,0,0.12,0,true); arm.add(am); g.add(arm);
+  /* voxel Datz: blocky dark body, shades, legs. Retired stacked-flame / star-tip body removed. */
+  b(0.18,0.32,0.18,0x161218,-0.16,0.02,0);
+  b(0.18,0.32,0.18,0x161218,0.16,0.02,0);
+  b(0.72,0.95,0.5,0x1c161c,0,0.70,0);
+  b(0.28,0.22,0.2,0x3a323a,-0.14,1.02,0.08);
+  b(0.78,0.16,0.16,0x0a090c,0,0.88,0.22);
+  b(0.26,0.12,0.08,0x16141a,-0.16,0.88,0.26);
+  b(0.26,0.12,0.08,0x16141a,0.16,0.88,0.26);
+  b(0.06,0.04,0.04,0xf3ece0,-0.20,0.90,0.28);
+  b(0.06,0.04,0.04,0xf3ece0,0.12,0.90,0.28);
+  b(0.22,0.06,0.06,0xff8a3d,0,0.68,0.26);
+  datz.tip=b(0.12,0.12,0.12,0x3a323a,0,1.28,0); // small head voxel (no flame tip)
+  var arm=new T.Group(); arm.position.set(0.40,0.78,0); var am=box(0.16,0.32,0.16,0x2a2228,0,0.12,0,true); arm.add(am); g.add(arm);
   datz.tip.userData.keep=true; mergeGroup(g); datz.arm=arm; g.scale.setScalar(1.15);
   datz.g=g; datz.base=new T.Vector3(campfirePos.x,campfirePos.y+3.1,campfirePos.z); scene.add(g);
   datz.pump=0; datz.said=0; datz.next=0; datz.seen=false;
@@ -3286,7 +3290,7 @@ function updateDatz(t,dt){
   datz.g.position.set(tx,datz.base.y+Math.sin(t*2)*0.22,tz);
   var dx=player.pos.x-datz.g.position.x,dz=player.pos.z-datz.g.position.z; var dist=Math.hypot(dx,dz);
   var ty=Math.atan2(dx,dz); var cur=datz.g.rotation.y; var df=Math.atan2(Math.sin(ty-cur),Math.cos(ty-cur)); datz.g.rotation.y=cur+df*Math.min(1,dt*5);
-  datz.tip.scale.y=0.34*(1+Math.sin(t*11)*0.25); datz.tip.position.x=0.02+Math.sin(t*7)*0.04;
+  if(datz.tip){ datz.tip.scale.y=1; datz.tip.position.x=0; }
   datz.g.scale.set(1.15+Math.sin(t*8)*0.02,1.15+Math.sin(t*9+1)*0.04,1.15);
   var cd=camera.position.distanceTo(datz.g.position); if(cd<4.5) datz.g.position.y+=(4.5-cd)*0.9;
   if(datz.pump>0){ datz.pump-=dt; datz.arm.rotation.z=-(1.9+Math.sin(t*20)*0.5); datz.g.position.y+=Math.abs(Math.sin(t*10))*0.25; } else datz.arm.rotation.z=-0.3+Math.sin(t*3)*0.1;
